@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import CollectionPage from '../_collection/CollectionPage';
 
 export const metadata: Metadata = {
+    alternates: { canonical: '/destinations/cultural' },
     title: 'Cultural Triangle Sri Lanka | Sigiriya, Dambulla & Kandy Tours',
     description: "Discover Sri Lanka's ancient heartland. UNESCO heritage sites, sacred cities, and majestic rock fortresses. Personalized cultural tours with Red Elephant Travels.",
     keywords: 'Cultural Triangle Sri Lanka, Sigiriya Rock, Dambulla Cave Temple, Kandy Temple of Tooth, Anuradhapura tours',

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://redelephanttravels.com/sitemap.xml

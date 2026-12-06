@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 export const metadata = {
+    alternates: { canonical: '/about' },
     title: 'About Us | Red Elephant Travels & Tours',
     description: 'Learn about the passionate team behind Sri Lanka\'s premier luxury travel experiences.',
 };

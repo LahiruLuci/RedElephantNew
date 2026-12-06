@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import CollectionPage from '../_collection/CollectionPage';
 
 export const metadata: Metadata = {
+    alternates: { canonical: '/destinations/hillcountry' },
     title: 'Sri Lanka Hill Country Tours | Ella, Nuwara Eliya & Tea Estates',
     description: "Explore the misty mountains of Sri Lanka. Iconic train journeys, Nine Arch Bridge, and luxury tea estate bungalows. Bespoke highland tours with Red Elephant Travels.",
     keywords: 'Sri Lanka hill country, Ella tours, Nuwara Eliya sightseeing, Nine Arch Bridge, Ceylon tea trails, Horton Plains',

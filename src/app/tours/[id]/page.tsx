@@ -1,16 +1,12 @@
-import { Metadata, ResolvingMetadata } from 'next'
+import type { Metadata } from 'next'
 import { getPackageById } from '../../data/packages'
 import TourDetailClient from './TourDetailClient'
 
 interface Props {
-  params: { id: string }
-  searchParams: { [key: string]: string | string[] | undefined }
+  params: Promise<{ id: string }>
 }
 
-export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
   const pkg = getPackageById(id)
 
@@ -21,6 +17,7 @@ export async function generateMetadata(
   }
 
   return {
+    alternates: { canonical: `/tours/${pkg.id}` },
     title: `${pkg.title} | ${pkg.duration} Sri Lanka Tour | Red Elephant`,
     description: pkg.tagline || pkg.overview.substring(0, 160) + '...',
     keywords: `${pkg.title}, Sri Lanka tour, ${pkg.duration} trip, Red Elephant Travels, ${pkg.category} adventure`,

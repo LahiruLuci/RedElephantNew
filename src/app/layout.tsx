@@ -5,9 +5,10 @@ import PageTransition from './components/NavigationProgress';
 import ScrollToTop from './components/ScrollToTop';
 import WhatsAppButton from './components/WhatsAppButton';
 import ScrollToTopButton from './components/ScrollToTopButton';
+import { siteUrl } from './site-url';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://redelephanttravels.com'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Red Elephant Travels & Tours | Premium Sri Lanka Experiences",
     template: "%s | Red Elephant Travels"
