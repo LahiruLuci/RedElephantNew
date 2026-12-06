@@ -1,0 +1,82 @@
+.itinerary {
+    margin-top: clamp(60px, 8vw, 100px);
+    font-family: 'Outfit', sans-serif;
+}
+
+.itinerary h2 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.intro,
+.day p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.7;
+}
+
+.intro {
+    max-width: 650px;
+}
+
+.days {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.day {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 16px;
+    padding: clamp(20px, 3vw, 32px);
+}
+
+.day + .day {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dayLabel {
+    padding-top: 3px;
+    color: #66BB6A;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.day h3 {
+    margin: 0 0 6px;
+    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+    line-height: 1.25;
+}
+
+.planLink.planLink,
+.packageLink.packageLink {
+    justify-content: center;
+    padding: 14px 32px;
+    text-decoration: none;
+}
+
+.planLink.planLink {
+    background: #C9A96E;
+}
+
+.packageLink.packageLink {
+    border: 1.5px solid #66BB6A;
+    background: transparent;
+    color: #66BB6A;
+}
+
+@media (max-width: 640px) {
+    .day {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}

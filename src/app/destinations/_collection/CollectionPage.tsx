@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 
 interface Destination {
@@ -29,7 +29,11 @@ interface CollectionData {
     relatedTour: { label: string; href: string };
 }
 
-export default function CollectionPage({ data }: { data: CollectionData }) {
+export default function CollectionPage({ data, children, tourActions }: {
+    data: CollectionData;
+    children?: ReactNode;
+    tourActions?: ReactNode;
+}) {
     const router = useRouter();
     const [windowWidth, setWindowWidth] = useState(0);
     const [scrolled, setScrolled] = useState(0);
@@ -543,6 +547,8 @@ export default function CollectionPage({ data }: { data: CollectionData }) {
                 </div>
 
                 {/* ═══════════ CTA BANNER ═══════════ */}
+                {children}
+
                 <div style={{ marginTop: isMobile ? 60 : 100 }}>
                     <div className="cta-section">
                         {/* Background accent blob */}
@@ -591,13 +597,13 @@ export default function CollectionPage({ data }: { data: CollectionData }) {
                             display: 'flex', gap: 14, justifyContent: 'center',
                             flexWrap: 'wrap', position: 'relative',
                         }}>
-                            <button
+                            {tourActions ?? <button
                                 className="explore-btn"
                                 style={{ background: gold, color: '#07080A', padding: '14px 32px', fontSize: '0.82rem' }}
                                 onClick={() => router.push(data.relatedTour.href)}
                             >
                                 View {data.relatedTour.label} →
-                            </button>
+                            </button>}
                             <button
                                 style={{
                                     display: 'inline-flex', alignItems: 'center', gap: 10,

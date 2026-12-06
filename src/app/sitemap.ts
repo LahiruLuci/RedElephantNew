@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/destinations/beaches' },
     { path: '/destinations/cultural' },
     { path: '/destinations/heritage' },
-    { path: '/destinations/hillcountry' },
+    { path: '/destinations/hillcountry', lastModified: '2026-12-06' },
     { path: '/destinations/seaports', lastModified: '2026-04-23' },
     { path: '/destinations/wildlife' },
   ]
