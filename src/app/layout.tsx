@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     "Discover Sri Lanka's most extraordinary destinations with Red Elephant Travels & Tours. Award-winning luxury tours, honeymoon packages, cultural journeys, wildlife safaris and more. Est. 2009.",
   keywords:
     "Sri Lanka tours, luxury travel Sri Lanka, Red Elephant Travels, Sri Lanka holidays, honeymoon Sri Lanka, cultural tours Sri Lanka, private tours Sri Lanka",
+  verification: {
+    google: "fvdNEtqYGmA8yc1lZbX7QBFSvxr8k0njkPRzpiLYv-k",
+  },
   openGraph: {
     title: "Red Elephant Travels & Tours",
     description:
