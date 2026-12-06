@@ -57,21 +57,30 @@
     line-height: 1.25;
 }
 
-.planLink.planLink,
-.packageLink.packageLink {
+a.planLink,
+a.whatsappLink {
     justify-content: center;
     padding: 14px 32px;
     text-decoration: none;
 }
 
-.planLink.planLink {
+a.planLink {
     background: #C9A96E;
 }
 
-.packageLink.packageLink {
+a.whatsappLink {
     border: 1.5px solid #66BB6A;
     background: transparent;
     color: #66BB6A;
+}
+
+.itineraryLink {
+    display: inline-block;
+    margin-top: 20px;
+    color: #66BB6A;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 @media (max-width: 640px) {

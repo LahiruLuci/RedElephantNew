@@ -20,6 +20,7 @@ interface CollectionData {
     title: string;
     subtitle: string;
     headline: string;
+    heroSupportingText?: string;
     description: string;
     heroImage: string;
     accentColor: string;
@@ -239,7 +240,7 @@ export default function CollectionPage({ data, children, tourActions }: {
             <div style={{
                 position: 'relative',
                 height: isMobile ? '75vh' : '90vh',
-                minHeight: isMobile ? 500 : 600,
+                minHeight: isMobile ? (data.heroSupportingText ? 580 : 500) : 600,
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'flex-end',
@@ -293,6 +294,17 @@ export default function CollectionPage({ data, children, tourActions }: {
                     }}>
                         {data.headline}
                     </h1>
+
+                    {data.heroSupportingText && (
+                        <p style={{
+                            fontFamily: 'Outfit, sans-serif',
+                            fontSize: isMobile ? '1.25rem' : 'clamp(1.5rem, 3vw, 2.25rem)',
+                            fontWeight: 700, color: 'white',
+                            margin: '0 0 12px', lineHeight: 1.15,
+                        }}>
+                            {data.heroSupportingText}
+                        </p>
+                    )}
 
                     <p style={{
                         fontFamily: 'Outfit, sans-serif',

@@ -16,15 +16,16 @@ const hillcountryData = {
     title: 'Hill Country',
     subtitle: 'Misty Mountains & Tea Trails',
     headline: 'Sri Lanka Hill Country Tours & Scenic Itineraries',
+    heroSupportingText: 'Above the Clouds, Among the Tea',
     description: 'Rising from steaming jungle lowlands to alpine plateaus carpeted in endless tea bushes, Sri Lanka\'s hill country is a world of misty waterfalls, colonial bungalows, scenic train journeys, and wild highlands. The air is crisp, the tea is fresh, and the views are absolutely breathtaking.',
     heroImage: '/assets/nuwara-eliya/nuwara-eliya-top-banner.webp',
     accentColor: '#66BB6A',
     accentGradient: 'linear-gradient(135deg, #1A3A2A 0%, #66BB6A 100%)',
     stats: [
-        { value: '2,524', label: 'Metres Highest Peak' },
-        { value: '4', label: 'Major Destinations' },
-        { value: '185,000', label: 'Hectares of Tea' },
-        { value: '100+', label: 'Waterfalls' },
+        { value: '2,524m', label: "Sri Lanka's Highest Peak" },
+        { value: '4', label: 'Featured Destinations' },
+        { value: '7 Days', label: 'Highland Retreat Tour' },
+        { value: 'Private', label: 'Customised Tours' },
     ],
     destinations: [
         {
@@ -78,29 +79,30 @@ const hillcountryData = {
 const itinerary = [
     {
         title: 'Kandy and the Temple of the Sacred Tooth Relic',
-        description: 'Begin in Kandy with a visit to the Temple of the Sacred Tooth Relic. Walk around Kandy Lake for a view back toward the temple before spending the night in the city.',
+        description: 'Visit the Temple of the Sacred Tooth Relic and see a traditional Kandyan dance performance.',
     },
     {
-        title: 'Peradeniya and the tea estates of Nuwara Eliya',
-        description: 'Start at the Royal Botanic Gardens in Peradeniya, then drive into Ceylon tea country. Stop at a tea estate to see how the leaves are processed and taste a freshly brewed cup. Stay in Nuwara Eliya and take a short walk through Victoria Park if time allows.',
+        title: 'On to Nuwara Eliya',
+        description: 'Visit the Royal Botanic Gardens in Peradeniya and stop at Ramboda Falls on the drive into tea country.',
     },
     {
-        title: 'Horton Plains and a second night in Nuwara Eliya',
-        description: 'Leave early for Horton Plains National Park, where the walking circuit takes in the World’s End escarpment and Baker’s Falls. Return to Nuwara Eliya for a quieter afternoon by Gregory Lake.',
+        title: 'Horton Plains and Ceylon tea',
+        description: 'Walk to World’s End and Baker’s Falls, then visit a tea factory near Nuwara Eliya.',
     },
     {
         title: 'The scenic train from Nanu Oya to Ella',
-        description: 'Transfer to Nanu Oya station for the train to Ella through tea-covered slopes and pockets of cloud forest. Reserve seats ahead when available, with a road transfer as an alternative. Spend the evening in Ella.',
+        description: 'Ride from Nanu Oya to Ella through tea estates and forested hills.',
     },
     {
         title: 'Little Adam’s Peak and Nine Arch Bridge',
-        description: 'Walk up Little Adam’s Peak for views across Ella Gap, then visit Nine Arch Bridge from a designated viewpoint. Stop at Ravana Falls on the road toward Wellawaya if you’re continuing south.',
+        description: 'Walk up Little Adam’s Peak for views across Ella Gap, then visit Nine Arch Bridge.',
     },
 ];
 
 export default function HillCountryPage() {
     const highlandRetreat = getPackageById('highland-retreat');
     const packageInterest = highlandRetreat ? `${highlandRetreat.title} – ${highlandRetreat.days} Days` : '';
+    const whatsappMessage = `Hello! I’m interested in Sri Lanka Hill Country tours, especially the ${highlandRetreat?.title ?? 'Highland Retreat'} itinerary. Could you help me plan a private trip?`;
 
     return (
         <CollectionPage
@@ -110,15 +112,20 @@ export default function HillCountryPage() {
                     <Link className={`explore-btn ${styles.planLink}`} href={`/?package=${encodeURIComponent(packageInterest)}#contact`}>
                         Plan My Hill Country Tour
                     </Link>
-                    <Link className={`explore-btn ${styles.packageLink}`} href={hillcountryData.relatedTour.href}>
-                        View {hillcountryData.relatedTour.label} →
-                    </Link>
+                    <a
+                        className={`explore-btn ${styles.whatsappLink}`}
+                        href={`https://wa.me/94773157171?text=${encodeURIComponent(whatsappMessage)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Ask on WhatsApp
+                    </a>
                 </>
             }
         >
             <section className={styles.itinerary} aria-labelledby="hill-country-itinerary">
-                <h2 id="hill-country-itinerary">Suggested Five-Day Hill Country Itinerary</h2>
-                <p className={styles.intro}>Start in Kandy, spend two nights in Nuwara Eliya, and finish in Ella. This route gives you a full day for Horton Plains and a separate day for the scenic railway.</p>
+                <h2 id="hill-country-itinerary">Hill Country Itinerary Preview</h2>
+                <p className={styles.intro}>Follow the first five days of Highland Retreat from Kandy through Nuwara Eliya to Ella.</p>
                 <ol className={styles.days}>
                     {itinerary.map(({ title, description }, index) => (
                         <li key={title} className={styles.day}>
@@ -130,6 +137,9 @@ export default function HillCountryPage() {
                         </li>
                     ))}
                 </ol>
+                <Link className={styles.itineraryLink} href={hillcountryData.relatedTour.href}>
+                    View the full seven-day {hillcountryData.relatedTour.label} →
+                </Link>
             </section>
         </CollectionPage>
     );
