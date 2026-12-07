@@ -561,7 +561,7 @@ export default function WeddingsDetailPage() {
                 <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
                     <Image
                         src="/assets/weddingpage-hero.jpg"
-                        alt="Royal Ceremony"
+                        alt="Newlywed couple in red and gold wedding attire by a resort pool"
                         fill
                         style={{
                             objectFit: 'cover',
