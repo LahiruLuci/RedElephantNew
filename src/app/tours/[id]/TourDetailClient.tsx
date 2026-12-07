@@ -313,6 +313,30 @@ export default function TourDetailClient({ pkg }: { pkg: any }) {
                             </div>
                         ))}
                     </div>
+                    {/* Phase 6 Step 2: enquiry button in the hero — the tour page previously had no
+                        enquiry button at all. Same crimson-pill style + arrow as the "Chat With Us"
+                        button at the bottom of this page, and the same ?package= link the FAQ uses,
+                        so the homepage form opens with this tour pre-selected. */}
+                    <div style={{ animation: 'tdFadeUp .8s ease .3s both' }}>
+                        <a href={`/?package=${encodeURIComponent(`${pkg.title} – ${pkg.days} Days`)}#contact`} style={{
+                            display: 'inline-flex', alignItems: 'center', gap: 9,
+                            background: `linear-gradient(135deg,${pkg.accent},${pkg.accent}BB)`,
+                            color: 'white', textDecoration: 'none',
+                            fontFamily: 'var(--font-accent)', fontSize: '0.82rem', fontWeight: 800,
+                            letterSpacing: '.12em', textTransform: 'uppercase',
+                            padding: '14px 26px', borderRadius: 50,
+                            boxShadow: `0 6px 22px ${pkg.accent}55`,
+                            transition: 'transform .2s, box-shadow .2s',
+                        }}
+                            onMouseEnter={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.transform = 'translateY(-2px)'; el.style.boxShadow = `0 10px 28px ${pkg.accent}66`; }}
+                            onMouseLeave={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.transform = 'none'; el.style.boxShadow = `0 6px 22px ${pkg.accent}55`; }}
+                        >
+                            Plan My Trip
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
 
