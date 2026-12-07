@@ -11,14 +11,63 @@ import TravelBlog from "./components/TravelBlog";
 import PartnersAwards from "./components/PartnersAwards";
 import TestimonialsSection from "./components/TestimonialsSection";
 import CTASection from "./components/CTASection";
+import SEOStructuredData from "./components/seo/SEOStructuredData";
+import { siteUrl } from "./site-url";
+
+const homeDescription =
+  "Sri Lanka tour packages with a private driver and tailor-made itinerary — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  // Absolute title: the layout template would otherwise push this past 65 chars.
+  title: { absolute: "Sri Lanka Tour Packages | Private & Tailor-Made Tours" },
+  description: homeDescription,
+  openGraph: {
+    title: "Sri Lanka Tour Packages | Private & Tailor-Made Tours",
+    description: homeDescription,
+    images: [
+      {
+        url: `${siteUrl}/assets/home-page-hero-image.jpg`,
+        width: 4097,
+        height: 2561,
+        alt: "Sri Lanka tour packages — scenic train journey across Nine Arches Bridge",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sri Lanka Tour Packages | Private & Tailor-Made Tours",
+    description: homeDescription,
+    images: [`${siteUrl}/assets/home-page-hero-image.jpg`],
+  },
+};
+
+// Organisation schema. sameAs is intentionally omitted: the only Facebook URL
+// in the code is a /share/ link (not a profile URL), and Instagram/TripAdvisor
+// links in the footer are placeholder '#'.
+const organisationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  name: "Red Elephant Travels & Tours",
+  url: siteUrl,
+  description: homeDescription,
+  foundingDate: "2009",
+  telephone: "+94 77 315 71 71",
+  email: "redelephant.trv@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "50/5 Rajamahavihara Road, Mirihana",
+    addressLocality: "Kotte",
+    addressCountry: "LK",
+  },
+  areaServed: "Sri Lanka",
 };
 
 export default function Home() {
   return (
-    <main style={{ minHeight: "100vh", width: "100%", overflowX: "hidden" }}>
+    <>
+      <SEOStructuredData data={organisationJsonLd} />
+      <main style={{ minHeight: "100vh", width: "100%", overflowX: "hidden" }}>
       <HeroSection />
       <WhyChooseUs />
       <StatsSection />
@@ -31,6 +80,7 @@ export default function Home() {
       {/* <PartnersAwards /> */}
       <TestimonialsSection />
       <CTASection />
-    </main>
+      </main>
+    </>
   );
 }
