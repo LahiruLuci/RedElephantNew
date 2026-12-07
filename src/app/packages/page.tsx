@@ -638,6 +638,16 @@ export default function PackagesPage() {
               </div>
             )}
 
+            {/* Plan by length — Phase 3 itinerary links */}
+            <div style={{ marginTop: 40, textAlign: 'center', fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: C.muted, lineHeight: 1.9 }}>
+              <span style={{ fontFamily: 'var(--font-accent)', fontSize: '0.86rem', fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase', color: C.dark }}>Plan by length: </span>
+              <a href="/itineraries/7-days" style={{ color: C.crimson, textDecoration: 'none', fontWeight: 600 }}>Sri Lanka itinerary 7 days</a>
+              {' · '}
+              <a href="/itineraries/10-days" style={{ color: C.crimson, textDecoration: 'none', fontWeight: 600 }}>Sri Lanka itinerary 10 days</a>
+              {' · '}
+              <a href="/itineraries/14-days" style={{ color: C.crimson, textDecoration: 'none', fontWeight: 600 }}>Sri Lanka itinerary 14 days</a>
+            </div>
+
             {/* Bottom CTA */}
             <div className="ph-cta">
               <div>
