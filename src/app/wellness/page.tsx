@@ -46,7 +46,7 @@ export default function AdvancedWellnessPage() {
                 <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
                     <Image
                         src="/assets/spa-and-wellness/wellness.webp"
-                        alt="Wellness Hero"
+                        alt="Spa still life with candles, frangipani flowers and balanced stones"
                         fill
                         style={{ objectFit: 'cover', opacity: 0.85 }}
                         priority
@@ -97,7 +97,7 @@ export default function AdvancedWellnessPage() {
                         <div style={{ position: 'relative', paddingBottom: '120%' }}>
                             <Image
                                 src="/assets/traditional-treatment.webp"
-                                alt="Philosophy"
+                                alt="Hands holding an ancient palm-leaf manuscript of Ayurvedic wisdom"
                                 fill
                                 style={{ objectFit: 'cover', borderRadius: '4px' }}
                             />

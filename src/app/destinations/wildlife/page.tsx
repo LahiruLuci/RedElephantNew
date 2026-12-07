@@ -5,7 +5,6 @@ export const metadata: Metadata = {
     alternates: { canonical: '/destinations/wildlife' },
     title: 'Sri Lanka Wildlife Safaris | Yala, Udawalawe & Minneriya',
     description: "Experience the ultimate safari in Sri Lanka. From leopards in Yala to swimming elephants in Gal Oya. Expert-guided wildlife tours with Red Elephant Travels.",
-    keywords: 'Sri Lanka wildlife, leopard safari Yala, elephant gathering Minneriya, Wilpattu national park, Gal Oya boat safari',
 };
 
 const wildlifeData = {
