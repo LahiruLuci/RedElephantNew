@@ -46,8 +46,8 @@ const SITE_STRUCTURE = [
         title: "Destinations",
         links: [
             { label: "Cultural Classic", href: "/tours/cultural-classic" },
-            { label: "Nature & Wildlife", href: "/tours/nature-wildlife" },
-            { label: "Beach Escape", href: "/tours/beach-escape" }
+            { label: "Nature & Wildlife", href: "/tours/wildlife-safari" },
+            { label: "Beach Escape", href: "/tours/coastal-escape" }
         ]
     }
 ];

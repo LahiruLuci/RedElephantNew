@@ -25,7 +25,7 @@ const footerLinks = {
         { label: 'Our Team', href: '/about' },
         { label: 'Sustainability', href: '/about' },
         { label: 'Awards', href: '/about' },
-        { label: 'Blog & Insights', href: '/#blog' },
+        { label: 'Blog & Insights', href: '/#travel-blog' },
         { label: 'Careers', href: '#' },
     ],
     'Support': [
