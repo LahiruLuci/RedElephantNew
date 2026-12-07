@@ -174,7 +174,13 @@ export default function HeroSection() {
                     alt={slide.alt}
                     fill
                     priority
-                    quality={90}
+                    /* Phase 5: hero is full-viewport-width, so sizes="100vw".
+                       quality 90 -> 75: same photo, ~40% smaller file.
+                       (sizes alone can't drop the 3840w candidate on retina
+                       screens — DPR multiplies — the 1920w cap lives in
+                       next.config.ts deviceSizes.) */
+                    sizes="100vw"
+                    quality={75}
                     style={{
                         objectFit: 'cover',
                         objectPosition: isMobile ? slide.posM : slide.posD,
@@ -471,7 +477,11 @@ export default function HeroSection() {
                         onMouseEnter={e => { if (i !== current) e.currentTarget.style.opacity = '0.82'; }}
                         onMouseLeave={e => { if (i !== current) e.currentTarget.style.opacity = '0.52'; }}
                     >
-                        <img src={s.src} alt={s.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        {/* Phase 5: was a plain <img src={s.src}> — the 5 full-size
+                            originals (3.03 MB total) loaded to render 66x50px
+                            thumbs. next/image serves a ~132px derivative instead.
+                            Same 66x50 display size, same crop, no visual change. */}
+                        <Image src={s.src} alt={s.alt} width={132} height={100} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                     </button>
                 ))}
             </div>
