@@ -7,16 +7,13 @@ const WA_MESSAGE = 'Hello! I found you on your website and I would like to inqui
 const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`;
 
 export default function WhatsAppButton() {
-    const [visible, setVisible] = useState(false);
     const [hovered, setHovered] = useState(false);
     const [pulse, setPulse] = useState(true);
 
     useEffect(() => {
-        // Show after 2 seconds
-        const t = setTimeout(() => setVisible(true), 2000);
         // Stop pulse after 6 seconds
         const p = setTimeout(() => setPulse(false), 6000);
-        return () => { clearTimeout(t); clearTimeout(p); };
+        return () => { clearTimeout(p); };
     }, []);
 
     return (
@@ -26,14 +23,6 @@ export default function WhatsAppButton() {
                     0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.6); }
                     70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); }
                     100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
-                }
-                @keyframes waSlideIn {
-                    from { opacity: 0; transform: scale(0.5) translateY(20px); }
-                    to { opacity: 1; transform: scale(1) translateY(0); }
-                }
-                @keyframes waLabelIn {
-                    from { opacity: 0; transform: translateX(10px); max-width: 0; }
-                    to { opacity: 1; transform: translateX(0); max-width: 200px; }
                 }
             `}</style>
 
@@ -54,18 +43,20 @@ export default function WhatsAppButton() {
                     justifyContent: 'center',
                     gap: hovered ? '10px' : '0px',
                     background: '#25D366',
+                    /* Phase 6 Step 2: white border edge + stronger drop shadow so the button
+                       stands out on dark photos as well as light ones (it used to be a dark,
+                       low-contrast circle on dark heroes). */
+                    border: '3px solid #FFFFFF',
                     borderRadius: '50px',
                     padding: hovered ? '14px 22px 14px 18px' : '15px',
                     boxShadow: hovered
-                        ? '0 12px 40px rgba(37,211,102,0.55), 0 4px 16px rgba(0,0,0,0.18)'
-                        : '0 6px 28px rgba(37,211,102,0.4), 0 3px 10px rgba(0,0,0,0.15)',
+                        ? '0 12px 40px rgba(37,211,102,0.55), 0 4px 16px rgba(0,0,0,0.28)'
+                        : '0 8px 28px rgba(0,0,0,0.35), 0 3px 10px rgba(0,0,0,0.2)',
                     textDecoration: 'none',
                     transition: 'all 0.35s cubic-bezier(0.34,1.56,0.64,1)',
-                    animation: visible
-                        ? `waSlideIn 0.55s cubic-bezier(0.34,1.56,0.64,1) both, ${pulse ? 'waPulse 2s ease-out 2.5s 3' : 'none'}`
-                        : 'none',
-                    opacity: visible ? 1 : 0,
-                    pointerEvents: visible ? 'all' : 'none',
+                    /* Phase 6 Step 2: visible immediately — the old 2-second delay + slide-in
+                       fade meant visitors missed it at first. Only the attention pulse remains. */
+                    animation: pulse ? 'waPulse 2s ease-out 2.5s 3' : 'none',
                     transform: hovered ? 'translateY(-3px)' : 'translateY(0)',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',

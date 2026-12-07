@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { packages } from '../data/packages';
 
 /* ── palette ───────────────────────────────────────────── */
@@ -539,6 +540,23 @@ export default function PackagesPage() {
           <p className="ph-sub">
             From ancient temple trails to leopard safaris, moonlit beach villas and highland tea estates — every package is crafted by experts who live and breathe Sri Lanka.
           </p>
+
+          {/* Phase 6 Step 2: enquiry button at the top of the page — the only enquiry route
+              on /packages was the "Request Custom Tour" button at the very bottom, after the
+              whole grid. Same crimson pill as the "Show All Packages" button below. */}
+          <Link href="/#contact" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            background: `linear-gradient(135deg,${C.darkRed},${C.crimson})`, color: C.white,
+            textDecoration: 'none', fontFamily: 'var(--font-accent)', fontSize: '0.9rem',
+            fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase',
+            padding: '13px 28px', borderRadius: 50, marginTop: 24,
+            boxShadow: '0 6px 20px rgba(196,30,58,.28)',
+          }}>
+            Plan My Trip
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+            </svg>
+          </Link>
 
           {/* Stats */}
           <div className="ph-stats">

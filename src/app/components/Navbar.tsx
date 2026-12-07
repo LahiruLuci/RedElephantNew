@@ -74,13 +74,14 @@ export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [mobileDestOpen, setMobileDestOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
+    const [wide, setWide] = useState(false); // Phase 6 Step 2: header CTA needs room; hidden on narrow desktop
     const [mounted, setMounted] = useState(false);
     const megaRef = useRef<HTMLDivElement>(null);
 
     /* ── window width tracker + mount guard ── */
     useEffect(() => {
         setMounted(true);
-        const check = () => setIsMobile(window.innerWidth <= MOBILE_BP);
+        const check = () => { setIsMobile(window.innerWidth <= MOBILE_BP); setWide(window.innerWidth > 1280); };
         check();
         window.addEventListener('resize', check);
         return () => window.removeEventListener('resize', check);
@@ -566,6 +567,30 @@ export default function Navbar() {
                                     );
                                 })}
 
+                                {/* Phase 6 Step 2: header enquiry button — same crimson pill + label as the
+                                    hero ("Plan My Trip") and the mobile menu CTA, links to the homepage
+                                    enquiry form. Shown only on wide desktop (>1280px): at narrower widths
+                                    the scrolled header (migrated links + logo) already fills the bar, so the
+                                    button would overflow. Narrow desktop still has the page-level buttons
+                                    and the WhatsApp button; mobile has the menu CTA below. */}
+                                {wide && (
+                                    <Link href="/#contact" style={{
+                                        display: 'inline-flex', alignItems: 'center', gap: '8px',
+                                        background: 'var(--gradient-primary)',
+                                        color: 'white', textDecoration: 'none',
+                                        fontFamily: 'var(--font-accent)', fontWeight: 700, fontSize: '0.82rem',
+                                        letterSpacing: '0.1em', textTransform: 'uppercase',
+                                        padding: '10px 20px', borderRadius: '50px',
+                                        boxShadow: 'var(--shadow-red)',
+                                        marginLeft: '10px', whiteSpace: 'nowrap', flexShrink: 0,
+                                    }}>
+                                        Plan My Trip
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                                        </svg>
+                                    </Link>
+                                )}
+
                             </nav>
                         </>
                     )}
@@ -759,9 +784,11 @@ export default function Navbar() {
                         );
                     })}
 
-                    {/* Contact CTA at bottom */}
+                    {/* Contact CTA at bottom — Phase 6 Step 2: same label + destination as the
+                        header button (homepage enquiry form), so one "Plan My Trip" action works
+                        the same on mobile and desktop. */}
                     <div style={{ marginTop: '36px' }}>
-                        <Link href="/contact" onClick={() => setMobileOpen(false)} style={{
+                        <Link href="/#contact" onClick={() => setMobileOpen(false)} style={{
                             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
                             background: 'var(--gradient-primary)',
                             color: 'white', textDecoration: 'none',
@@ -770,7 +797,7 @@ export default function Navbar() {
                             padding: '14px 28px', borderRadius: '50px',
                             boxShadow: 'var(--shadow-red)',
                         }}>
-                            Plan Your Trip
+                            Plan My Trip
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
                             </svg>
