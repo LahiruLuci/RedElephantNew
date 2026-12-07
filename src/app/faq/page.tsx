@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import SEOStructuredData from '../components/seo/SEOStructuredData';
 
 const C = {
     dark: '#0A0705',
@@ -38,8 +39,20 @@ const FAQS = [
 export default function FAQPage() {
     const [openIdx, setOpenIdx] = useState<number | null>(0);
 
+    // FAQPage schema built from the exact Q&As shown on this page — nothing invented.
+    const faqJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        })),
+    };
+
     return (
         <main style={{ background: C.cream, minHeight: '100vh', paddingBottom: 120 }}>
+            <SEOStructuredData data={faqJsonLd} />
             <style>{`
                 @keyframes slideDown {
                     from { opacity: 0; max-height: 0; }

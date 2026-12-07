@@ -1,9 +1,24 @@
 import Image from 'next/image';
+import { siteUrl } from '../site-url';
 
 export const metadata = {
     alternates: { canonical: '/about' },
-    title: 'About Us | Red Elephant Travels & Tours',
-    description: 'Learn about the passionate team behind Sri Lanka\'s premier luxury travel experiences.',
+    // Absolute title: the title already contains the brand, so the layout
+    // template would duplicate "Red Elephant Travels".
+    title: { absolute: 'About Red Elephant Travels | Sri Lanka Tour Operator Since 2009' },
+    description: 'About Red Elephant Travels, a Sri Lanka tour operator since 2009. Private, tailor-made tours crafted by local experts — 20+ years, 3,000+ happy travellers.',
+    openGraph: {
+      title: 'About Red Elephant Travels | Sri Lanka Tour Operator Since 2009',
+      description: 'About Red Elephant Travels, a Sri Lanka tour operator since 2009. Private, tailor-made tours crafted by local experts — 20+ years, 3,000+ happy travellers.',
+      images: [
+        {
+          url: `${siteUrl}/assets/about-us.webp`,
+          width: 1712,
+          height: 1141,
+          alt: 'Sri Lanka landscape — Red Elephant Travels tour operator since 2009',
+        },
+      ],
+    },
 };
 
 export default function AboutPage() {

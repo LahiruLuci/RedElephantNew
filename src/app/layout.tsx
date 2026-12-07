@@ -10,23 +10,36 @@ import { siteUrl } from './site-url';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Red Elephant Travels & Tours | Premium Sri Lanka Experiences",
+    default: "Red Elephant Travels & Tours | Sri Lanka Tour Packages",
     template: "%s | Red Elephant Travels"
   },
   description:
-    "Discover Sri Lanka's most extraordinary destinations with Red Elephant Travels & Tours. Award-winning luxury tours, honeymoon packages, cultural journeys, wildlife safaris and more. Est. 2009.",
-  keywords:
-    "Sri Lanka tours, luxury travel Sri Lanka, Red Elephant Travels, Sri Lanka holidays, honeymoon Sri Lanka, cultural tours Sri Lanka, private tours Sri Lanka",
+    "Sri Lanka tour packages with a private driver and tailor-made itinerary — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
   verification: {
     google: "fvdNEtqYGmA8yc1lZbX7QBFSvxr8k0njkPRzpiLYv-k",
   },
   openGraph: {
-    title: "Red Elephant Travels & Tours",
+    title: "Sri Lanka Tour Packages | Private & Tailor-Made Tours",
     description:
-      "Sri Lanka's most loved premium travel specialist. 15+ years crafting extraordinary journeys.",
+      "Sri Lanka tour packages with a private driver and tailor-made itinerary — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
     type: "website",
     siteName: "Red Elephant Travels",
     locale: 'en_LK',
+    images: [
+      {
+        url: `${siteUrl}/assets/home-page-hero-image.jpg`,
+        width: 4097,
+        height: 2561,
+        alt: "Sri Lanka tour packages — scenic train journey across Nine Arches Bridge",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sri Lanka Tour Packages | Private & Tailor-Made Tours",
+    description:
+      "Sri Lanka tour packages with a private driver and tailor-made itinerary — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
+    images: [`${siteUrl}/assets/home-page-hero-image.jpg`],
   },
   robots: {
     index: true,
