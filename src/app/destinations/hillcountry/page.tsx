@@ -8,7 +8,6 @@ export const metadata: Metadata = {
     alternates: { canonical: '/destinations/hillcountry' },
     title: 'Sri Lanka Hill Country Tours | Ella, Nuwara Eliya & Tea Estates',
     description: 'Plan a Sri Lanka Hill Country tour from Kandy to Ella via Nuwara Eliya, with Ceylon tea estates, a scenic train ride, Horton Plains and Nine Arch Bridge.',
-    keywords: 'Sri Lanka hill country, Ella tours, Nuwara Eliya sightseeing, Nine Arch Bridge, Ceylon tea trails, Horton Plains',
 };
 
 const hillcountryData = {

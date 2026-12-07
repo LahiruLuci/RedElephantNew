@@ -5,7 +5,6 @@ export const metadata: Metadata = {
     alternates: { canonical: '/destinations/beaches' },
     title: 'Luxury Beach Destinations Sri Lanka | Sun & Sand Tours',
     description: "Explore Sri Lanka's finest shores from Hikkaduwa to Trincomalee. Pristine beaches, whale watching, and bespoke coastal experiences with Red Elephant Travels.",
-    keywords: 'Sri Lanka beaches, whale watching Mirissa, surfing Hikkaduwa, Galle Fort, Trincomalee beach',
 };
 
 const beachesData = {
