@@ -40,7 +40,7 @@ export default function AboutPage() {
                 <div style={{ position: 'absolute', inset: 0 }}>
                     <Image
                         src="/assets/about-us.webp"
-                        alt="Sri Lanka landscape"
+                        alt="Balanced stones stacked in a green forest"
                         fill
                         style={{ objectFit: 'cover', transform: 'scale(1.05)' }}
                         priority
@@ -98,7 +98,7 @@ export default function AboutPage() {
                     
                     {/* Image side */}
                     <div style={{ position: 'relative', aspectRatio: '4/5', borderRadius: '24px', overflow: 'hidden' }}>
-                        <Image src="/assets/destination-new-images/colombo-night.webp" alt="Sri Lankan Culture" fill style={{ objectFit: 'cover' }} />
+                        <Image src="/assets/destination-new-images/colombo-night.webp" alt="Colombo skyline at night, Sri Lanka" fill style={{ objectFit: 'cover' }} />
                         <div style={{ position: 'absolute', inset: 0, border: '1px solid rgba(201,169,110,0.2)', borderRadius: '24px', zIndex: 2 }} />
                     </div>
 

@@ -604,7 +604,7 @@ export default function Navbar() {
                     {/* Mini logo */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <div style={{ position: 'relative', width: '36px', height: '36px', flexShrink: 0 }}>
-                            <Image src="/assets/headder-logo.png" alt="Logo" fill style={{ objectFit: 'contain' }} />
+                            <Image src="/assets/headder-logo.png" alt="Red Elephant Travels" fill style={{ objectFit: 'contain' }} />
                         </div>
                         <div style={{ fontFamily: 'var(--font-heading)', color: '#1C1A18', fontWeight: 700, fontSize: '1.14rem' }}>
                             <span style={{ color: '#C41E3A' }}>Red</span> Elephant Travels
