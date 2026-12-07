@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { packages as tourPackages } from '../data/packages';
 
 /* ─── tokens ─── */
 const crimson = '#C41E3A';
@@ -11,110 +12,31 @@ const ivory = '#F8F5F0';
 const muted = '#8A8074';
 
 /* ─── data ─── */
-const packages = [
-    {
-        id: 'cultural-classic',
-        category: 'culture',
-        title: 'Cultural Classic',
-        subtitle: "Sri Lanka's Ancient Heart",
-        image: '/assets/culture-package/sigiriya.webp',
-        // price: 1290,
-        duration: '9 Days / 8 Nights',
-        // group: 'Up to 12',
-        difficulty: 'Easy',
-        // badge: 'Best Seller',
-        // badgeColor: crimson,
-        highlights: ['Sigiriya Rock Fortress', 'Temple of the Tooth', 'Dambulla Cave Temple', 'Polonnaruwa Ruins'],
-        accent: '#B97C3A',
-        rating: 4.9,
-        reviews: 312,
-    },
-    {
-        id: 'coastal-escape',
-        category: 'beach',
-        title: 'Coastal Escape',
-        subtitle: 'Sun, Surf & Serenity',
-        image: '/assets/mirissa-home-page-hero.webp',
-        // price: 980,
-        duration: '5 Days / 4 Nights',
-        // group: 'Up to 10',
-        difficulty: 'Easy',
-        // badge: 'Popular',
-        // badgeColor: '#2D9CDB',
-        highlights: ['Hikkaduwa Reef Snorkelling', 'Mirissa Whale Watching', 'Unawatuna Sunset Beach', 'Galle Fort Walk'],
-        accent: '#2D9CDB',
-        rating: 4.8,
-        reviews: 195,
-    },
-    {
-        id: 'wildlife-safari',
-        category: 'wildlife',
-        title: 'Ultimate Safari',
-        subtitle: 'Giants, Leopards & Wild Skies',
-        image: '/assets/yala-national-park-1.webp',
-        // price: 1490,
-        duration: '8 Days / 7 Nights',
-        // group: 'Up to 8',
-        difficulty: 'Moderate',
-        // badge: 'Premium',
-        // badgeColor: '#D4842A',
-        highlights: ['Yala Leopard Safari', 'Minneriya Elephant Gathering', 'Udawalawe Sunrise Drive', 'Expert Naturalist Guide'],
-        accent: '#D4842A',
-        rating: 4.9,
-        reviews: 178,
-    },
-    {
-        id: 'highland-retreat',
-        category: 'nature',
-        title: 'Highland Retreat',
-        subtitle: 'Tea, Mist & Mountain Trails',
-        image: '/assets/horton-plains-1.webp',
-        // price: 1150,
-        duration: '7 Days / 6 Nights',
-        // group: 'Up to 10',
-        difficulty: 'Moderate',
-        // badge: 'Scenic',
-        // badgeColor: '#52B788',
-        highlights: ["World's End Hike", 'Tea Factory Tour', 'Nine Arch Bridge', 'Nuwara Eliya Gardens'],
-        accent: '#52B788',
-        rating: 4.8,
-        reviews: 241,
-    },
-    {
-        id: 'adventure-rush',
-        category: 'adventure',
-        title: 'Adventure Rush',
-        subtitle: 'Rapids, Peaks & Adrenaline',
-        image: '/assets/kitulgala-1.webp',
-        // price: 1080,
-        duration: '8 Days / 7 Nights',
-        // group: 'Up to 8',
-        difficulty: 'Challenging',
-        // badge: 'Thrilling',
-        // badgeColor: '#A855F7',
-        highlights: ['Kitulgala White Water Rafting', 'Rock Climbing Ella', 'Zip-line Adventures', 'Rain Forest Trekking'],
-        accent: '#A855F7',
-        rating: 4.7,
-        reviews: 143,
-    },
-    {
-        id: 'honeymoon-bliss',
-        category: 'beach',
-        title: 'Honeymoon Bliss',
-        subtitle: 'Romance Across the Island',
-        image: '/assets/tour-category/honeymoon-bliss.webp',
-        // price: 2490,
-        duration: '12 Days / 11 Nights',
-        // group: 'Couple',
-        difficulty: 'Easy',
-        // badge: '✦ Luxury',
-        // badgeColor: '#F0A0B8',
-        highlights: ['Private Beach Villa', 'Couples Spa Ritual', 'Sunset Sailing', 'Fine Dining by the Sea'],
-        accent: '#C4687A',
-        rating: 5.0,
-        reviews: 88,
-    },
-];
+// Card presentation that lives only here (image, accent, category, difficulty).
+// Everything else — title, subtitle, duration, rating, reviews, highlights —
+// comes from src/app/data/packages.ts, the single source of truth used by the
+// tour pages, so the homepage cards can never drift from the tour pages again.
+// Prices are deliberately NOT shown on the cards (Phase 4 decision), so the
+// price field from packages.ts is not used here.
+const cardExtras: Record<string, { image: string; accent: string; category: string; difficulty: string }> = {
+    'cultural-classic': { image: '/assets/culture-package/sigiriya.webp', accent: '#B97C3A', category: 'culture', difficulty: 'Easy' },
+    'coastal-escape': { image: '/assets/mirissa-home-page-hero.webp', accent: '#2D9CDB', category: 'beach', difficulty: 'Easy' },
+    'wildlife-safari': { image: '/assets/yala-national-park-1.webp', accent: '#D4842A', category: 'wildlife', difficulty: 'Moderate' },
+    'highland-retreat': { image: '/assets/horton-plains-1.webp', accent: '#52B788', category: 'nature', difficulty: 'Moderate' },
+    'adventure-rush': { image: '/assets/kitulgala-1.webp', accent: '#A855F7', category: 'adventure', difficulty: 'Challenging' },
+    'honeymoon-bliss': { image: '/assets/tour-category/honeymoon-bliss.webp', accent: '#C4687A', category: 'beach', difficulty: 'Easy' },
+};
+
+const packages = tourPackages.map((t) => ({
+    ...cardExtras[t.id],
+    id: t.id,
+    title: t.title,
+    subtitle: t.subtitle,
+    duration: t.duration,
+    rating: t.rating,
+    reviews: t.reviews,
+    highlights: t.highlights,
+}));
 
 const tabs = [
     { key: 'all', label: 'All Packages' },
