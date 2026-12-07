@@ -140,9 +140,22 @@ export default async function TourDetailPage({ params }: Props) {
     },
   }
 
+  // Breadcrumb schema. There is no /tours index route (the tour listing is
+  // /packages), so the middle step points there rather than at a 404.
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Tours', item: `${siteUrl}/packages` },
+      { '@type': 'ListItem', position: 3, name: tourPrimaryName[pkg.id] ?? pkg.title, item: `${siteUrl}/tours/${pkg.id}` },
+    ],
+  }
+
   return (
     <>
       <SEOStructuredData data={tourJsonLd} />
+      <SEOStructuredData data={breadcrumbJsonLd} />
       <TourDetailClient pkg={pkg} />
     </>
   )

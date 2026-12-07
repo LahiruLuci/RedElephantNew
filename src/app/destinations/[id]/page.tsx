@@ -3,6 +3,8 @@
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { destinations, Attraction, Activity } from '../../data/destinations';
+import SEOStructuredData from '../../components/seo/SEOStructuredData';
+import { siteUrl } from '../../site-url';
 
 const baseDark = '#FAFAFA'; // Light theme
 const muted = '#555555';
@@ -46,8 +48,21 @@ export default function DestinationDetail() {
         );
     }
 
+    // Breadcrumb schema. There is no /destinations index route, so the trail
+    // is Home > [destination] rather than linking a middle step at a 404.
+    const breadcrumbJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+            { '@type': 'ListItem', position: 2, name: data.name, item: `${siteUrl}/destinations/${id}` },
+        ],
+    };
+
     return (
-        <div style={{ background: baseDark, minHeight: '100vh', color: '#111518', overflowX: 'hidden', position: 'relative' }}>
+        <>
+            <SEOStructuredData data={breadcrumbJsonLd} />
+            <div style={{ background: baseDark, minHeight: '100vh', color: '#111518', overflowX: 'hidden', position: 'relative' }}>
 
             {/* Ambient Background Blur Entities for high-end aesthetic */}
             <div style={{ position: 'absolute', top: '15%', left: '-15%', width: '40%', height: '30%', background: `${gold}11`, borderRadius: '50%', filter: 'blur(140px)', pointerEvents: 'none', zIndex: 0 }} />
@@ -544,5 +559,6 @@ export default function DestinationDetail() {
 
 
         </div>
+        </>
     );
 }
