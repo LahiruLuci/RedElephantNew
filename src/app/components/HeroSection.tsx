@@ -198,7 +198,7 @@ export default function HeroSection() {
                 >
                     <Image
                         src={nextSlide.src}
-                        alt=""
+                        alt={nextSlide.alt}
                         fill
                         style={{
                             objectFit: 'cover',
