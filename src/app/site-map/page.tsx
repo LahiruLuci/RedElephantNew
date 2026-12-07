@@ -26,6 +26,14 @@ const SITE_STRUCTURE = [
         ]
     },
     {
+        title: "Itineraries",
+        links: [
+            { label: "Sri Lanka Itinerary 7 Days", href: "/itineraries/7-days" },
+            { label: "Sri Lanka Itinerary 10 Days", href: "/itineraries/10-days" },
+            { label: "Sri Lanka Itinerary 14 Days", href: "/itineraries/14-days" }
+        ]
+    },
+    {
         title: "Support & Legal",
         links: [
             { label: "FAQ", href: "/faq" },

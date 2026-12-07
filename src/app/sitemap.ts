@@ -11,6 +11,7 @@ type SitemapEntry = MetadataRoute.Sitemap[number]
 // the only two dates git can support:
 //   - 2026-12-07: pages whose metadata changed in Phase 1, or whose metadata
 //     changed in Phase 2 (removal of the ignored meta field), or pages created in Phase 2.
+//     Phase 3 pages (itineraries) are also dated 2026-12-07, their creation date.
 //   - 2026-12-06: pages untouched since the initial commit. For the blog
 //     articles this is the last change to the article text itself, which lives
 //     in src/app/components/TravelBlog.tsx (last committed 2026-12-06).
@@ -34,6 +35,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/terms-and-conditions', lastModified: '2026-03-20' },
     { path: '/weddings', lastModified: phase1Date },
     { path: '/wellness', lastModified: phase1Date },
+    { path: '/itineraries/7-days', lastModified: phase1Date, changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/itineraries/10-days', lastModified: phase1Date, changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/itineraries/14-days', lastModified: phase1Date, changeFrequency: 'weekly', priority: 0.8 },
     { path: '/destinations/air-sea-ports', lastModified: initialCommitDate },
     { path: '/destinations/airports', lastModified: initialCommitDate },
     { path: '/destinations/all-ports', lastModified: initialCommitDate },
