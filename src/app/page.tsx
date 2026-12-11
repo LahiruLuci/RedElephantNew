@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import HeroSection from "./components/HeroSection";
 import WhyChooseUs from "./components/WhyChooseUs";
-import StatsSection from "./components/StatsSection";
+// import StatsSection from "./components/StatsSection"; // HIDDEN 11 Dec 2026 — Tom asked to hide the "Our Track Record" / "Numbers That Tell Our Story" section. NOT removed: StatsSection.tsx is still in the repo. To bring it back, uncomment this import and the <StatsSection /> line below.
 import DestinationsSection from "./components/DestinationsSection";
 // import TourCategories from "./components/TourCategories"; // replaced by TourPackages tabs
 import TourPackages from "./components/TourPackages";
@@ -70,7 +70,7 @@ export default function Home() {
       <main style={{ minHeight: "100vh", width: "100%", overflowX: "hidden" }}>
       <HeroSection />
       <WhyChooseUs />
-      <StatsSection />
+      {/* <StatsSection /> — HIDDEN 11 Dec 2026, not removed. See the import above to bring it back. */}
       {/* <DestinationsSection /> */}
       {/* <TourCategories /> — covered by TourPackages tab filter */}
       <TourPackages />
