@@ -4,17 +4,42 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 /* ═══════════════════════════════════════════════════════════════════
-   JOURNEY LINE — "Why Choose Us" section (Phase 8).
-   Replaces the old 6-card grid. A gold route line draws itself down
-   the page as the visitor scrolls (same scroll language as the Scroll
-   Cinema hero above it), lighting up a photo stop for each of the 6
-   real features in sequence. No scroll-jacking: native scrolling only,
-   progress read passively. Content (titles, descriptions, numbers,
-   labels, badges, CTA) is unchanged from the old section.
+   JOURNEY LINE — "Why Choose Us" section (Phase 8b).
+   Replaces the Phase 8 straight centre line with the S-curve from the
+   design board (Concept 1, "The Journey Line"), exactly as boarded:
+   one continuous gold route that weaves around the photo stops as you
+   scroll, lighting each stop up in turn. Same scroll language as the
+   Scroll Cinema hero above it. No scroll-jacking: native scrolling
+   only, progress read passively. Content (titles, descriptions,
+   numbers, labels, badges, CTA) is unchanged from the old section.
+
+   CURVE GEOMETRY — the board's path was drawn for 218px stops
+   (viewBox 0 0 1000 1440). The section is now shorter (180px stops),
+   so the path's Y coordinates are rebuilt from the actual stop
+   rhythm — 6 stops of 180px + 24px gaps = 1200 units — keeping the
+   board's exact X geometry (bulges to x=720 right / x=280 left,
+   joints on the centre x=500, control points at lobe-centre ±20).
+   Copying the 1440-unit Y values verbatim would drift the bottom
+   lobes ~65px away from their discs; rebuilt this way every lobe
+   sits beside its disc (within ~15px at any rendered row height,
+   because both discs and lobes are uniformly spaced). The curve
+   weaves AROUND the discs — it never threads through their centres.
    ═══════════════════════════════════════════════════════════════════ */
 
+/* Board curve, rebuilt for the 180px stop rhythm (see note above).
+   Joints at y = 8, 192, 396, 600, 804, 1008, 1184; short tail to 1196. */
+const CURVE_PATH =
+    'M500,8 C720,80 720,120 500,192 C280,274 280,314 500,396 ' +
+    'C720,478 720,518 500,600 C280,682 280,722 500,804 ' +
+    'C720,886 720,926 500,1008 C280,1076 280,1116 500,1184 L500,1196';
+/* Mobile rail: straight line down the left, as in the board. */
+const RAIL_PATH = 'M32,10 L32,1430';
+
 /* ─── Features: verbatim copy from the old section, plus one photo
-       each — all photos already on the site, no new images. ─── */
+       each — all photos already on the site, no new images.
+       Stop 3 no longer uses /assets/guide.jpg: that file is a grey
+       "800 × 450" placeholder, not a real photo. It now uses a real
+       photo of a traveller hiking in a green forest. ─── */
 const features = [
     {
         icon: (
@@ -56,8 +81,8 @@ const features = [
         label: 'Support',
         title: 'Always By Your Side',
         desc: 'Our dedicated team is available around the clock. Whether a last-minute change or a midnight query — we\'re just one call away.',
-        photo: '/assets/guide.jpg',
-        alt: 'Red Elephant local guide in Sri Lanka',
+        photo: '/assets/tour-category/adventure.webp',
+        alt: 'Traveller with a backpack hiking through a green forest in Sri Lanka',
     },
     {
         icon: (
@@ -124,15 +149,23 @@ function useInView(threshold = 0.12) {
 export default function WhyChooseUs() {
     const { ref, inView } = useInView();
     const lineRef = useRef<HTMLDivElement>(null);
+    const stopRefs = useRef<Array<HTMLDivElement | null>>([]);
+    /* Measured stop-centre fractions (0–1 down the track), refreshed
+       on every scroll/resize pass so the light-up stays aligned even
+       if cards wrap taller on narrow screens. Kept in state (not a
+       ref) because the light-up check reads it during render; the
+       updater returns the previous array unchanged when the values
+       have not moved, so measuring does not re-render by itself. */
+    const [centres, setCentres] = useState<number[]>([]);
     const [hovered, setHovered] = useState<number | null>(null);
     /* Lazy initialiser: reading window during render on the client is
        fine here (the component is client-only). */
     const [reducedMotion, setReducedMotion] = useState(
         () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     );
-    /* Scroll progress through the journey line, 0 → 1. The line starts
-       drawing when its top reaches 85% of the viewport and finishes
-       when its bottom is near the bottom of the viewport. */
+    /* Scroll progress through the journey line, 0 → 1. Board formula:
+       the line starts drawing when its top reaches 78% of the
+       viewport and finishes when its bottom passes that point. */
     const [progress, setProgress] = useState(0);
 
     useEffect(() => {
@@ -153,9 +186,18 @@ export default function WhyChooseUs() {
             if (!el) return;
             const rect = el.getBoundingClientRect();
             const vh = window.innerHeight;
-            const start = vh * 0.85;
-            const total = Math.max(1, rect.height - vh * 0.25);
-            setProgress(clamp01((start - rect.top) / total));
+            const trackHeight = Math.max(1, rect.height);
+            const measured = features.map((_, i) => {
+                const s = stopRefs.current[i];
+                return s ? (s.offsetTop + s.offsetHeight / 2) / trackHeight : 0;
+            });
+            setCentres((prev) =>
+                prev.length === measured.length &&
+                prev.every((v, i) => Math.abs(v - measured[i]) < 0.001)
+                    ? prev
+                    : measured
+            );
+            setProgress(clamp01((vh * 0.78 - rect.top) / trackHeight));
         };
         const onScroll = () => {
             if (!ticking) {
@@ -177,7 +219,16 @@ export default function WhyChooseUs() {
        With reduced motion the line is fully drawn (progress 1) without
        any scroll listener — derived here, never set inside an effect. */
     const effectiveProgress = reducedMotion ? 1 : progress;
-    const isLit = (i: number) => effectiveProgress >= (i + 0.5) / features.length;
+    const isLit = (i: number) => {
+        if (reducedMotion) return true;
+        const threshold =
+            centres.length === features.length && centres[i] > 0
+                ? centres[i] - 0.02
+                : (i + 0.5) / features.length;
+        return effectiveProgress >= threshold;
+    };
+    /* Gold draw amount, shared by the desktop curve and mobile rail. */
+    const dashOffset = 100 - effectiveProgress * 100;
 
     return (
         <section
@@ -186,27 +237,20 @@ export default function WhyChooseUs() {
             style={{
                 position: 'relative',
                 padding: 'clamp(72px,9vw,120px) 0',
-                background: '#F8F5F0',
+                background: 'linear-gradient(180deg, #faf4e8, #f4ead6)',
                 overflow: 'hidden',
             }}
         >
-            <div style={{
-                position: 'absolute', inset: 0, pointerEvents: 'none',
-                backgroundImage: `radial-gradient(circle at 20% 20%, rgba(196,30,58,0.04) 0%, transparent 50%),
-                          radial-gradient(circle at 80% 80%, rgba(196,30,58,0.03) 0%, transparent 50%)`,
-            }} />
-
             <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 clamp(20px,5vw,56px)' }}>
-                <div style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    textAlign: 'center',
-                    marginBottom: 'clamp(52px,7vw,80px)',
-                    opacity: inView ? 1 : 0,
-                    transform: inView ? 'translateY(0)' : 'translateY(28px)',
-                    transition: 'opacity 0.7s ease, transform 0.7s ease',
-                }}>
+                <div
+                    className="jl-header"
+                    style={{
+                        marginBottom: 'clamp(48px,6vw,72px)',
+                        opacity: inView ? 1 : 0,
+                        transform: inView ? 'translateY(0)' : 'translateY(28px)',
+                        transition: 'opacity 0.7s ease, transform 0.7s ease',
+                    }}
+                >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '18px' }}>
                         <div style={{ height: '1px', width: '36px', background: 'linear-gradient(90deg, transparent, #C41E3A)' }} />
                         <span style={{
@@ -241,50 +285,44 @@ export default function WhyChooseUs() {
                     }}>
                         Red Elephant Travels isn&apos;t just a travel company — it&apos;s your gateway to the soul of Sri Lanka, guided by passion, precision, and genuine care.
                     </p>
+
+                    <p style={{
+                        fontFamily: 'var(--font-accent)',
+                        fontSize: '0.8rem', fontWeight: 700,
+                        letterSpacing: '0.28em', textTransform: 'uppercase',
+                        color: '#b8892e',
+                        margin: '18px 0 0',
+                    }}>
+                        ↓ Scroll — follow the line ↓
+                    </p>
                 </div>
 
                 {/* ══ JOURNEY LINE ══ */}
                 <div
                     ref={lineRef}
                     className="jl-stops"
-                    style={{ position: 'relative' }}
+                    style={{ position: 'relative', maxWidth: '1040px', margin: '0 auto' }}
                 >
-                    {/* Track + gold fill that draws itself as you scroll */}
-                    <div
+                    {/* Desktop S-curve: pale base + gold progress, drawn by scroll */}
+                    <svg
                         aria-hidden="true"
-                        className="jl-track"
-                        style={{
-                            position: 'absolute', top: 0, bottom: 0, width: '2px',
-                            background: 'rgba(28,26,24,0.10)',
-                        }}
-                    />
-                    <div
+                        className="jl-curve"
+                        viewBox="0 0 1000 1200"
+                        preserveAspectRatio="none"
+                    >
+                        <path d={CURVE_PATH} fill="none" stroke="#e2d3b4" strokeWidth={3} strokeLinecap="round" />
+                        <path d={CURVE_PATH} fill="none" stroke="#b8892e" strokeWidth={3} strokeLinecap="round" pathLength={100} strokeDasharray="100" strokeDashoffset={dashOffset} />
+                    </svg>
+                    {/* Mobile straight rail, same draw */}
+                    <svg
                         aria-hidden="true"
-                        className="jl-fill"
-                        style={{
-                            position: 'absolute', top: 0, width: '2px',
-                            height: `${effectiveProgress * 100}%`,
-                            background: 'linear-gradient(180deg, #F5D76E, #D4AF37 60%, #C41E3A)',
-                            boxShadow: '0 0 12px rgba(212,175,55,0.55)',
-                        }}
-                    />
-                    {/* Leading dot — the traveller on the line */}
-                    {!reducedMotion && effectiveProgress > 0 && effectiveProgress < 1 && (
-                        <div
-                            aria-hidden="true"
-                            className="jl-dot"
-                            style={{
-                                position: 'absolute',
-                                top: `${effectiveProgress * 100}%`,
-                                width: '14px', height: '14px', borderRadius: '50%',
-                                background: '#D4AF37',
-                                border: '3px solid #FFFFFF',
-                                boxShadow: '0 0 0 3px rgba(212,175,55,0.35), 0 0 16px rgba(212,175,55,0.8)',
-                                transform: 'translate(-50%, -50%)',
-                                zIndex: 3,
-                            }}
-                        />
-                    )}
+                        className="jl-rail"
+                        viewBox="0 0 64 1440"
+                        preserveAspectRatio="none"
+                    >
+                        <path d={RAIL_PATH} fill="none" stroke="#e2d3b4" strokeWidth={3} strokeLinecap="round" />
+                        <path d={RAIL_PATH} fill="none" stroke="#b8892e" strokeWidth={3} strokeLinecap="round" pathLength={100} strokeDasharray="100" strokeDashoffset={dashOffset} />
+                    </svg>
 
                     {features.map((f, i) => {
                         const lit = isLit(i);
@@ -293,37 +331,28 @@ export default function WhyChooseUs() {
                         return (
                             <div
                                 key={i}
+                                ref={(el) => { stopRefs.current[i] = el; }}
                                 className="jl-stop"
-                                style={{
-                                    position: 'relative',
-                                    alignItems: 'center',
-                                    opacity: lit ? 1 : 0,
-                                    transform: lit ? 'translateY(0)' : 'translateY(24px)',
-                                    transition: 'opacity 0.6s ease, transform 0.6s ease',
-                                }}
                             >
                                 {/* Photo disc on the line */}
                                 <div
                                     className="jl-disc"
                                     style={{
-                                        position: 'relative',
-                                        borderRadius: '50%',
-                                        overflow: 'hidden',
-                                        flexShrink: 0,
-                                        border: `3px solid ${lit ? '#D4AF37' : 'rgba(28,26,24,0.14)'}`,
+                                        borderColor: lit ? '#b8892e' : 'rgba(28,26,24,0.14)',
                                         boxShadow: lit
-                                            ? '0 0 0 5px rgba(212,175,55,0.18), 0 10px 32px rgba(0,0,0,0.22)'
+                                            ? '0 0 0 5px rgba(184,137,46,0.18), 0 10px 32px rgba(0,0,0,0.22)'
                                             : '0 4px 16px rgba(0,0,0,0.10)',
-                                        filter: lit ? 'grayscale(0) brightness(1)' : 'grayscale(1) brightness(0.72)',
-                                        transition: 'border-color 0.6s ease, box-shadow 0.6s ease, filter 0.6s ease',
-                                        zIndex: 2,
+                                        filter: lit ? 'grayscale(0)' : 'grayscale(0.7)',
+                                        opacity: lit ? 1 : 0.55,
+                                        transform: lit ? 'scale(1)' : 'scale(0.88)',
+                                        transition: 'border-color 0.6s ease, box-shadow 0.6s ease, filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease',
                                     }}
                                 >
                                     <Image
                                         src={f.photo}
                                         alt={f.alt}
                                         fill
-                                        sizes="(max-width: 959px) 76px, 132px"
+                                        sizes="(max-width: 620px) 52px, 104px"
                                         quality={75}
                                         style={{ objectFit: 'cover' }}
                                     />
@@ -335,18 +364,13 @@ export default function WhyChooseUs() {
                                     onMouseEnter={() => setHovered(i)}
                                     onMouseLeave={() => setHovered(null)}
                                     style={{
-                                        position: 'relative',
-                                        background: '#FFFFFF',
-                                        borderRadius: '18px',
-                                        padding: '32px 28px 28px',
-                                        border: `1.5px solid ${active ? '#C41E3A' : lit ? 'rgba(196,30,58,0.25)' : 'rgba(0,0,0,0.06)'}`,
+                                        borderColor: active ? '#C41E3A' : '#eadfc6',
                                         boxShadow: active
                                             ? '0 16px 48px rgba(196,30,58,0.1), 0 4px 16px rgba(0,0,0,0.06)'
                                             : '0 2px 16px rgba(0,0,0,0.05)',
-                                        transition: 'border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s ease',
-                                        transform: active ? 'translateY(-5px)' : 'translateY(0)',
-                                        cursor: 'default',
-                                        overflow: 'hidden',
+                                        opacity: lit ? 1 : 0.25,
+                                        transform: lit ? (active ? 'translateY(-5px)' : 'translateY(0)') : 'translateY(16px)',
+                                        transition: 'border-color 0.3s ease, box-shadow 0.35s ease, transform 0.6s ease, opacity 0.6s ease',
                                     }}
                                 >
                                     <div style={{
@@ -359,9 +383,9 @@ export default function WhyChooseUs() {
                                         borderRadius: '18px 18px 0 0',
                                     }} />
 
-                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
                                         <div style={{
-                                            width: '52px', height: '52px', borderRadius: '14px',
+                                            width: '44px', height: '44px', borderRadius: '12px',
                                             background: lit || active ? 'rgba(196,30,58,0.08)' : '#F5F2EE',
                                             border: `1px solid ${lit || active ? 'rgba(196,30,58,0.2)' : 'rgba(0,0,0,0.05)'}`,
                                             display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -373,7 +397,7 @@ export default function WhyChooseUs() {
                                         </div>
                                         <div style={{
                                             fontFamily: 'var(--font-heading)',
-                                            fontSize: '1.9rem',
+                                            fontSize: '1.6rem',
                                             fontWeight: 800,
                                             color: lit || active ? '#C41E3A' : '#E8E2DA',
                                             letterSpacing: '-0.03em',
@@ -392,16 +416,16 @@ export default function WhyChooseUs() {
                                         color: '#C41E3A',
                                         background: 'rgba(196,30,58,0.07)',
                                         padding: '3px 10px', borderRadius: '50px',
-                                        marginBottom: '10px',
+                                        marginBottom: '8px',
                                     }}>
                                         {f.label}
                                     </div>
 
                                     <h3 style={{
                                         fontFamily: 'var(--font-heading)',
-                                        fontSize: '1.28rem', fontWeight: 700,
+                                        fontSize: '1.15rem', fontWeight: 700,
                                         color: '#1C1A18',
-                                        margin: '0 0 10px',
+                                        margin: '0 0 6px',
                                         letterSpacing: '-0.01em',
                                     }}>
                                         {f.title}
@@ -409,9 +433,9 @@ export default function WhyChooseUs() {
 
                                     <p style={{
                                         fontFamily: 'var(--font-body)',
-                                        fontSize: '0.98rem',
+                                        fontSize: '0.92rem',
                                         color: lit || active ? '#5A5040' : '#9A9080',
-                                        lineHeight: 1.78,
+                                        lineHeight: 1.6,
                                         margin: 0,
                                         transition: 'color 0.3s ease',
                                     }}>
@@ -423,17 +447,15 @@ export default function WhyChooseUs() {
                     })}
                 </div>
 
-                <div style={{
-                    marginTop: 'clamp(52px,7vw,84px)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 'clamp(12px,2vw,28px)',
-                    flexWrap: 'wrap',
-                    opacity: inView ? 1 : 0,
-                    transform: inView ? 'translateY(0)' : 'translateY(20px)',
-                    transition: 'opacity 0.7s ease 0.5s, transform 0.7s ease 0.5s',
-                }}>
+                <div
+                    className="jl-end"
+                    style={{
+                        marginTop: 'clamp(48px,6vw,72px)',
+                        opacity: inView ? 1 : 0,
+                        transform: inView ? 'translateY(0)' : 'translateY(20px)',
+                        transition: 'opacity 0.7s ease 0.5s, transform 0.7s ease 0.5s',
+                    }}
+                >
                     {[
                         { text: 'Award-Winning' },
                         { text: 'Secure Bookings' },
@@ -477,56 +499,100 @@ export default function WhyChooseUs() {
                 </div>
             </div>
 
-            {/* ══ KEYFRAMES + RESPONSIVE RULES ══ */}
+            {/* ══ LAYOUT + RESPONSIVE RULES ══ */}
             <style>{`
-                /* ── Journey line: centre on desktop, straight left rail on mobile ── */
+                /* ── Header / end block: centred on desktop ── */
+                .jl-header {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                }
+                .jl-end {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: clamp(12px, 2vw, 28px);
+                    flex-wrap: wrap;
+                }
+
+                /* ── Journey line: S-curve on desktop ── */
                 .jl-stops {
                     display: flex;
                     flex-direction: column;
-                    gap: clamp(36px, 5vw, 72px);
+                    gap: 24px;
                     padding: 12px 0;
                 }
-                .jl-track, .jl-fill { left: 50%; transform: translateX(-50%); }
-                .jl-dot { left: 50%; }
+                .jl-curve {
+                    display: block;
+                    position: absolute;
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                }
+                .jl-rail { display: none; }
                 .jl-stop {
+                    position: relative;
                     display: grid;
-                    grid-template-columns: 1fr 168px 1fr;
+                    grid-template-columns: 1fr 120px 1fr;
+                    align-items: center;
+                    min-height: 180px;
                 }
                 .jl-disc {
                     grid-column: 2;
                     grid-row: 1;
                     justify-self: center;
-                    width: 132px;
-                    height: 132px;
+                    position: relative;
+                    width: 104px;
+                    height: 104px;
+                    border-radius: 50%;
+                    overflow: hidden;
+                    flex-shrink: 0;
+                    border: 3px solid transparent;
+                    z-index: 2;
+                }
+                .jl-card {
+                    position: relative;
+                    background: #fffdf7;
+                    border: 1px solid #eadfc6;
+                    border-radius: 18px;
+                    padding: 24px 26px;
+                    cursor: default;
+                    overflow: hidden;
+                    min-width: 0;
                 }
                 .jl-card-left  { grid-column: 1; grid-row: 1; }
                 .jl-card-right { grid-column: 3; grid-row: 1; }
 
-                @media (max-width: 959px) {
-                    .jl-track, .jl-fill { left: 42px; transform: translateX(-50%); }
-                    .jl-dot { left: 42px; }
+                /* ── Mobile (below ~620px): straight left rail, as in the board ── */
+                @media (max-width: 620px) {
+                    .jl-curve { display: none; }
+                    .jl-rail {
+                        display: block;
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        bottom: 0;
+                        width: 64px;
+                        height: 100%;
+                    }
+                    .jl-stops { gap: 0; padding: 0; }
                     .jl-stop {
-                        grid-template-columns: 84px 1fr;
-                        column-gap: 18px;
+                        grid-template-columns: 64px 1fr;
+                        column-gap: 16px;
+                        min-height: 0;
+                        padding: 14px 0;
                     }
                     .jl-disc {
                         grid-column: 1;
                         grid-row: 1;
-                        width: 76px;
-                        height: 76px;
+                        width: 52px;
+                        height: 52px;
+                        border-width: 2px;
                     }
-                    .jl-card-left, .jl-card-right { grid-column: 2; grid-row: 1; min-width: 0; }
-                }
-
-                /* ── Very narrow screens: smaller disc, tighter card ── */
-                @media (max-width: 400px) {
-                    .jl-track, .jl-fill { left: 34px; }
-                    .jl-dot { left: 34px; }
-                    .jl-stop {
-                        grid-template-columns: 68px 1fr;
-                        column-gap: 12px;
-                    }
-                    .jl-disc { width: 60px; height: 60px; }
+                    .jl-card-left, .jl-card-right { grid-column: 2; grid-row: 1; }
+                    .jl-header { align-items: flex-start; text-align: left; }
+                    .jl-end { justify-content: flex-start; padding-left: 64px; }
                 }
             `}</style>
         </section>
