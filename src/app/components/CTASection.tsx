@@ -33,10 +33,12 @@ function useWindowWidth() {
 }
 
 /* ── field label wrapper ── */
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+/* The label is linked to its control with htmlFor/id so screen readers
+   (and PageSpeed's accessibility audit) see every field as labelled. */
+function Field({ label, id, children }: { label: string; id: string; children: React.ReactNode }) {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-            <label style={{
+            <label htmlFor={id} style={{
                 fontFamily: 'var(--font-accent)', fontSize: '0.74rem',
                 fontWeight: 700, letterSpacing: '0.18em',
                 textTransform: 'uppercase', color: gold,
@@ -390,14 +392,14 @@ export default function CTASection() {
 
                                 {/* Name / Email */}
                                 <div style={{ display: 'grid', gridTemplateColumns: pairGrid, gap: 14 }}>
-                                    <Field label="Full Name *">
-                                        <input type="text" placeholder="e.g. John Smith"
+                                    <Field label="Full Name *" id="enquiry-name">
+                                        <input type="text" id="enquiry-name" placeholder="e.g. John Smith"
                                             value={form.name} onChange={set('name')}
                                             onFocus={() => setFocusedField('name')} onBlur={() => setFocusedField(null)}
                                             style={focusStyle('name')} />
                                     </Field>
-                                    <Field label="Email Address *">
-                                        <input type="email" placeholder="john@example.com"
+                                    <Field label="Email Address *" id="enquiry-email">
+                                        <input type="email" id="enquiry-email" placeholder="john@example.com"
                                             value={form.email} onChange={set('email')}
                                             onFocus={() => setFocusedField('email')} onBlur={() => setFocusedField(null)}
                                             style={focusStyle('email')} />
@@ -406,14 +408,14 @@ export default function CTASection() {
 
                                 {/* Phone / Guests */}
                                 <div style={{ display: 'grid', gridTemplateColumns: pairGrid, gap: 14 }}>
-                                    <Field label="Phone / WhatsApp">
-                                        <input type="tel" placeholder="+1 234 567 8900"
+                                    <Field label="Phone / WhatsApp" id="enquiry-phone">
+                                        <input type="tel" id="enquiry-phone" placeholder="+1 234 567 8900"
                                             value={form.phone} onChange={set('phone')}
                                             onFocus={() => setFocusedField('phone')} onBlur={() => setFocusedField(null)}
                                             style={focusStyle('phone')} />
                                     </Field>
-                                    <Field label="Number of Guests">
-                                        <input type="number" min="1" max="50" placeholder="2"
+                                    <Field label="Number of Guests" id="enquiry-guests">
+                                        <input type="number" id="enquiry-guests" min="1" max="50" placeholder="2"
                                             value={form.guests} onChange={set('guests')}
                                             onFocus={() => setFocusedField('guests')} onBlur={() => setFocusedField(null)}
                                             style={focusStyle('guests')} />
@@ -427,8 +429,8 @@ export default function CTASection() {
                                 )}
 
                                 {/* Package */}
-                                <Field label="Package Interest">
-                                    <select value={form.pkg} onChange={set('pkg')}
+                                <Field label="Package Interest" id="enquiry-package">
+                                    <select id="enquiry-package" value={form.pkg} onChange={set('pkg')}
                                         onFocus={() => setFocusedField('pkg')} onBlur={() => setFocusedField(null)}
                                         style={{ ...focusStyle('pkg'), appearance: 'none', cursor: 'pointer' }}>
                                         <option value="" style={{ background: dark }}>Select a package…</option>
@@ -438,14 +440,14 @@ export default function CTASection() {
 
                                 {/* Dates */}
                                 <div style={{ display: 'grid', gridTemplateColumns: pairGrid, gap: 14 }}>
-                                    <Field label="Arrival Date">
-                                        <input type="date" value={form.from} onChange={set('from')}
+                                    <Field label="Arrival Date" id="enquiry-arrival">
+                                        <input type="date" id="enquiry-arrival" value={form.from} onChange={set('from')}
                                             min={today}
                                             onFocus={() => setFocusedField('from')} onBlur={() => setFocusedField(null)}
                                             style={{ ...focusStyle('from'), colorScheme: 'dark' }} />
                                     </Field>
-                                    <Field label="Departure Date">
-                                        <input type="date" value={form.to} onChange={set('to')}
+                                    <Field label="Departure Date" id="enquiry-departure">
+                                        <input type="date" id="enquiry-departure" value={form.to} onChange={set('to')}
                                             min={form.from || today}
                                             onFocus={() => setFocusedField('to')} onBlur={() => setFocusedField(null)}
                                             style={{ ...focusStyle('to'), colorScheme: 'dark' }} />
@@ -453,8 +455,8 @@ export default function CTASection() {
                                 </div>
 
                                 {/* Message */}
-                                <Field label="Tell Us Your Dream">
-                                    <textarea rows={4}
+                                <Field label="Tell Us Your Dream" id="enquiry-message">
+                                    <textarea rows={4} id="enquiry-message"
                                         placeholder="Share any special requests, interests or ideas for your Sri Lanka journey…"
                                         value={form.message} onChange={set('message')}
                                         onFocus={() => setFocusedField('msg')} onBlur={() => setFocusedField(null)}

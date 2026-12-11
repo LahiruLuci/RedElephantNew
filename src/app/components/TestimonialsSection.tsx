@@ -335,6 +335,8 @@ export default function TestimonialsSection() {
                         <button
                             key={i}
                             onClick={() => goTo(i)}
+                            aria-label={`Go to testimonial ${i + 1} of ${testimonials.length}`}
+                            aria-current={i === activeIndex ? true : undefined}
                             style={{
                                 width: i === activeIndex ? '24px' : '8px',
                                 height: '8px',
