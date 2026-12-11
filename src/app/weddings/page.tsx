@@ -858,16 +858,16 @@ export default function WeddingsDetailPage() {
                             )}
 
                             <div className="input-group">
-                                <label style={labelStyle}>Your Name *</label>
-                                <input type="text" placeholder="e.g. Eleanor &amp; James" style={inputStyle} value={formState.name} onChange={e => setFormState({ ...formState, name: e.target.value })} disabled={sending} />
+                                <label htmlFor="wedding-name" style={labelStyle}>Your Name *</label>
+                                <input type="text" id="wedding-name" placeholder="e.g. Eleanor &amp; James" style={inputStyle} value={formState.name} onChange={e => setFormState({ ...formState, name: e.target.value })} disabled={sending} />
                             </div>
                             <div className="input-group">
-                                <label style={labelStyle}>Email Address *</label>
-                                <input type="email" placeholder="redelephant.trv@gmail.com" style={inputStyle} value={formState.email} onChange={e => setFormState({ ...formState, email: e.target.value })} disabled={sending} />
+                                <label htmlFor="wedding-email" style={labelStyle}>Email Address *</label>
+                                <input type="email" id="wedding-email" placeholder="redelephant.trv@gmail.com" style={inputStyle} value={formState.email} onChange={e => setFormState({ ...formState, email: e.target.value })} disabled={sending} />
                             </div>
                             <div className="input-group">
-                                <label style={labelStyle}>Proposed Date *</label>
-                                <input type="date" style={inputStyle} value={formState.date} min={new Date().toISOString().split('T')[0]} onChange={e => {
+                                <label htmlFor="wedding-date" style={labelStyle}>Proposed Date *</label>
+                                <input type="date" id="wedding-date" style={inputStyle} value={formState.date} min={new Date().toISOString().split('T')[0]} onChange={e => {
                                     const selected = e.target.value;
                                     if (new Date(selected) < new Date(new Date().setHours(0, 0, 0, 0))) {
                                         setErrorMsg('Please select a future date.');
@@ -878,16 +878,16 @@ export default function WeddingsDetailPage() {
                                 }} />
                             </div>
                             <div className="input-group">
-                                <label style={labelStyle}>Guest Count</label>
-                                <select style={inputStyle} value={guestCount} onChange={(e) => setGuestCount(e.target.value)}>
+                                <label htmlFor="wedding-guests" style={labelStyle}>Guest Count</label>
+                                <select id="wedding-guests" style={inputStyle} value={guestCount} onChange={(e) => setGuestCount(e.target.value)}>
                                     <option value="Intimate (2-30)">Intimate (2-30)</option>
                                     <option value="Mid-Scale (30-150)">Mid-Scale (30-150)</option>
                                     <option value="Grand (150-500+)">Grand (150-500+)</option>
                                 </select>
                             </div>
                             <div className="input-group">
-                                <label style={labelStyle}>Selected Package</label>
-                                <select style={inputStyle} value={selectedPackage} onChange={(e) => setSelectedPackage(e.target.value)}>
+                                <label htmlFor="wedding-package" style={labelStyle}>Selected Package</label>
+                                <select id="wedding-package" style={inputStyle} value={selectedPackage} onChange={(e) => setSelectedPackage(e.target.value)}>
                                     <option value="">I'm not sure yet</option>
                                     <option value="Intimate Vows">Intimate Vows</option>
                                     <option value="Royal Celebration">Royal Celebration</option>
@@ -895,8 +895,8 @@ export default function WeddingsDetailPage() {
                                 </select>
                             </div>
                             <div className="input-group">
-                                <label style={labelStyle}>The Vision</label>
-                                <textarea placeholder="Tropical, Minimalist, Traditional Royal..." style={{ ...inputStyle, minHeight: 120 }} value={formState.vision} onChange={e => setFormState({ ...formState, vision: e.target.value })} />
+                                <label htmlFor="wedding-vision" style={labelStyle}>The Vision</label>
+                                <textarea id="wedding-vision" placeholder="Tropical, Minimalist, Traditional Royal..." style={{ ...inputStyle, minHeight: 120 }} value={formState.vision} onChange={e => setFormState({ ...formState, vision: e.target.value })} />
                             </div>
 
                             {errorMsg && (
