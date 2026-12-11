@@ -83,7 +83,10 @@ function IncludedItem({ text, isIncluded, accent, isMobile, index, vis }: { text
             <span style={{
                 fontFamily: 'var(--font-body)',
                 fontSize: isMobile ? '.88rem' : '.95rem',
-                color: hover ? '#1A1714' : (isIncluded ? '#4A4038' : '#8A8074'),
+                /* Phase 6 Step 1: "Not Included" items used pale #8A8074 text on
+                   white, so the box looked empty at a glance. Same dark text
+                   as "Included" items now — the red X still marks them out. */
+                color: '#4A4038',
                 lineHeight: 1.4,
                 transition: 'color 0.3s ease',
             }}>

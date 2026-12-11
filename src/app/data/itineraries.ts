@@ -277,8 +277,10 @@ export const itineraries: Record<string, Itinerary> = {
     tagline: 'The Classic First-Timer Route',
     heroImage: cultural.heroImage,
     // Cultural Classic overview, verbatim, plus one sentence explaining
-    // the added beach day (the combination is the new part).
-    intro: `${cultural.overview}\n\nThis 10-day version follows the same grand circle, then adds one slow day at the end: a beach day in Mirissa, with a dawn whale-watching sail before your flight home.`,
+    // the added beach day (the combination is the new part). The overview
+    // says "9-day loop" for the 9-day tour, so it is reworded to 10-day
+    // here — the tour page itself keeps "9-day".
+    intro: `${cultural.overview.replace('sweeping 9-day loop', 'sweeping 10-day loop')}\n\nThis 10-day version follows the same grand circle, then adds one slow day at the end: a beach day in Mirissa, with a dawn whale-watching sail before your flight home.`,
     route: 'Negombo → Anuradhapura → Sigiriya → Kandy → Hatton → Yala → Galle → Mirissa',
     bestTime: cultural.bestTime,
     departures: cultural.departures,

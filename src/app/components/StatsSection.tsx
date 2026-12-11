@@ -15,23 +15,10 @@ function useIsMobile(bp = 768) {
     return mobile;
 }
 
-/* ─── animated counter ─── */
-function useCountUp(target: number, duration: number, isVisible: boolean) {
-    const [count, setCount] = useState(0);
-    useEffect(() => {
-        if (!isVisible) return;
-        const steps = 60;
-        const stepDuration = duration / steps;
-        let current = 0;
-        const timer = setInterval(() => {
-            current += 1;
-            setCount(Math.round((target * current) / steps));
-            if (current >= steps) clearInterval(timer);
-        }, stepDuration);
-        return () => clearInterval(timer);
-    }, [isVisible, target, duration]);
-    return count;
-}
+/* ─── stat numbers ───
+   Phase 6 Step 1: the counters used to count up from 0, so visitors briefly
+   saw "0+ Years" and "5% Satisfaction Rate". The final numbers are now shown
+   straight away — no count-up, no wrong flash. */
 
 /* ─── Premium SVG stat icons ─── */
 const AwardIcon = () => (
@@ -75,7 +62,6 @@ const stats = [
 function StatCard({ stat, index, isVisible, isMobile }: {
     stat: typeof stats[0]; index: number; isVisible: boolean; isMobile: boolean;
 }) {
-    const count = useCountUp(stat.value, 2000, isVisible);
     const [hovered, setHovered] = useState(false);
     /* on mobile always show description */
     const showDesc = isMobile || hovered;
@@ -117,7 +103,7 @@ function StatCard({ stat, index, isVisible, isMobile }: {
                 color: '#C41E3A', /* Solid red to guarantee visibility instead of relying on missing CSS variable gradient */
                 marginBottom: '8px',
             }}>
-                {count.toLocaleString()}{stat.suffix}
+                {stat.value.toLocaleString()}{stat.suffix}
             </div>
             <div style={{
                 fontFamily: 'var(--font-accent)',
@@ -165,13 +151,14 @@ export default function StatsSection() {
     return (
         <section style={{ position: 'relative', padding: 'clamp(60px, 8vw, 120px) 0', overflow: 'hidden' }}>
 
-            {/* ── Background ── */}
+            {/* ── Background ──
+                Phase 6 Step 1: the Unsplash background URL returned 404, so
+                the image never loaded. It sat under an 88% opaque dark overlay
+                anyway, so the section is now a solid dark background — no
+                visible change, no dead external request. */}
             <div style={{
                 position: 'absolute', inset: 0,
-                backgroundImage: 'url(https://images.unsplash.com/photo-1615836245337-f5b9b2303b1c?w=1920&q=60&auto=format&fit=crop)',
-                backgroundSize: 'cover', backgroundPosition: 'center',
-                /* skip fixed attachment on mobile — causes painting bugs */
-                backgroundAttachment: isMobile ? 'scroll' : 'fixed',
+                background: '#0A0A0F',
                 zIndex: 0,
             }} />
             <div style={{ position: 'absolute', inset: 0, background: 'rgba(10,10,15,0.88)', zIndex: 1 }} />
@@ -303,9 +290,13 @@ export default function StatsSection() {
                             height: isMobile ? '260px' : '400px',
                             position: 'relative',
                         }}>
+                            {/* Phase 6 Step 1: the Unsplash URL below returned 404, so
+                                visitors saw an empty black box. Replaced with a
+                                real photo already on the site (a traveller at the
+                                Nine Arch Bridge, Ella) — no new image needed. */}
                             <img
-                                src="https://images.unsplash.com/photo-1560978813-ae1c6c5c77ec?w=800&q=80&auto=format&fit=crop"
-                                alt="Sri Lanka travel"
+                                src="/assets/travel-in-Sri-Lanka.webp"
+                                alt="Traveller at the Nine Arch Bridge, Ella, Sri Lanka"
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
                             {/* Award badge — inside image on mobile */}
