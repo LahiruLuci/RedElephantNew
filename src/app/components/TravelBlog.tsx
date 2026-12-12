@@ -125,6 +125,7 @@ function ArticleReader({ post, onClose }: { post: typeof posts[0]; onClose: () =
                         {/* Close button */}
                         <button
                             onClick={handleClose}
+                            aria-label="Close article"
                             style={{
                                 position: 'absolute', top: 20, right: 20,
                                 width: 42, height: 42,
@@ -420,7 +421,7 @@ export default function TravelBlog() {
                             <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', fontWeight: 800, color: 'white', marginBottom: '7px', letterSpacing: '-0.01em' }}>Travel Inspiration, Delivered</div>
                             <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.94rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.6, margin: '0 0 14px' }}>Get our best stories, deals and destination guides every fortnight.</p>
                             <div style={{ display: 'flex', gap: '8px' }}>
-                                <input type="email" placeholder="your@email.com" style={{ flex: 1, padding: '10px 13px', borderRadius: '9px', border: '1.5px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.06)', fontFamily: 'var(--font-body)', fontSize: '0.94rem', color: 'white', outline: 'none', minWidth: 0 }} onFocus={e => e.currentTarget.style.borderColor = gold} onBlur={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'} />
+                                <input type="email" aria-label="Email address for travel inspiration newsletter" placeholder="your@email.com" style={{ flex: 1, padding: '10px 13px', borderRadius: '9px', border: '1.5px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.06)', fontFamily: 'var(--font-body)', fontSize: '0.94rem', color: 'white', outline: 'none', minWidth: 0 }} onFocus={e => e.currentTarget.style.borderColor = gold} onBlur={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'} />
                                 <button style={{ background: gold, color: dark, border: 'none', borderRadius: '9px', padding: '10px 14px', fontFamily: 'var(--font-accent)', fontSize: '0.94rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}>Go</button>
                             </div>
                         </div>

@@ -242,6 +242,7 @@ export default function SriLankaMapSection({ mapPoints, mapRoutePoints, accent, 
                                 <div style={{ position: 'absolute', top: 16, right: 16 }}>
                                     <button
                                         onClick={closePopup}
+                                        aria-label="Close destination details"
                                         onMouseEnter={() => setCloseHover(true)}
                                         onMouseLeave={() => setCloseHover(false)}
                                         style={{
