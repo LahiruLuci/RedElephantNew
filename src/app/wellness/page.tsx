@@ -569,16 +569,16 @@ export default function AdvancedWellnessPage() {
                             )}
 
                             <div className="input-group">
-                                <label>Your Name *</label>
-                                <input type="text" placeholder="Gautama B." style={inputStyles} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} disabled={sending} />
+                                <label htmlFor="wellness-name">Your Name *</label>
+                                <input id="wellness-name" type="text" placeholder="Gautama B." style={inputStyles} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} disabled={sending} />
                             </div>
                             <div className="input-group">
-                                <label>Email Address *</label>
-                                <input type="email" placeholder="redelephant.trv@gmail.com" style={inputStyles} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} disabled={sending} />
+                                <label htmlFor="wellness-email">Email Address *</label>
+                                <input id="wellness-email" type="email" placeholder="redelephant.trv@gmail.com" style={inputStyles} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} disabled={sending} />
                             </div>
                             <div className="input-group">
-                                <label>Intention</label>
-                                <select style={inputStyles} value={form.intention} onChange={e => setForm({ ...form, intention: e.target.value })} disabled={sending}>
+                                <label htmlFor="wellness-intention">Intention</label>
+                                <select id="wellness-intention" style={inputStyles} value={form.intention} onChange={e => setForm({ ...form, intention: e.target.value })} disabled={sending}>
                                     <option>Detox &amp; Purify</option>
                                     <option>Stress Release</option>
                                     <option>Sleep Restoration</option>
