@@ -43,8 +43,8 @@ export const metadata: Metadata = {
 };
 
 // Organisation schema. sameAs is intentionally omitted: the only Facebook URL
-// in the code is a /share/ link (not a profile URL), and Instagram/TripAdvisor
-// links in the footer are placeholder '#'.
+// in the code is a /share/ link (not a profile URL), and no real
+// Instagram/TripAdvisor URLs are known yet.
 const organisationJsonLd = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
