@@ -26,7 +26,6 @@ const footerLinks = {
         { label: 'Sustainability', href: '/about' },
         { label: 'Awards', href: '/about' },
         { label: 'Blog & Insights', href: '/#travel-blog' },
-        { label: 'Careers', href: '#' },
     ],
     'Support': [
         { label: 'Contact Us', href: '/contact' },
@@ -124,8 +123,6 @@ export default function Footer() {
                         <div style={{ display: 'flex', gap: '10px' }}>
                             {[
                                 { label: 'Facebook', icon: 'f', href: 'https://www.facebook.com/share/1C7VcXwFDp/?mibextid=wwXIfr' },
-                                { label: 'Instagram', icon: '◈', href: '#' },
-                                { label: 'TripAdvisor', icon: '✈', href: '#' },
                                 { label: 'WhatsApp', icon: '💬', href: 'https://wa.me/94773157171' },
                             ].map((s) => (
                                 <a
