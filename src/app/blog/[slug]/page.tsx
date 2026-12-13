@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { blogPosts, getBlogPostById } from '../../data/blog'
+import BlogArticleBody from '../../components/BlogArticleBody'
 import SEOStructuredData from '../../components/seo/SEOStructuredData'
 import { siteUrl } from '../../site-url'
 
@@ -81,7 +82,7 @@ export default async function BlogArticlePage({ params }: Props) {
       url: siteUrl,
     },
     datePublished: post.datePublished,
-    dateModified: post.datePublished,
+    dateModified: post.dateModified ?? post.datePublished,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,
@@ -100,10 +101,23 @@ export default async function BlogArticlePage({ params }: Props) {
     ],
   }
 
+  // FAQ schema, only for articles that carry a real FAQ section in the
+  // data (Phase 13: the whales guide). Questions/answers match the page.
+  const faqJsonLd = post.faq && post.faq.length > 0 ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: post.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  } : null
+
   return (
     <>
       <SEOStructuredData data={blogJsonLd} />
       <SEOStructuredData data={breadcrumbJsonLd} />
+      {faqJsonLd && <SEOStructuredData data={faqJsonLd} />}
       <main style={{ background: '#FDFCFA', minHeight: '100vh', paddingBottom: 80 }}>
         {/* Hero image — same treatment as the homepage article overlay */}
         <div style={{ position: 'relative', height: 'clamp(240px, 45vw, 420px)', overflow: 'hidden' }}>
@@ -167,20 +181,7 @@ export default async function BlogArticlePage({ params }: Props) {
 
           <div style={{ height: 2, background: post.categoryColor, opacity: 0.3, marginBottom: 36 }} />
 
-          {post.body.map((block, i) => {
-            if (block.type === 'intro') return (
-              <p key={i} style={{ fontFamily: 'var(--font-body)', fontSize: 'clamp(1.05rem, 2vw, 1.15rem)', lineHeight: 1.85, color: '#3A3630', marginBottom: 32 }}>{block.text}</p>
-            )
-            if (block.type === 'heading') return (
-              <h2 key={i} style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.2rem, 2.5vw, 1.55rem)', fontWeight: 700, color: dark, margin: '40px 0 14px', letterSpacing: '-0.01em' }}>{block.text}</h2>
-            )
-            if (block.type === 'quote') return (
-              <blockquote key={i} style={{ margin: '44px 0', padding: '28px 32px', background: `${post.categoryColor}08`, borderLeft: `4px solid ${post.categoryColor}`, borderRadius: '0 16px 16px 0', fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.05rem, 2vw, 1.2rem)', fontStyle: 'italic', color: '#4A4540', lineHeight: 1.7 }}>&ldquo;{block.text}&rdquo;</blockquote>
-            )
-            return (
-              <p key={i} style={{ fontFamily: 'var(--font-body)', fontSize: 'clamp(0.98rem, 1.8vw, 1.08rem)', lineHeight: 1.85, color: '#555048', margin: '0 0 24px' }}>{block.text}</p>
-            )
-          })}
+          <BlogArticleBody post={post} />
 
           {/* Bottom CTA — same as the homepage article overlay */}
           <div style={{ marginTop: 48, padding: '32px', background: `linear-gradient(135deg, ${dark} 0%, #2C1A10 100%)`, borderRadius: 20, textAlign: 'center' }}>
@@ -201,6 +202,11 @@ export default async function BlogArticlePage({ params }: Props) {
             >
               Plan My Journey
             </Link>
+            <div style={{ marginTop: 16 }}>
+              <Link href="/#contact" style={{ fontFamily: 'var(--font-accent)', fontSize: '0.94rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', textDecoration: 'underline' }}>
+                Plan My Trip — tell us your dates →
+              </Link>
+            </div>
           </div>
         </div>
       </main>

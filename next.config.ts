@@ -9,6 +9,24 @@ const nextConfig: NextConfig = {
        so 2048w/3840w candidates were pure waste. */
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
   },
+  /* Phase 13: old tour slugs from before the tours were renamed. Google
+     still indexes /tours/nature-wildlife; both URLs used to return a
+     200 "Tour Not Found" page (soft 404). Permanent-redirect them to the
+     current tours so searchers and link value land in the right place. */
+  async redirects() {
+    return [
+      {
+        source: '/tours/nature-wildlife',
+        destination: '/tours/wildlife-safari',
+        permanent: true,
+      },
+      {
+        source: '/tours/beach-escape',
+        destination: '/tours/coastal-escape',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
