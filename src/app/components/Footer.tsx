@@ -238,6 +238,7 @@ export default function Footer() {
                     <div className="newsletter-form" style={{ display: 'flex', gap: '8px', flex: '1 1 300px', maxWidth: '480px' }}>
                         <input
                             type="email"
+                            aria-label="Email address for travel deals newsletter"
                             className="newsletter-input"
                             placeholder="Your email address"
                             style={{
