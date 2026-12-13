@@ -1,8 +1,14 @@
 // Blog posts. Content moved verbatim from src/app/components/TravelBlog.tsx
 // (the homepage blog section) so the /blog article pages share the same data.
 // The only addition is datePublished, the ISO form of each post's own stated date.
+// Phase 13 (13 Dec 2026): whales article rewritten and tea article polished
+// for search (see red-elephant-keyword-research-2026-12-13.md); those two
+// posts carry dateModified. Paragraph text may contain internal links
+// written as [link text](/some-path), rendered by BlogArticleBody.
 
-export type BlogBodyBlock = { type: 'intro' | 'heading' | 'paragraph' | 'quote'; text: string }
+export type BlogBodyBlock =
+    | { type: 'intro' | 'heading' | 'paragraph' | 'quote'; text: string }
+    | { type: 'table'; headers: string[]; rows: string[][] }
 
 export type BlogPost = {
     id: string
@@ -14,10 +20,12 @@ export type BlogPost = {
     author: string
     date: string
     datePublished: string
+    dateModified?: string
     readTime: string
     featured: boolean
     tourLink: string
     body: BlogBodyBlock[]
+    faq?: { question: string; answer: string }[]
 }
 
 export const blogPosts: BlogPost[] = [
@@ -37,31 +45,58 @@ export const blogPosts: BlogPost[] = [
             { type: 'paragraph', text: "At the base of the final ascent, two colossal lion paws carved from the living rock guard the entrance to the summit. Originally, a full lion's head framed the narrow staircase — visitors literally walked through the lion's jaws to reach the palace above. Today only the paws remain, but they are still breathtaking." },
             { type: 'heading', text: 'The Summit Palace' },
             { type: 'paragraph', text: "The flat summit stretches across 1.6 hectares — an astonishing engineering feat for its time. You'll find the foundations of the royal palace, a throne carved into the rock, swimming pools fed by a sophisticated hydraulic system, and panoramic views that stretch to the distant Knuckles Range." },
+            { type: 'paragraph', text: "Sigiriya is the centrepiece of Sri Lanka's Cultural Triangle, and it fits naturally into a longer island route — see how it sits inside our [Sri Lanka itinerary 14 days](/itineraries/14-days), or climb it as part of our [Sri Lanka cultural tour](/tours/cultural-classic)." },
             { type: 'quote', text: "Stand at the summit at dawn and you understand why Kasyapa chose this rock — it is not a fortress, it is a throne in the sky." },
         ],
     },
     {
-        id: 'whales', datePublished: '2026-02-12', category: 'Wildlife', categoryColor: '#D4842A',
-        title: '10 Best Whale Watching Spots in Sri Lanka',
-        excerpt: 'Blue whales just kilometres from shore — we reveal the secret coves where marine giants gather.',
-        image: '/assets/kalpitiya-dolphin.webp', author: 'Ravi Silva', date: 'Feb 12, 2026', readTime: '5 min', featured: false,
-        tourLink: '/tours/wildlife-safari',
+        id: 'whales', datePublished: '2026-02-12', dateModified: '2026-12-13', category: 'Wildlife', categoryColor: '#D4842A',
+        title: 'Best Whale Watching in Sri Lanka: Mirissa Season & Tips',
+        excerpt: 'Blue whales in Mirissa from November to April. Compare Mirissa, Trincomalee and Kalpitiya — best months, boat times and ethical tips.',
+        image: '/assets/kalpitiya-dolphin.webp', author: 'Ravi Silva', date: 'Feb 12, 2026', readTime: '8 min', featured: false,
+        tourLink: '/tours/coastal-escape',
         body: [
-            { type: 'intro', text: "Sri Lanka is one of the very few places on Earth where you can see the largest animal that has ever lived — the blue whale — from a small boat just 5 kilometres offshore. The deep continental shelf drops sharply along the island's southern coast, creating a superhighway for migrating cetaceans." },
+            { type: 'intro', text: "The best whale watching in Sri Lanka is from Mirissa, on the south coast, between November and April — December to March is the peak. That is when calm seas and deep water close to shore bring blue whales, the largest animal that has ever lived, within an easy boat ride of the harbour. Visiting between May and August instead? Go to Trincomalee on the east coast. And if huge dolphin pods are your dream, choose Kalpitiya in the north-west. This guide compares all three, so you can pick the right coast for your travel dates." },
+            { type: 'heading', text: 'Quick Answer: Where to Go, and When' },
+            { type: 'paragraph', text: "Sri Lanka's two monsoons take turns. When the south coast is calm (November to April), the east coast is rough, and the other way round from about May to September. So there is almost always one coast in season — you just need to be on the right side of the island." },
+            { type: 'table', headers: ['Place', 'Season', 'Best months', 'What you may see', 'Boat trip'], rows: [
+                ['Mirissa (south coast)', 'November–April', 'December–March', 'Blue whales, sperm whales, Bryde\'s whales, spinner dolphins', 'About 3–5 hours, boats leave around 6:30 AM'],
+                ['Trincomalee (east coast)', 'About April–September', 'May–August', 'Sperm whales, blue whales, dolphins', 'About 2–3 hours, small boats'],
+                ['Kalpitiya (north-west)', 'November–April', 'December–March', 'Very large spinner dolphin pods; whales are a bonus, most likely February–March', 'Morning boats, from about 7:00 AM'],
+            ] },
             { type: 'heading', text: 'Mirissa: The Classic Choice' },
-            { type: 'paragraph', text: "Between November and April, Mirissa harbour becomes the whale-watching capital of Asia. Early-morning departures take you to the feeding grounds within an hour. Blue whales, sperm whales, Bryde's whales and playful pods of spinner dolphins are regularly sighted." },
-            { type: 'heading', text: 'Trincomalee: The Eastern Secret' },
-            { type: 'paragraph', text: "From May to September, when the monsoon shifts, the action moves to the east coast. Trincomalee's deep natural harbour has been a naval asset for centuries — and it sits right on the whale migration route. Fewer boats, fewer tourists, equally spectacular encounters." },
-            { type: 'heading', text: 'Kalpitiya: Dolphins by the Thousand' },
-            { type: 'paragraph', text: "The shallow waters of Kalpitiya lagoon host what is arguably the largest concentration of spinner dolphins in the world. Pods of 500–1,000 animals are common. On exceptional days, the ocean surface erupts with over 2,000 dolphins leaping in unison — an unforgettable spectacle." },
+            { type: 'paragraph', text: "Mirissa is the whale-watching capital of Sri Lanka. The continental shelf drops steeply just off the southern tip of the island, so deep water — and the whales that feed there — is close to shore. Boats leave Mirissa harbour early, usually around 6:30 AM, and most trips last three to five hours. In peak season, blue whales are seen on most trips, often with sperm whales, Bryde's whales and playful spinner dolphins along the way." },
+            { type: 'paragraph', text: "Because Mirissa is famous, it is also busy. Many boats leave the same small harbour, so choose your operator with care (more on that below). Staying a night or two in Mirissa makes the early start easy — our [Coastal Escape beach holiday](/tours/coastal-escape) is built around this coast, and whale watching in Mirissa is also a highlight of our [Sri Lanka itinerary 10 days](/itineraries/10-days)." },
+            { type: 'heading', text: 'Trincomalee: The East Coast Season' },
+            { type: 'paragraph', text: "From about May to August, when the south-west monsoon makes the south coast rough, the action moves east. Trincomalee has one of the deepest natural harbours in the world, and the deep water is very close to shore, so trips are shorter — usually two to three hours on small boats carrying only a handful of guests. Sperm whales are the special sighting here, sometimes in groups, with blue whales and dolphins also possible. Published season dates for Trincomalee vary between sources, so treat the shoulder months (April, September, October) as uncertain and ask before you book." },
+            { type: 'heading', text: 'Kalpitiya: Dolphins by the Hundred' },
+            { type: 'paragraph', text: "Kalpitiya, on the north-west coast, is famous less for whales and more for dolphins — on a good morning you may see spinner dolphins in pods of several hundred, sometimes far more, leaping and spinning around the boat. The season runs from November to April, with boats leaving from about 7:00 AM. Sperm and blue whales do appear here, most likely in February and March, but think of them as a lucky bonus rather than the main event." },
+            { type: 'heading', text: 'What You Might See' },
+            { type: 'paragraph', text: "The blue whale is the star: up to about 30 metres long, it surfaces with a tall spout of spray, shows its long blue-grey back, then often lifts its tail fluke as it dives. Sperm whales are smaller and darker, with a distinctive square head. Bryde's whales are slimmer and faster. Spinner dolphins are the most reliable sighting of all — small, joyful and famous for leaping out of the water and spinning in the air." },
+            { type: 'paragraph', text: "One honest warning: whales are wild animals, and no honest operator can guarantee a sighting. In peak season your chances from Mirissa are very good, but some mornings the ocean keeps its secrets. Dolphins, happily, are seen on most trips." },
+            { type: 'heading', text: 'Practical Tips Before You Go' },
+            { type: 'paragraph', text: "Expect an early start and a long morning on open water. Eat a light breakfast, and if you get seasick, take a motion-sickness tablet before you board — not after you start to feel ill. Sitting in the middle of the boat, in the fresh air, with your eyes on the horizon also helps. Bring a hat, sunscreen, sunglasses and a light jacket for the cool early start, plus a camera with a zoom lens if you have one. Make sure everyone gets a life jacket and a short safety briefing before the boat leaves. If you are pregnant or travelling with very young children, check with a doctor before a long trip on open water." },
+            { type: 'heading', text: 'Watching Whales Responsibly' },
+            { type: 'paragraph', text: "Sri Lanka has clear rules for whale watching. Under the Sea Mammals Regulations, boats must slow down as they approach, switch the engine off 100 metres from a whale, and never come closer than that — 50 metres for dolphins. Boats must not chase the animals, cut in front of them, or block their path. Swimming or snorkelling with whales is against the law in Sri Lanka, so never book a 'swim with whales' trip, whatever the seller promises." },
+            { type: 'paragraph', text: "Choose a licensed boat whose crew explains these rules before you leave and talks about keeping distance, not about guarantees. If your boat chases a whale or cuts in front of it, ask the crew to stop. The whales were here first — a respectful trip is also a better trip, because calm animals stay at the surface longer." },
+            { type: 'heading', text: 'Add Whale Watching to Your Sri Lanka Trip' },
+            { type: 'paragraph', text: "Whale watching fits beautifully into a south-coast stay. Our [Coastal Escape](/tours/coastal-escape) spends five days along this coast — Hikkaduwa, Galle, Mirissa and Unawatuna — so the early boat start is easy. With more time, our [Sri Lanka itinerary 10 days](/itineraries/10-days) ends with a beach day and whale watching in Mirissa, and our [Sri Lanka itinerary 14 days](/itineraries/14-days) gives you the whole island, coast included. Tell us your dates and we will plan the route around the right coast for the season — [plan my trip](/#contact) and we will take it from there." },
             { type: 'quote', text: "In Sri Lanka, you don't chase the whales. You wait, and the ocean delivers them to you." },
+        ],
+        faq: [
+            { question: 'What is the best time for whale watching in Sri Lanka?', answer: 'From Mirissa on the south coast, November to April, with December to March the peak. From Trincomalee on the east coast, about May to August is most reliable. Kalpitiya dolphin trips run November to April.' },
+            { question: 'Where is the best place to see blue whales in Sri Lanka?', answer: 'Mirissa, on the south coast, in season (November to April). Deep water is close to shore there, so blue whales feed within an easy boat ride of the harbour. Trincomalee is the better choice from about May to August.' },
+            { question: 'How long is a whale watching trip from Mirissa?', answer: 'Usually three to five hours. Boats leave Mirissa harbour early, around 6:30 AM, because the sea is calmest in the morning. Trincomalee trips are shorter, about two to three hours.' },
+            { question: 'Are whale sightings guaranteed?', answer: 'No. Whales are wild animals, and no honest operator can guarantee them. In peak season from Mirissa your chances are very good, and dolphins are seen on most trips, but some mornings there are no whales.' },
+            { question: 'Can I swim with whales in Sri Lanka?', answer: 'No. Swimming or snorkelling with whales is against the law in Sri Lanka. Boats must stay at least 100 metres from whales (50 metres from dolphins) with the engine off. Never book a swim-with-whales trip.' },
+            { question: 'What should I bring on a whale watching boat?', answer: 'A hat, sunscreen, sunglasses, a light jacket for the early start, and a camera with a zoom lens if you have one. If you get seasick, take a motion-sickness tablet before boarding and eat only a light breakfast.' },
         ],
     },
     {
-        id: 'tea', datePublished: '2026-02-05', category: 'Nature', categoryColor: '#52B788',
-        title: 'The Tea Trails of Nuwara Eliya',
-        excerpt: 'Walk through a living landscape — misty ridges, silver cascades and the scent of fresh-plucked Pekoe.',
-        image: '/assets/hill-country-home-1.webp', author: 'Priya Jay', date: 'Feb 5, 2026', readTime: '6 min', featured: false,
+        id: 'tea', datePublished: '2026-02-05', dateModified: '2026-12-13', category: 'Nature', categoryColor: '#52B788',
+        title: 'Tea Trails in Nuwara Eliya: Estate Walks, Best Time & Tips',
+        excerpt: "Walk Nuwara Eliya's tea trails, visit Pedro Estate and Lovers Leap Falls — best time, walking tips and how to add tea country to your tour.",
+        image: '/assets/hill-country-home-1.webp', author: 'Priya Jay', date: 'Feb 5, 2026', readTime: '7 min', featured: false,
         tourLink: '/tours/highland-retreat',
         body: [
             { type: 'intro', text: "Above 1,800 metres, where the air turns crisp and the green deepens to emerald, lies Sri Lanka's tea country — a patchwork of manicured estates, cloud forest and colonial bungalows unchanged since the 1880s. Walking these trails is stepping into a living painting." },
@@ -71,6 +106,12 @@ export const blogPosts: BlogPost[] = [
             { type: 'paragraph', text: "A hidden trail from the factory leads to this 30-metre cascade, named after a local legend of star-crossed lovers. The mist from the falls catches the morning light, creating miniature rainbows that dance above the tea bushes below." },
             { type: 'heading', text: 'The Hill Club Experience' },
             { type: 'paragraph', text: "End your day with afternoon tea at the legendary Hill Club, where jacket-and-tie dress codes persist, fires crackle in stone hearths, and the scones arrive with clotted cream and locally made strawberry preserve. Time, quite literally, stands still." },
+            { type: 'heading', text: 'Best Time to Walk the Tea Trails' },
+            { type: 'paragraph', text: "Nuwara Eliya is cool all year — this is Sri Lanka's 'little England', and nights can feel properly cold. The driest, clearest months are roughly December to April, when mornings are bright and the views across the estates are at their best. Walk early in the day: mist and light rain often roll in by afternoon, especially from about May to September. Whenever you come, bring layers and a light rain jacket." },
+            { type: 'heading', text: 'Walking Tips' },
+            { type: 'paragraph', text: "Most estate walks are gentle rather than hard — estate roads and grassy paths between the tea bushes, with some short climbs for the viewpoints. Comfortable walking shoes are enough; the paths can be muddy after rain. Ask before photographing the tea pluckers up close, and always greet people with a smile — a small tip is appreciated if someone poses for you. Factory tours usually end with a tasting, so leave time to try a fresh cup where it was made." },
+            { type: 'heading', text: 'Add Tea Country to Your Trip' },
+            { type: 'paragraph', text: "Tea country pairs naturally with Kandy, Horton Plains and Ella. Our [Sri Lanka hill country tour](/tours/highland-retreat) spends seven days in the highlands, and the same route is laid out day by day in our [Sri Lanka itinerary 7 days](/itineraries/7-days). With more time, tea country also sits happily inside a longer island route — [plan my trip](/#contact) and tell us how many days you have." },
             { type: 'quote', text: "Tea is not just a beverage here — it is the landscape, the livelihood, and the soul of the highlands." },
         ],
     },
@@ -88,6 +129,7 @@ export const blogPosts: BlogPost[] = [
             { type: 'paragraph', text: "Inside the fort walls, a constellation of restaurants has quietly become one of Sri Lanka's finest dining districts. From Michelin-trained chefs serving contemporary Sri Lankan cuisine in restored Dutch warehouses, to tiny hole-in-the-wall roti shops, the range is extraordinary." },
             { type: 'heading', text: 'Midnight Rampart Walk' },
             { type: 'paragraph', text: "After dinner, walk the full circuit of the ramparts under starlight. The lighthouse beam sweeps across the dark water every few seconds. The only sounds are waves, cicadas, and your own footsteps on 17th-century stone. It is one of the most atmospheric experiences in all of South Asia." },
+            { type: 'paragraph', text: "Galle makes a gentle final chapter to a Sri Lanka trip. It is the last stop before the beach days in our [Sri Lanka itinerary 10 days](/itineraries/10-days), and a highlight of our [Coastal Escape beach holiday](/tours/coastal-escape)." },
             { type: 'quote', text: "Galle Fort doesn't belong to any century. It is timeless — and it is most itself after dark." },
         ],
     },

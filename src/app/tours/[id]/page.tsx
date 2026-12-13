@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { getPackageById } from '../../data/packages'
+import { notFound } from 'next/navigation'
+import { getPackageById, packages } from '../../data/packages'
 import TourDetailClient from './TourDetailClient'
 import SEOStructuredData from '../../components/seo/SEOStructuredData'
 import { siteUrl } from '../../site-url'
@@ -7,6 +8,16 @@ import { siteUrl } from '../../site-url'
 interface Props {
   params: Promise<{ id: string }>
 }
+
+// Phase 13: only the real tour ids exist. With dynamicParams off, any
+// other /tours/<id> returns a real 404 at the routing level. (Calling
+// notFound() in the page alone was not enough: loading.tsx streams a
+// shell first, which commits HTTP 200 before the page can 404.)
+export function generateStaticParams() {
+  return packages.map(({ id }) => ({ id }))
+}
+
+export const dynamicParams = false
 
 // Primary keyword per tour. The string is used as the metadata title, so the
 // layout template appends " | Red Elephant Travels" (rendered 55-66 chars).
@@ -87,16 +98,10 @@ export default async function TourDetailPage({ params }: Props) {
   const { id } = await params
   const pkg = getPackageById(id)
 
+  // Phase 13: unknown tour ids must return a real 404. This used to render
+  // a styled "404" page with HTTP 200 (soft 404), which Google indexed.
   if (!pkg) {
-    return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F8F5F0', padding: 24 }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontFamily: 'var(--font-heading)', fontSize: '3rem', fontWeight: 800, color: '#1A1714', marginBottom: 16 }}>404</div>
-          <p style={{ fontFamily: 'var(--font-body)', color: '#8A8074', marginBottom: 24 }}>Tour package not found.</p>
-          <a href="/" style={{ background: '#1A1714', color: 'white', padding: '12px 28px', borderRadius: 50, border: 'none', cursor: 'pointer', fontFamily: 'var(--font-accent)', fontSize: '0.84rem', letterSpacing: '.1em', textTransform: 'uppercase', textDecoration: 'none' }}>← Back</a>
-        </div>
-      </div>
-    )
+    notFound()
   }
 
   const seo = tourSeo[pkg.id] ?? { title: pkg.title, description: pkg.tagline }

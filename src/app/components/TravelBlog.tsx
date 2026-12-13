@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { blogPosts as posts } from '../data/blog';
+import BlogArticleBody from './BlogArticleBody';
 
 const crimson = '#C41E3A';
 const dark = '#1A1714';
@@ -220,58 +221,8 @@ function ArticleReader({ post, onClose }: { post: typeof posts[0]; onClose: () =
                             animation: isOpen ? 'articleLineDraw 0.8s ease 0.5s both' : undefined,
                         }} />
 
-                        {/* Body content */}
-                        {post.body.map((block, i) => {
-                            const delay = 0.55 + i * 0.08;
-                            if (block.type === 'intro') return (
-                                <p key={i} style={{
-                                    fontFamily: 'var(--font-body)',
-                                    fontSize: 'clamp(1.05rem, 2vw, 1.15rem)',
-                                    lineHeight: 1.85,
-                                    color: '#3A3630',
-                                    fontWeight: 400,
-                                    marginBottom: 32,
-                                    animation: isOpen ? `articleFadeIn 0.6s ease ${delay}s both` : undefined,
-                                }}>{block.text}</p>
-                            );
-                            if (block.type === 'heading') return (
-                                <h2 key={i} style={{
-                                    fontFamily: 'var(--font-heading)',
-                                    fontSize: 'clamp(1.2rem, 2.5vw, 1.55rem)',
-                                    fontWeight: 700,
-                                    color: dark,
-                                    margin: '40px 0 14px',
-                                    letterSpacing: '-0.01em',
-                                    animation: isOpen ? `articleFadeIn 0.5s ease ${delay}s both` : undefined,
-                                }}>{block.text}</h2>
-                            );
-                            if (block.type === 'quote') return (
-                                <blockquote key={i} style={{
-                                    margin: '44px 0',
-                                    padding: '28px 32px',
-                                    background: `${post.categoryColor}08`,
-                                    borderLeft: `4px solid ${post.categoryColor}`,
-                                    borderRadius: '0 16px 16px 0',
-                                    fontFamily: 'var(--font-heading)',
-                                    fontSize: 'clamp(1.05rem, 2vw, 1.2rem)',
-                                    fontStyle: 'italic',
-                                    fontWeight: 400,
-                                    color: '#4A4540',
-                                    lineHeight: 1.7,
-                                    animation: isOpen ? `articleQuoteFade 0.7s ease ${delay}s both` : undefined,
-                                }}>"{block.text}"</blockquote>
-                            );
-                            return (
-                                <p key={i} style={{
-                                    fontFamily: 'var(--font-body)',
-                                    fontSize: 'clamp(0.98rem, 1.8vw, 1.08rem)',
-                                    lineHeight: 1.85,
-                                    color: '#555048',
-                                    margin: '0 0 24px',
-                                    animation: isOpen ? `articleFadeIn 0.5s ease ${delay}s both` : undefined,
-                                }}>{block.text}</p>
-                            );
-                        })}
+                        {/* Body content — shared renderer, same as /blog/[slug] */}
+                        <BlogArticleBody post={post} animate={isOpen} />
 
                         {/* Bottom CTA */}
                         <div style={{
