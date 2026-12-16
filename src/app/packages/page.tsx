@@ -5,7 +5,10 @@
    Design only: navigation, footer, metadata (packages/layout.tsx) and all
    existing link destinations are unchanged. Tour/itinerary buttons keep
    pointing at the existing /tours/<id>, /itineraries/<id>, /#contact and
-   WhatsApp destinations. */
+   WhatsApp destinations.
+   Phase 18 small fixes (Tom): itinerary panels and tour cards fully
+   clickable (stretched-link pattern, buttons keep their destinations),
+   hero background photo, card "Enquire" buttons renamed "More Details". */
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -107,10 +110,14 @@ const CSS = `
 
   .cyd-eyebrow { font-family:var(--font-accent); font-size:11px; font-weight:600; letter-spacing:.34em; text-transform:uppercase; }
   .cyd-arrow { color:#C41E3A; font-weight:700; }
+  .cyd-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
   /* Hero */
   .cyd-hero { position:relative; background:#0A0A0F; color:#F8F5F0; padding-top:72px; overflow:hidden; }
-  .cyd-hero::before { content:''; position:absolute; inset:auto -20% -55% -20%; height:75%; background:radial-gradient(ellipse at center, rgba(196,30,58,.4), transparent 65%); pointer-events:none; }
+  .cyd-hero-bg { object-fit:cover; object-position:center 38%; }
+  .cyd-hero-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,15,.78) 0%, rgba(10,10,15,.58) 42%, rgba(10,10,15,.9) 100%); pointer-events:none; }
+  .cyd-hero::before { content:''; position:absolute; z-index:1; inset:auto -20% -55% -20%; height:75%; background:radial-gradient(ellipse at center, rgba(196,30,58,.4), transparent 65%); pointer-events:none; }
+  .cyd-hero .cyd-wrap { position:relative; z-index:2; }
   .cyd-hero-head { position:relative; text-align:center; padding:clamp(18px,4vw,42px) 20px 26px; }
   .cyd-hero-head .cyd-eyebrow { color:#C9A96E; display:block; }
   .cyd-h1 { margin:0; font-weight:600; }
@@ -125,10 +132,15 @@ const CSS = `
   .cyd-panel-img { object-fit:cover; transition:transform 1.2s ease; }
   .cyd-panel.active .cyd-panel-img { transform:scale(1.06); }
   .cyd-panel-overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,15,.08) 30%, rgba(10,10,15,.55) 62%, rgba(10,10,15,.92)); }
-  .cyd-panel-badge { position:absolute; top:16px; left:16px; z-index:2; background:#D4AF37; color:#241a05; font-family:var(--font-body); font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:6px 12px; border-radius:999px; }
-  .cyd-panel-plus { position:absolute; top:16px; right:16px; z-index:2; width:38px; height:38px; border-radius:50%; border:1px solid rgba(248,245,240,.7); background:rgba(10,10,15,.3); color:#F8F5F0; display:flex; align-items:center; justify-content:center; font-size:18px; line-height:1; transition:transform .45s ease, background .45s ease, border-color .45s ease; }
+  /* Whole panel clickable: stretched link under the buttons (valid HTML,
+     no nested links; buttons keep their own destinations). */
+  .cyd-panel-link { position:absolute; inset:0; z-index:1; border-radius:20px; }
+  .cyd-panel-link:focus-visible { outline:3px solid #D4AF37; outline-offset:-3px; }
+  .cyd-panel-badge { position:absolute; top:16px; left:16px; z-index:2; background:#D4AF37; color:#241a05; font-family:var(--font-body); font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:6px 12px; border-radius:999px; pointer-events:none; }
+  .cyd-panel-plus { position:absolute; top:16px; right:16px; z-index:2; width:38px; height:38px; border-radius:50%; border:1px solid rgba(248,245,240,.7); background:rgba(10,10,15,.3); color:#F8F5F0; display:flex; align-items:center; justify-content:center; font-size:18px; line-height:1; transition:transform .45s ease, background .45s ease, border-color .45s ease; pointer-events:none; }
   .cyd-panel.active .cyd-panel-plus { background:#C41E3A; border-color:#C41E3A; transform:rotate(45deg); }
-  .cyd-panel-body { position:absolute; left:0; right:0; bottom:0; z-index:2; padding:20px; color:#F8F5F0; }
+  .cyd-panel-body { position:absolute; left:0; right:0; bottom:0; z-index:2; padding:20px; color:#F8F5F0; pointer-events:none; }
+  .cyd-panel-ctas a { pointer-events:auto; }
   .cyd-panel-num { font-family:var(--font-heading); font-weight:700; font-size:clamp(52px,7vw,84px); line-height:.9; }
   .cyd-panel-days { font-family:var(--font-accent); font-size:12px; font-weight:600; letter-spacing:.34em; text-transform:uppercase; color:#C9A96E; margin-top:6px; }
   .cyd-panel-name { font-family:var(--font-heading); font-weight:600; font-size:clamp(20px,2.6vw,30px); line-height:1.12; margin:10px 0 0; }
@@ -146,18 +158,21 @@ const CSS = `
   .cyd-tours-title { font-family:var(--font-heading); font-weight:600; font-size:clamp(32px,5vw,50px); line-height:1.05; color:#241d16; margin:12px 0 0; }
   .cyd-tours-sub { font-family:var(--font-body); font-size:14.5px; line-height:1.65; color:#6f6252; max-width:560px; margin:14px auto 0; }
   .cyd-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding:26px clamp(16px,4vw,44px) 10px; }
-  .cyd-card { background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 14px 36px rgba(36,29,22,.1); display:flex; flex-direction:column; transition:transform .35s ease, box-shadow .35s ease; }
+  .cyd-card { position:relative; background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 14px 36px rgba(36,29,22,.1); display:flex; flex-direction:column; transition:transform .35s ease, box-shadow .35s ease; }
   .cyd-card:hover { transform:translateY(-6px); box-shadow:0 26px 50px rgba(36,29,22,.16); }
+  /* Whole card clickable: stretched link under the card body content. */
+  .cyd-card-link { position:absolute; inset:0; z-index:1; border-radius:20px; }
+  .cyd-card-link:focus-visible { outline:3px solid #C41E3A; outline-offset:-3px; }
   .cyd-card-photo { position:relative; height:190px; overflow:hidden; }
   .cyd-card-img { object-fit:cover; transition:transform .9s ease; }
   .cyd-card:hover .cyd-card-img { transform:scale(1.08); }
-  .cyd-card-pill { position:absolute; top:14px; left:14px; z-index:2; background:rgba(10,10,15,.72); backdrop-filter:blur(6px); color:#C9A96E; font-family:var(--font-body); font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; }
-  .cyd-card-body { padding:18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .cyd-card-pill { position:absolute; top:14px; left:14px; z-index:2; background:rgba(10,10,15,.72); backdrop-filter:blur(6px); color:#C9A96E; font-family:var(--font-body); font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; pointer-events:none; }
+  .cyd-card-body { position:relative; z-index:2; padding:18px; display:flex; flex-direction:column; gap:8px; flex:1; pointer-events:none; }
+  .cyd-card-body a { pointer-events:auto; }
   .cyd-stars { font-family:var(--font-body); font-size:13px; color:#241d16; }
   .cyd-stars .cyd-star-glyphs { color:#b98a1e; letter-spacing:2px; margin-right:6px; }
   .cyd-stars strong { font-weight:800; }
   .cyd-card-name { font-family:var(--font-heading); font-weight:700; font-size:26px; line-height:1.05; color:#241d16; margin:0; }
-  .cyd-card-name a { color:inherit; text-decoration:none; }
   .cyd-card-route { font-family:var(--font-body); font-size:12.5px; font-weight:600; line-height:1.7; color:#6f6252; margin:0; }
   .cyd-card-foot { margin-top:auto; padding-top:12px; border-top:1px solid #EFE7DA; display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .cyd-price-small { font-family:var(--font-body); font-size:12.5px; font-weight:700; color:#6f6252; }
@@ -240,6 +255,18 @@ export default function PackagesPage() {
 
       {/* ── Hero: Choose Your Days ── */}
       <section className="cyd-hero">
+        {/* Background photo (Phase 18, Tom's request): sunset palms over an
+            infinity pool — same image as the homepage hero, verified real.
+            Decorative behind the dark overlay, so alt is empty. */}
+        <Image
+          src="/assets/new-hero-img.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+          className="cyd-hero-bg"
+        />
+        <div className="cyd-hero-overlay" />
         <div className="cyd-wrap">
           <div className="cyd-hero-head">
             <h1 className="cyd-h1">
@@ -251,7 +278,7 @@ export default function PackagesPage() {
               </span>
             </h1>
             <p className="cyd-hero-sub">
-              Pick your days — we do the rest. Private vehicle and driver included with every tour. Tap a panel to see the route.
+              Pick your days — we do the rest. Private vehicle and driver included with every tour. Tap a panel to explore each route.
             </p>
           </div>
 
@@ -260,21 +287,8 @@ export default function PackagesPage() {
               <div
                 key={p.days}
                 className={`cyd-panel${active === i ? ' active' : ''}`}
-                role="button"
-                tabIndex={0}
-                aria-label={`${p.days} days — ${p.name}`}
-                aria-expanded={active === i}
                 onMouseEnter={() => setActive(i)}
-                onClick={(e) => {
-                  if ((e.target as HTMLElement).closest('a')) return;
-                  setActive(i);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActive(i);
-                  }
-                }}
+                onFocus={() => setActive(i)}
               >
                 <Image
                   src={p.img}
@@ -285,6 +299,32 @@ export default function PackagesPage() {
                   priority={i === 1}
                 />
                 <div className="cyd-panel-overlay" />
+                {/* Whole panel clickable. Desktop: hover already expanded
+                    the panel, so a click navigates straight away. Touch:
+                    first tap on a closed panel only expands it (read the
+                    route), tapping the open panel opens the itinerary.
+                    Buttons sit above this link and keep their destinations. */}
+                <Link
+                  href={p.href}
+                  className="cyd-panel-link"
+                  onClick={(e) => {
+                    if (
+                      active !== i &&
+                      e.button === 0 &&
+                      !e.metaKey &&
+                      !e.ctrlKey &&
+                      !e.shiftKey &&
+                      !e.altKey
+                    ) {
+                      e.preventDefault();
+                      setActive(i);
+                    }
+                  }}
+                >
+                  <span className="cyd-sr-only">
+                    View the {p.days}-day itinerary — {p.name}
+                  </span>
+                </Link>
                 {p.badge && <span className="cyd-panel-badge">{p.badge}</span>}
                 <span className="cyd-panel-plus" aria-hidden="true">+</span>
                 <div className="cyd-panel-body">
@@ -294,8 +334,7 @@ export default function PackagesPage() {
                   <RouteLine stops={p.route} className="cyd-panel-route" />
                   <div className="cyd-panel-ctas">
                     <Link href={p.href} className="cyd-btn cyd-btn-sm cyd-btn-gold cyd-inactive-only">
-                      <WhatsAppIcon />
-                      Enquire {p.days} days
+                      More Details
                     </Link>
                     <Link href={p.href} className="cyd-btn cyd-btn-sm cyd-btn-crimson cyd-active-only">
                       Plan My {p.days} Days
@@ -334,6 +373,11 @@ export default function PackagesPage() {
               if (!tour) return null;
               return (
                 <article key={card.id} className="cyd-card cyd-reveal">
+                  {/* Whole card clickable; the More Details button above it
+                      keeps the same destination. */}
+                  <Link href={`/tours/${tour.id}`} className="cyd-card-link">
+                    <span className="cyd-sr-only">{tour.title} — more details</span>
+                  </Link>
                   <div className="cyd-card-photo">
                     <Image
                       src={card.img}
@@ -349,9 +393,7 @@ export default function PackagesPage() {
                       <span className="cyd-star-glyphs" aria-hidden="true">★★★★★</span>
                       <strong>{tour.rating.toFixed(1)}</strong>
                     </div>
-                    <h3 className="cyd-card-name">
-                      <Link href={`/tours/${tour.id}`}>{tour.title}</Link>
-                    </h3>
+                    <h3 className="cyd-card-name">{tour.title}</h3>
                     <RouteLine stops={card.route} className="cyd-card-route" />
                     <div className="cyd-card-foot">
                       <div>
@@ -361,10 +403,9 @@ export default function PackagesPage() {
                       <Link
                         href={`/tours/${tour.id}`}
                         className="cyd-btn cyd-btn-sm cyd-btn-crimson"
-                        aria-label={`Enquire about ${tour.title}`}
+                        aria-label={`More details about ${tour.title}`}
                       >
-                        <WhatsAppIcon />
-                        Enquire
+                        More Details
                       </Link>
                     </div>
                   </div>
