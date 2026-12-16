@@ -14,29 +14,32 @@ import CTASection from "./components/CTASection";
 import SEOStructuredData from "./components/seo/SEOStructuredData";
 import { siteUrl } from "./site-url";
 
+// Phase 15 keyword split: the homepage owns "private Sri Lanka tours"
+// (tailor-made, with driver); /packages owns "Sri Lanka tour packages".
+const homeTitle = "Private Sri Lanka Tours | Tailor-Made with Driver";
 const homeDescription =
-  "Sri Lanka tour packages with a private driver and tailor-made itinerary — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.";
+  "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   // Absolute title: the layout template would otherwise push this past 65 chars.
-  title: { absolute: "Sri Lanka Tour Packages | Private & Tailor-Made Tours" },
+  title: { absolute: homeTitle },
   description: homeDescription,
   openGraph: {
-    title: "Sri Lanka Tour Packages | Private & Tailor-Made Tours",
+    title: homeTitle,
     description: homeDescription,
     images: [
       {
         url: `${siteUrl}/assets/home-page-hero-image.jpg`,
         width: 4097,
         height: 2561,
-        alt: "Sri Lanka tour packages — scenic train journey across Nine Arches Bridge",
+        alt: "Private Sri Lanka tours — scenic train journey across Nine Arches Bridge",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sri Lanka Tour Packages | Private & Tailor-Made Tours",
+    title: homeTitle,
     description: homeDescription,
     images: [`${siteUrl}/assets/home-page-hero-image.jpg`],
   },

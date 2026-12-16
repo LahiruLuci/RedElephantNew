@@ -10,18 +10,18 @@ import { siteUrl } from './site-url';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Red Elephant Travels & Tours | Sri Lanka Tour Packages",
+    default: "Red Elephant Travels & Tours | Private Sri Lanka Tours",
     template: "%s | Red Elephant Travels"
   },
   description:
-    "Sri Lanka tour packages with a private driver and tailor-made itinerary — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
+    "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
   verification: {
     google: "fvdNEtqYGmA8yc1lZbX7QBFSvxr8k0njkPRzpiLYv-k",
   },
   openGraph: {
-    title: "Sri Lanka Tour Packages | Private & Tailor-Made Tours",
+    title: "Private Sri Lanka Tours | Tailor-Made with Driver",
     description:
-      "Sri Lanka tour packages with a private driver and tailor-made itinerary — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
+      "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
     type: "website",
     siteName: "Red Elephant Travels",
     locale: 'en_LK',
@@ -30,15 +30,15 @@ export const metadata: Metadata = {
         url: `${siteUrl}/assets/home-page-hero-image.jpg`,
         width: 4097,
         height: 2561,
-        alt: "Sri Lanka tour packages — scenic train journey across Nine Arches Bridge",
+        alt: "Private Sri Lanka tours — scenic train journey across Nine Arches Bridge",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sri Lanka Tour Packages | Private & Tailor-Made Tours",
+    title: "Private Sri Lanka Tours | Tailor-Made with Driver",
     description:
-      "Sri Lanka tour packages with a private driver and tailor-made itinerary — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
+      "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
     images: [`${siteUrl}/assets/home-page-hero-image.jpg`],
   },
   robots: {
