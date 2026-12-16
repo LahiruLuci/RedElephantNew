@@ -102,6 +102,41 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
           Every itinerary below travels with a private vehicle and driver throughout — the same way our tours run.
         </p>
 
+        {/* Route at a glance (Phase 14, 14-day page) */}
+        {itinerary.routeTable && (
+          <>
+            <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.35rem, 3vw, 1.8rem)', fontWeight: 800, color: dark, margin: '40px 0 8px', letterSpacing: '-0.01em' }}>
+              Route at a glance
+            </h2>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.98rem', lineHeight: 1.7, color: '#555048', margin: '0 0 20px' }}>
+              Drive times are approximate and without stops. Sri Lanka roads outside the expressways are slow and winding, so we keep most drives under four hours.
+            </p>
+            <div style={{ overflowX: 'auto', background: 'white', border: '1px solid rgba(0,0,0,0.06)', borderRadius: 16, boxShadow: '0 3px 18px rgba(0,0,0,0.03)', marginBottom: 8 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-body)', fontSize: '0.94rem', minWidth: 560 }}>
+                <thead>
+                  <tr style={{ background: `${gold}1A`, textAlign: 'left' }}>
+                    {['Day', 'Overnight', 'Highlights', 'Drive'].map((h) => (
+                      <th key={h} style={{ padding: '12px 16px', fontFamily: 'var(--font-accent)', fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: dark }}>
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {itinerary.routeTable.map((row) => (
+                    <tr key={row.day} style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}>
+                      <td style={{ padding: '12px 16px', fontWeight: 800, color: crimson, whiteSpace: 'nowrap' }}>{row.day}</td>
+                      <td style={{ padding: '12px 16px', fontWeight: 700, color: dark, whiteSpace: 'nowrap' }}>{row.base}</td>
+                      <td style={{ padding: '12px 16px', color: '#555048', lineHeight: 1.55 }}>{row.highlights}</td>
+                      <td style={{ padding: '12px 16px', color: '#555048', lineHeight: 1.55 }}>{row.drive}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
         {/* Day by day */}
         <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.35rem, 3vw, 1.8rem)', fontWeight: 800, color: dark, margin: '40px 0 20px', letterSpacing: '-0.01em' }}>
           Day by day
@@ -143,6 +178,29 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
           ))}
         </ol>
 
+        {/* Guide sections (Phase 14, 14-day page) */}
+        {itinerary.guideSections?.map((section) => (
+          <section key={section.heading}>
+            <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.35rem, 3vw, 1.8rem)', fontWeight: 800, color: dark, margin: '48px 0 16px', letterSpacing: '-0.01em' }}>
+              {section.heading}
+            </h2>
+            {section.paragraphs.map((para, i) => (
+              <p key={i} style={{ fontFamily: 'var(--font-body)', fontSize: '1.02rem', lineHeight: 1.8, color: '#3A3630', margin: '0 0 16px' }}>
+                {para}
+              </p>
+            ))}
+            {section.bullets && (
+              <ul style={{ margin: '0 0 8px', paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {section.bullets.map((b) => (
+                  <li key={b} style={{ fontFamily: 'var(--font-body)', fontSize: '1rem', lineHeight: 1.7, color: '#555048' }}>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
         {/* FAQ */}
         {itinerary.faqs.length > 0 && (
           <>
@@ -171,7 +229,7 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
               : itinerary.priceNote}
           </p>
           <Link
-            href={itinerary.bookableTour ? itinerary.bookableTour.href : '/contact'}
+            href={itinerary.bookableTour ? itinerary.bookableTour.href : itinerary.enhancedCta ? '/#contact' : '/contact'}
             style={{
               display: 'inline-block',
               background: `linear-gradient(135deg, ${crimson}, #E8344A)`,
@@ -186,8 +244,32 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
               borderRadius: 50,
             }}
           >
-            {itinerary.bookableTour ? 'View the tour' : 'Ask us for a quote'}
+            {itinerary.bookableTour ? 'View the tour' : itinerary.enhancedCta ? 'Plan My Trip' : 'Ask us for a quote'}
           </Link>
+          {itinerary.enhancedCta && (
+            <a
+              href="https://wa.me/94773157171?text=Hello%20Red%20Elephant%2C%20I%20would%20like%20a%20quote%20for%20the%2014-day%20Sri%20Lanka%20itinerary."
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-block',
+                marginLeft: 12,
+                background: 'transparent',
+                color: 'white',
+                textDecoration: 'none',
+                fontFamily: 'var(--font-accent)',
+                fontSize: '0.94rem',
+                fontWeight: 700,
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                padding: '13px 32px',
+                borderRadius: 50,
+                border: '1px solid rgba(255,255,255,0.45)',
+              }}
+            >
+              WhatsApp us
+            </a>
+          )}
         </div>
 
         {/* Related links */}
@@ -202,6 +284,11 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
             {itinerary.relatedTours.map((t) => (
               <Link key={t.href} href={t.href} style={{ fontFamily: 'var(--font-body)', fontSize: '1.02rem', color: crimson, textDecoration: 'none' }}>
                 {t.label} →
+              </Link>
+            ))}
+            {itinerary.relatedArticles?.map((a) => (
+              <Link key={a.href} href={a.href} style={{ fontFamily: 'var(--font-body)', fontSize: '1.02rem', color: crimson, textDecoration: 'none' }}>
+                {a.label} →
               </Link>
             ))}
           </div>
