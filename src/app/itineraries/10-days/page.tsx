@@ -10,7 +10,7 @@ const itinerary = getItineraryById('10-days')!
 // "Sri Lanka Itinerary 10 Days — First Timers | Red Elephant Travels" (67).
 const title = 'Sri Lanka Itinerary 10 Days — First Timers'
 const description =
-  'A 10-day Sri Lanka itinerary for first-timers — Sigiriya, Kandy, tea country, Yala and Galle, plus a beach day in Mirissa with whale watching. Price on request.'
+  'Sri Lanka itinerary 10 days with private driver: Sigiriya, Kandy, tea-country train, Yala safari, Galle and Mirissa whale watching. Drive times & FAQs. Price on request.'
 const url = `${siteUrl}/itineraries/10-days`
 
 export const metadata: Metadata = {

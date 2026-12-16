@@ -198,6 +198,15 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
                 ))}
               </ul>
             )}
+            {section.links && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
+                {section.links.map((l) => (
+                  <Link key={l.href} href={l.href} style={{ fontFamily: 'var(--font-body)', fontSize: '1.02rem', color: crimson, textDecoration: 'none' }}>
+                    {l.label} →
+                  </Link>
+                ))}
+              </div>
+            )}
           </section>
         ))}
 
@@ -248,7 +257,7 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
           </Link>
           {itinerary.enhancedCta && (
             <a
-              href="https://wa.me/94773157171?text=Hello%20Red%20Elephant%2C%20I%20would%20like%20a%20quote%20for%20the%2014-day%20Sri%20Lanka%20itinerary."
+              href={`https://wa.me/94773157171?text=${encodeURIComponent(`Hello Red Elephant, I would like a quote for the ${itinerary.days}-day Sri Lanka itinerary.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{
