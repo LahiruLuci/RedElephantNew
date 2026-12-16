@@ -22,6 +22,19 @@ export interface ItineraryLink {
   href: string
 }
 
+export interface RouteTableRow {
+  day: number
+  base: string
+  highlights: string
+  drive: string
+}
+
+export interface GuideSection {
+  heading: string
+  paragraphs: string[]
+  bullets?: string[]
+}
+
 export interface Itinerary {
   id: '7-days' | '10-days' | '14-days'
   days: number
@@ -47,6 +60,12 @@ export interface Itinerary {
   priceNote?: string
   relatedTours: ItineraryLink[]
   relatedDestinations: ItineraryLink[]
+  // Phase 14 (14-day page only so far): route-at-a-glance table, extra
+  // guide sections, blog links and a Plan My Trip + WhatsApp CTA.
+  routeTable?: RouteTableRow[]
+  guideSections?: GuideSection[]
+  relatedArticles?: ItineraryLink[]
+  enhancedCta?: boolean
 }
 
 function toDay(d: DayItinerary): ItineraryDay {
@@ -315,33 +334,123 @@ export const itineraries: Record<string, Itinerary> = {
     tagline: 'The Full Island, Unhurried',
     heroImage: '/assets/tour-package-images/nine-arch-with-train.webp',
     intro:
-      'Fourteen days, the whole island at an unhurried pace: the ancient cities of the Cultural Triangle, a sunrise hot air balloon over Sigiriya, the tea highlands by first-class train, leopard country in Yala, and the south coast beaches of Mirissa, Unawatuna and Galle — with extra days in Ella and on the beach, and a private driver throughout.',
+      'This Sri Lanka itinerary for 14 days is the full island at an unhurried pace, made for first-time visitors who want to see everything without rushing: the ancient cities of the Cultural Triangle, a sunrise hot air balloon over Sigiriya, Kandy and the tea highlands by scenic train, three slow days in Ella, leopard country in Yala, and the south coast beaches of Mirissa, Unawatuna and Galle. It suits couples, families and small groups, and it works just as well for a honeymoon as for a general holiday.\n\nThe route starts at Colombo airport (first night in nearby Negombo) and ends back at the airport, travelling in one big loop with a private vehicle and driver throughout — no group, no fixed departure dates. Extra days in Ella and on the beach keep driving days short, and every part can be customised. Below is the route at a glance, then the day-by-day plan.',
     route: 'Negombo → Sigiriya → Kandy → Nuwara Eliya → Ella → Yala → Mirissa → Galle',
     bestTime: 'Year-round (November – April for best hot air ballooning & south coast)',
     departures: 'Any date — fully private',
     daysList: fourteenDays,
+    // Drive times are approximate ranges cross-checked 16 Dec 2026 against
+    // current operator drive-time guides (see Phase 14 report). Sri Lanka
+    // roads are slow and winding outside the expressways, so ranges are
+    // honest rather than optimistic.
+    routeTable: [
+      { day: 1, base: 'Negombo', highlights: 'Airport welcome, beachside hotel, sunset dinner', drive: 'Airport → Negombo: about 20–30 min' },
+      { day: 2, base: 'Sigiriya', highlights: 'Drive inland to the Cultural Triangle, eco-lodge with Sigiriya views', drive: 'Negombo → Sigiriya: about 3.5–4.5 hrs' },
+      { day: 3, base: 'Sigiriya', highlights: 'Sunrise hot air balloon, Sigiriya Rock Fortress climb', drive: 'Local day, no long drive' },
+      { day: 4, base: 'Kandy', highlights: 'Temple of the Tooth evening ceremony, Kandy Lake', drive: 'Sigiriya → Kandy: about 2.5–3.5 hrs' },
+      { day: 5, base: 'Nuwara Eliya', highlights: 'Tea country switchbacks, Grand Hotel high tea, Lake Gregory', drive: 'Kandy → Nuwara Eliya: about 3 hrs' },
+      { day: 6, base: 'Ella', highlights: 'Scenic hill-country train to Ella', drive: 'Train about 2.5–3.5 hrs; your driver meets you in Ella' },
+      { day: 7, base: 'Ella', highlights: 'Slow morning, Nine Arch Bridge at sunset', drive: 'Local day, no long drive' },
+      { day: 8, base: 'Ella', highlights: "Little Adam's Peak, Nine Arch Bridge, Ravana Falls", drive: 'Local day, no long drive' },
+      { day: 9, base: 'Yala', highlights: 'Descend to the south, evening 4WD leopard safari', drive: 'Ella → Yala: about 2.5–3 hrs' },
+      { day: 10, base: 'Mirissa', highlights: 'Southern coastal drive, beach hotel, golden sand', drive: 'Yala → Mirissa: about 2.5–3 hrs' },
+      { day: 11, base: 'Mirissa', highlights: 'Unawatuna beach day, ocean swim, seafood dinner', drive: 'Mirissa ↔ Unawatuna: about 30–45 min each way' },
+      { day: 12, base: 'Mirissa', highlights: 'Sunrise catamaran whale watching, Ayurvedic ritual', drive: 'Local day, no long drive' },
+      { day: 13, base: 'South coast (Galle)', highlights: 'Galle Fort ramparts, boutique shops, farewell dinner', drive: 'Mirissa → Galle: about 45–60 min' },
+      { day: 14, base: 'Departure', highlights: 'Final breakfast, expressway transfer to Colombo airport', drive: 'South coast → airport: about 2.5–3 hrs' },
+    ],
+    guideSections: [
+      {
+        heading: 'Best time for this 14-day route',
+        paragraphs: [
+          'This route works all year, but the classic season is November to April. That is when the south and west coasts (Mirissa, Unawatuna, Galle) are driest, the sea is calmest for whale watching off Mirissa, and hot air ballooning over Sigiriya flies most reliably. December to March is the peak — book hotels and the balloon early.',
+          'From May to September the south-west monsoon brings rain to the south coast and hill country, while the east coast (Trincomalee, Arugam Bay) is at its best. If you travel then, we can swap the beach days to the east coast and keep the rest of the route. The Cultural Triangle and Yala are good in most months; Yala can close for a few weeks in the driest part of the year, usually around September to October, and we will tell you before you book if your dates are affected.',
+          'The hill country (Nuwara Eliya and Ella) is cool all year — evenings around 15–18°C in Nuwara Eliya — so pack a warm layer even in peak season.',
+        ],
+      },
+      {
+        heading: "What's included, and what affects the price",
+        paragraphs: [
+          'This is a fully private tailor-made tour, so the price is quoted for your dates and group — price on request. The quote always includes your private vehicle and driver for the whole trip, airport pickup and drop-off, and the planning and booking of the route below. Your driver stays with you from arrival to departure; the driver comes with the full tour, so there is no separate car hire to arrange.',
+          'What moves the price most:',
+        ],
+        bullets: [
+          'Hotel level — comfortable boutique stays, or luxury and glamping properties like the ones this route was designed around',
+          'Season — December to March is peak; shoulder months cost less',
+          'Group size — the vehicle and driver cost is shared, so per-person price falls as your group grows',
+          'Signature experiences — the Sigiriya hot air balloon, private Yala jeep safari and catamaran whale watching',
+          'Meals and entrance tickets — how much you want included upfront versus paid as you go',
+        ],
+      },
+      {
+        heading: 'Practical tips for 14 days in Sri Lanka',
+        paragraphs: [
+          'Driving in Sri Lanka is slower than the map suggests — outside the expressways, average speeds are low and hill roads wind. That is why this route keeps most drives under four hours and gives you two-night stays in Sigiriya, Ella and Mirissa. Your driver handles the roads, parking and timing; you just enjoy the views and stop for photos when you like.',
+        ],
+        bullets: [
+          'Pack light layers: hot and humid on the coast, cool evenings in the hills, and modest clothing for temples (shoulders and knees covered)',
+          'Sigiriya is about 1,200 steps — go early morning before the heat, and carry water',
+          'Train seats on the scenic hill-country line sell out weeks ahead in season; we reserve them for you as part of the tour',
+          'Whale watching boats leave Mirissa early, around dawn, and the sea can be rough — take motion-sickness tablets the night before if you need them',
+          'Keep one small bag for the Yala tented lodge night; your main luggage stays safe with your driver',
+        ],
+      },
+    ],
+    enhancedCta: true,
     faqs: [
+      {
+        question: 'Is 14 days enough for Sri Lanka?',
+        answer:
+          'Yes — 14 days is the sweet spot for a first trip. It covers the Cultural Triangle, Kandy, tea country, Ella, Yala and the south coast with two-night stays and slow beach days, instead of changing hotels every night. With only 7 or 10 days you must drop either the hills or the beach; with 14 you keep both.',
+      },
+      {
+        question: 'When is the best time for this 14-day itinerary?',
+        answer:
+          'November to April is best for this exact route: dry south coast beaches, calm seas for Mirissa whale watching, and the most reliable hot air ballooning over Sigiriya. From May to September we can swap the beach days to the east coast, which is sunny then, and keep the rest of the route.',
+      },
       {
         question: 'Can we customise the itinerary completely?',
         answer:
           'Absolutely — this is a fully private tailor-made trip. We build the itinerary around your preferences, whether that is extra spa days, a private cooking class, additional nights at a favourite property, or adding a helicopter transfer.',
       },
       {
-        question: 'Can we extend or shorten the tour duration?',
+        question: 'Is a private driver included?',
         answer:
-          'Of course. The 14-day itinerary is a starting point — we also design 7-day and 10-day versions. Simply tell us your available dates and we will create something that fits.',
+          'Yes. A private vehicle and driver are included for the whole 14 days, from airport pickup to airport drop-off, including the Ella train day when your driver meets you at the station with your luggage. The driver comes with the full tour, so there is no separate car hire to arrange.',
+      },
+      {
+        question: 'Where does the tour start and finish?',
+        answer:
+          'It starts at Bandaranaike International Airport (Colombo), with the first night in nearby Negombo so you can rest after your flight. It finishes with an expressway transfer back to the same airport on day 14. Tell us your flight times and we plan around them.',
+      },
+      {
+        question: 'How fit do we need to be?',
+        answer:
+          'A moderate level is enough. The biggest effort is Sigiriya Rock, about 1,200 steps with rest platforms on the way up, and the gentle Little Adam\u2019s Peak walk in Ella. Both are optional and can be swapped for easier activities — tell us about any mobility limits and we adjust the plan.',
+      },
+      {
+        question: 'Is this itinerary good for a honeymoon or a family?',
+        answer:
+          'Both. The route was designed as a honeymoon journey and rewritten for all travellers, so couples get the balloon flight, glamping and beach days, while families get short driving days, two-night stays and plenty of pool and beach time. Room setups and pacing are adjusted to your group.',
       },
       {
         question: 'When is the best time for whale watching off Mirissa?',
         answer:
-          'November to April is peak whale-watching season. Blue whale sightings are almost guaranteed from December to March. We offer full refunds or free rescheduling if weather prevents sailing.',
+          'November to April is peak whale-watching season off Mirissa, with December to March usually the calmest seas. Sightings of blue whales are very common in season but never guaranteed — they are wild animals. Read our whale watching guide for seasons and practical tips before you travel.',
       },
     ],
     priceNote: 'This 14-day route is tailor-made — price on request. Ask us for a quote for your dates.',
     relatedTours: [
       { label: 'Honeymoon Bliss — the 12-day route this builds on', href: '/tours/honeymoon-bliss' },
+      { label: 'Cultural Classic — 9 Days', href: '/tours/cultural-classic' },
       { label: 'Highland Retreat — 7 Days', href: '/tours/highland-retreat' },
       { label: 'Coastal Escape — 5 Days', href: '/tours/coastal-escape' },
+    ],
+    relatedArticles: [
+      { label: 'Best whale watching in Sri Lanka: Mirissa season & tips', href: '/blog/whales' },
+      { label: "Climbing Sigiriya: the complete traveller's guide", href: '/blog/sigiriya' },
+      { label: 'Tea trails in Nuwara Eliya: estate walks, best time & tips', href: '/blog/tea' },
+      { label: 'Galle Fort after dark: a colonial time capsule', href: '/blog/galle' },
     ],
     relatedDestinations: [
       { label: 'Sigiriya', href: '/destinations/sigiriya' },

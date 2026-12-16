@@ -10,7 +10,7 @@ const itinerary = getItineraryById('14-days')!
 // "Sri Lanka Itinerary 14 Days — Full Island | Red Elephant Travels" (65).
 const title = 'Sri Lanka Itinerary 14 Days — Full Island'
 const description =
-  'A 14-day Sri Lanka itinerary at an unhurried pace — Sigiriya, Kandy, tea country by train, Yala, Mirissa and Galle, with extra days in Ella. Price on request.'
+  'Sri Lanka itinerary 14 days with a private driver: Sigiriya balloon, Kandy, Ella train, Yala safari, Mirissa whales and Galle. Route, drive times and FAQs. Price on request.'
 const url = `${siteUrl}/itineraries/14-days`
 
 export const metadata: Metadata = {
