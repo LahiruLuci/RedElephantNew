@@ -33,6 +33,9 @@ export interface GuideSection {
   heading: string
   paragraphs: string[]
   bullets?: string[]
+  // Phase 16: optional links rendered after the section (10-day page
+  // links to the 7-day and 14-day itineraries from its comparison section).
+  links?: ItineraryLink[]
 }
 
 export interface Itinerary {
@@ -60,8 +63,8 @@ export interface Itinerary {
   priceNote?: string
   relatedTours: ItineraryLink[]
   relatedDestinations: ItineraryLink[]
-  // Phase 14 (14-day page only so far): route-at-a-glance table, extra
-  // guide sections, blog links and a Plan My Trip + WhatsApp CTA.
+  // Phase 14 (14-day page) and Phase 16 (10-day page): route-at-a-glance
+  // table, extra guide sections, blog links and a Plan My Trip + WhatsApp CTA.
   routeTable?: RouteTableRow[]
   guideSections?: GuideSection[]
   relatedArticles?: ItineraryLink[]
@@ -107,7 +110,7 @@ const tenDay10: ItineraryDay = {
   day: 10,
   title: 'Mirissa Whale Watching → Departure',
   description:
-    "Set sail at dawn on a 3-hour whale watching expedition — Mirissa is the world's premier blue whale site, with sightings almost guaranteed between November and April. Spot blue whales, sperm whales, spinner dolphins and flying fish. After a final morning on the beach, your driver transfers you north to Colombo airport for departure.",
+    "Set sail at dawn on a 3-hour whale watching expedition — Mirissa is one of the world's best blue whale sites, with sightings very common between November and April, though never guaranteed. Look out for blue whales, sperm whales, spinner dolphins and flying fish. After a final morning on the beach, your driver transfers you north to Colombo airport for departure.",
   highlights: ['Blue whale watching (3h boat trip)', 'Spinner dolphin encounters', 'Airport departure transfer'],
   image: '/assets/tour-package-images/whale-watching.webp',
   location: 'Mirissa / Airport',
@@ -295,29 +298,134 @@ export const itineraries: Record<string, Itinerary> = {
     title: 'Sri Lanka Itinerary 10 Days',
     tagline: 'The Classic First-Timer Route',
     heroImage: cultural.heroImage,
-    // Cultural Classic overview, verbatim, plus one sentence explaining
-    // the added beach day (the combination is the new part). The overview
-    // says "9-day loop" for the 9-day tour, so it is reworded to 10-day
-    // here — the tour page itself keeps "9-day".
-    intro: `${cultural.overview.replace('sweeping 9-day loop', 'sweeping 10-day loop')}\n\nThis 10-day version follows the same grand circle, then adds one slow day at the end: a beach day in Mirissa, with a dawn whale-watching sail before your flight home.`,
-    route: 'Negombo → Anuradhapura → Sigiriya → Kandy → Hatton → Yala → Galle → Mirissa',
+    // Phase 16: direct-answer intro targeting "sri lanka itinerary 10 days".
+    // Route facts trace to Cultural Classic days 1–8 plus the Mirissa beach
+    // days; the 10-vs-14 comparison is honest about the tighter pace.
+    intro:
+      'This Sri Lanka itinerary for 10 days is the classic first-timer route: the ancient capitals of Anuradhapura and Polonnaruwa, the Dambulla cave temple, a sunrise climb of Sigiriya Rock, Kandy and the Temple of the Tooth, the scenic train into Hatton tea country, a leopard safari in Yala, the ramparts of Galle Fort, and a slow beach finish in Mirissa with a dawn whale-watching sail. It suits first-time visitors, couples, families and small groups who have ten days and want the island\u2019s greatest hits in one loop.\n\nThe route starts at Colombo airport (first night in nearby Negombo) and ends back at the airport, travelling with a private vehicle and driver throughout — no group, no fixed departure dates, and every part can be customised. Honestly, ten days is tighter than our 14-day itinerary: you change hotels most nights, with one hill-country night and two beach nights instead of long slow stays. In exchange you see both ancient cities and still finish on the beach. Below is the route at a glance, then the day-by-day plan.',
+    route: 'Negombo → Anuradhapura → Dambulla → Polonnaruwa → Kandy → Hatton → Yala → Galle → Mirissa',
     bestTime: cultural.bestTime,
     departures: cultural.departures,
     // Cultural Classic days 1–8 verbatim. Its day 9 was a departure day
     // ("Galle → Airport Departure") — the trip continues instead, so the
     // departure moves to day 10 and days 9–10 are the Mirissa beach days.
     daysList: [...cultural.itinerary.slice(0, 8).map(toDay), tenDay9, tenDay10],
-    faqs: (cultural.faq ?? []).filter((f) =>
-      [
-        'Can I climb Sigiriya if I have a fear of heights?',
-        'Is this tour suitable for children?',
-        'Is the tour operated privately or in a group?',
-      ].includes(f.question),
-    ),
+    // Drive times are approximate ranges cross-checked 16 Dec 2026 against
+    // current operator drive-time guides (see Phase 16 report). Map apps
+    // underestimate Sri Lanka roads, so ranges are honest, not optimistic.
+    routeTable: [
+      { day: 1, base: 'Negombo', highlights: 'Airport welcome, beach sunset walk, welcome seafood dinner', drive: 'Airport → Negombo: about 20–30 min' },
+      { day: 2, base: 'Anuradhapura', highlights: 'Sri Maha Bodhi, Ruwanwelisaya stupa, sunset puja ceremony', drive: 'Negombo → Anuradhapura: about 3.5–4.5 hrs' },
+      { day: 3, base: 'Dambulla', highlights: 'Dambulla cave temple frescoes, spice garden visit', drive: 'Anuradhapura → Dambulla: about 1.5–2 hrs' },
+      { day: 4, base: 'Polonnaruwa', highlights: 'Sunrise Sigiriya Rock climb, then the medieval capital', drive: 'Dambulla → Sigiriya about 30 min; Sigiriya → Polonnaruwa about 1.25–1.5 hrs' },
+      { day: 5, base: 'Kandy', highlights: 'Cycle the Polonnaruwa ruins, Temple of the Tooth evening puja', drive: 'Polonnaruwa → Kandy: about 3.5–4 hrs' },
+      { day: 6, base: 'Hatton', highlights: 'Scenic train into tea country, tea factory, Horton Plains', drive: 'Train Kandy → Hatton about 2.5–3 hrs; your driver meets you there' },
+      { day: 7, base: 'Yala', highlights: 'Descend to the south, afternoon jeep safari in Yala', drive: 'Hatton → Yala: about 5–6 hrs — the longest drive of the trip' },
+      { day: 8, base: 'Galle', highlights: 'Dawn Yala safari, southern coastal drive, Galle Fort ramparts', drive: 'Yala → Galle: about 3–3.5 hrs' },
+      { day: 9, base: 'Mirissa', highlights: 'Southern coastal drive, golden sand beach day, sunset', drive: 'Galle → Mirissa: about 45–60 min' },
+      { day: 10, base: 'Departure', highlights: 'Dawn whale watching, final beach morning, airport transfer', drive: 'Mirissa → airport: about 2.5–3 hrs' },
+    ],
+    guideSections: [
+      {
+        heading: 'Best time for this 10-day route',
+        paragraphs: [
+          'The classic season for this route is November to April. That is when the south coast (Galle and Mirissa) is driest, the sea is calmest for whale watching off Mirissa, and the Cultural Triangle is at its most comfortable. December to March is the peak — book hotels and train seats early.',
+          'From May to September the south-west monsoon brings rain to the south coast and hill country, while the east coast (Trincomalee, Arugam Bay) is at its best. The ancient cities and Yala are still good in most months; Yala can close for a few weeks in the driest part of the year, usually around September to October, and we will tell you before you book if your dates are affected. If you travel in the monsoon months, ask us about swapping the Mirissa beach days to the east coast.',
+          'Hatton and Horton Plains are cool all year — early mornings can be close to 10°C on the plains — so pack a warm layer even in peak season.',
+        ],
+      },
+      {
+        heading: "What's included, and what affects the price",
+        paragraphs: [
+          'This is a fully private tailor-made tour, so the price is quoted for your dates and group — price on request. The quote always includes your private vehicle and driver for the whole trip, airport pickup and drop-off, and the planning and booking of the route below. Your driver stays with you from arrival to departure, including meeting you off the train in Hatton; the driver comes with the full tour, so there is no separate car hire to arrange.',
+          'What moves the price most:',
+        ],
+        bullets: [
+          'Hotel level — comfortable boutique stays, or the luxury properties this route was designed around',
+          'Season — December to March is peak; shoulder months cost less',
+          'Group size — the vehicle and driver cost is shared, so per-person price falls as your group grows',
+          'Entrance tickets and safaris — ancient city tickets, the Yala jeep safari and whale watching boat, included upfront or paid as you go',
+          'Meals — how many dinners you want included versus choosing your own restaurants',
+        ],
+      },
+      {
+        heading: 'Practical tips for 10 days in Sri Lanka',
+        paragraphs: [
+          'This is a moving route: eight overnight stops in ten days, so you pack and unpack often. In return you see both ancient capitals, which most 10-day routes drop. Driving in Sri Lanka is slower than the map suggests — outside the expressways, average speeds are low and hill roads wind — so start days early and let your driver handle roads, parking and timing. The one long drive is Hatton to Yala on day 7; we leave after breakfast with stops on the way, so you reach Yala in time for the afternoon safari.',
+        ],
+        bullets: [
+          'Pack light layers: hot and humid in the ancient cities and on the coast, cool mornings in Hatton, and modest clothing for temples (shoulders and knees covered, shoes off at entrances)',
+          'Sigiriya is about 1,200 steps — the sunrise climb beats the heat; carry water and take the rest platforms slowly',
+          'Train seats on the Kandy to Hatton hill-country line sell out weeks ahead in season; we reserve them for you, and if the railway changes its running, your driver covers the journey by road so the day still works',
+          'Whale watching boats leave Mirissa around dawn and the sea can be rough — take motion-sickness tablets the night before if you need them, and keep your flight home for the afternoon or evening of day 10',
+          'Keep one small bag for the Yala safari camp night; your main luggage stays safe with your driver',
+        ],
+      },
+      {
+        heading: '10 days or 14 days — which suits you?',
+        paragraphs: [
+          'Choose 10 days if your leave is fixed and you want the greatest hits: both ancient capitals, Sigiriya, Kandy, tea country, Yala, Galle and Mirissa whales, at a steady but moving pace. Choose 14 days if you want the same island unhurried — two- and three-night stays, Ella and the Nine Arch Bridge, a hot air balloon over Sigiriya, and proper slow beach days. With only a week, our 7-day hill country route keeps Kandy, tea country and Ella and drops the ancient cities and safari.',
+        ],
+        links: [
+          { label: 'Sri Lanka Itinerary 14 Days — the full island, unhurried', href: '/itineraries/14-days' },
+          { label: 'Sri Lanka Itinerary 7 Days — hill country, culture & coast', href: '/itineraries/7-days' },
+        ],
+      },
+    ],
+    enhancedCta: true,
+    faqs: [
+      {
+        question: 'Is 10 days enough for Sri Lanka?',
+        answer:
+          'Yes — 10 days is enough for the classic first trip: both ancient capitals, Sigiriya, Kandy, tea country, a Yala safari, Galle Fort and Mirissa beach with whale watching. The trade-off is pace: you change hotels most nights. If you want slow two-night stays and Ella as well, choose the 14-day itinerary instead.',
+      },
+      {
+        question: 'When is the best time for this 10-day itinerary?',
+        answer:
+          'November to April is best for this exact route: dry south coast beaches, calm seas for Mirissa whale watching, and comfortable weather in the ancient cities. From May to September the south-west monsoon brings rain to the coast and hills; the ancient cities and Yala still work, and we can swap the beach days to the east coast.',
+      },
+      {
+        question: 'Can we customise the itinerary?',
+        answer:
+          'Yes — this is a fully private tailor-made trip. Swap a night, add a cooking class, spend longer in Mirissa or drop an ancient city for a slower pace. Tell us what you like and we rebuild the route around you before you book.',
+      },
+      {
+        question: 'Is a private driver included?',
+        answer:
+          'Yes. A private vehicle and driver are included for the whole 10 days, from airport pickup to airport drop-off, including meeting you off the train in Hatton with your luggage. The driver comes with the full tour, so there is no separate car hire to arrange.',
+      },
+      {
+        question: 'Where does the tour start and finish?',
+        answer:
+          'It starts at Bandaranaike International Airport (Colombo), with the first night in nearby Negombo so you can rest after your flight. It finishes on day 10 with a transfer from Mirissa back to the same airport, about 2.5 to 3 hours, after the dawn whale watching — so book an afternoon or evening flight home.',
+      },
+      {
+        question: 'How fit do we need to be?',
+        answer:
+          'A moderate level is enough. The biggest effort is Sigiriya Rock, about 1,200 steps with rest platforms, plus cycling the flat Polonnaruwa ruins and the Horton Plains walk to World\u2019s End. All three can be softened or swapped — tell us about any mobility limits and we adjust the plan. Children aged 7 and above usually manage the Sigiriya climb well.',
+      },
+      {
+        question: '10 days or 14 days — which should we choose?',
+        answer:
+          'Choose 10 days for the greatest hits in one loop, including both ancient capitals, at a moving pace. Choose 14 days for the unhurried version: Ella and the Nine Arch Bridge, a Sigiriya hot air balloon, and two- and three-night stays with slow beach days. If your leave allows 14, take it; if not, 10 still covers the island properly.',
+      },
+      {
+        question: 'When is the best time for whale watching off Mirissa?',
+        answer:
+          'November to April is peak whale-watching season off Mirissa, with December to March usually the calmest seas. Blue whale sightings are very common in season but never guaranteed — they are wild animals. Read our whale watching guide for seasons and practical tips before you travel.',
+      },
+    ],
     priceNote: 'This 10-day route is tailor-made — price on request. Ask us for a quote for your dates.',
     relatedTours: [
-      { label: 'Cultural Classic — 9 Days', href: '/tours/cultural-classic' },
+      { label: 'Cultural Classic — the 9-day route this builds on', href: '/tours/cultural-classic' },
       { label: 'Coastal Escape — 5 Days', href: '/tours/coastal-escape' },
+      { label: 'Ultimate Safari — 8 Days', href: '/tours/wildlife-safari' },
+    ],
+    relatedArticles: [
+      { label: 'Best whale watching in Sri Lanka: Mirissa season & tips', href: '/blog/whales' },
+      { label: "Climbing Sigiriya: the complete traveller's guide", href: '/blog/sigiriya' },
+      { label: 'Tea trails in Nuwara Eliya: estate walks, best time & tips', href: '/blog/tea' },
+      { label: 'Galle Fort after dark: a colonial time capsule', href: '/blog/galle' },
     ],
     relatedDestinations: [
       { label: 'Sigiriya', href: '/destinations/sigiriya' },
