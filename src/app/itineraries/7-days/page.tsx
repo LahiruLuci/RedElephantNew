@@ -10,7 +10,7 @@ const itinerary = getItineraryById('7-days')!
 // "Sri Lanka Itinerary 7 Days — Kandy to Ella | Red Elephant Travels" (67).
 const title = 'Sri Lanka Itinerary 7 Days — Kandy to Ella'
 const description =
-  'A 7-day Sri Lanka itinerary from Kandy through tea country to Ella — Horton Plains, the scenic train and Nine Arch Bridge, with a private driver. Plan your trip.'
+  'Sri Lanka itinerary 7 days with private driver: Kandy, Nuwara Eliya tea country, Horton Plains, scenic train to Ella and Nine Arch Bridge. Drive times & FAQs.'
 const url = `${siteUrl}/itineraries/7-days`
 
 export const metadata: Metadata = {
