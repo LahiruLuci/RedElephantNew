@@ -243,7 +243,7 @@ const CSS = `
     .dc-guide, .dc-related { grid-template-columns:1fr; }
     .dc-rel-card { height:150px; }
     .dc-enquiry { padding:34px 22px; }
-    .dc-cta-row .dc-btn { flex:1; padding:15px 12px; }
+    .dc-cta-row .dc-btn { flex:1 1 140px; padding:15px 12px; }
     a[aria-label="Scroll to top"] { display:none !important; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -539,6 +539,14 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
             >
               {itinerary.bookableTour ? 'View the tour' : itinerary.enhancedCta ? 'Plan My Trip' : 'Ask us for a quote'}
             </Link>
+            {/* Phase 20: the 7-day page is bookable, so its primary button
+                stays "View the tour"; Plan My Trip joins as a ghost button
+                beside WhatsApp, matching the 10/14-day CTA pair. */}
+            {itinerary.bookableTour && itinerary.enhancedCta && (
+              <Link href="/#contact" className="dc-btn dc-btn-ghost">
+                Plan My Trip
+              </Link>
+            )}
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="dc-btn dc-btn-gold">
               WhatsApp quote
             </a>

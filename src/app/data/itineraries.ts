@@ -63,8 +63,9 @@ export interface Itinerary {
   priceNote?: string
   relatedTours: ItineraryLink[]
   relatedDestinations: ItineraryLink[]
-  // Phase 14 (14-day page) and Phase 16 (10-day page): route-at-a-glance
-  // table, extra guide sections, blog links and a Plan My Trip + WhatsApp CTA.
+  // Phase 14 (14-day page), Phase 16 (10-day page) and Phase 20 (7-day
+  // page): route-at-a-glance table, extra guide sections, blog links and
+  // a Plan My Trip + WhatsApp CTA.
   routeTable?: RouteTableRow[]
   guideSections?: GuideSection[]
   relatedArticles?: ItineraryLink[]
@@ -265,14 +266,119 @@ export const itineraries: Record<string, Itinerary> = {
     title: 'Sri Lanka Itinerary 7 Days',
     tagline: 'Hill Country, Culture & Coast',
     heroImage: highland.heroImage,
-    // Highland Retreat overview, verbatim.
-    intro: highland.overview,
+    // Phase 20: direct-answer intro targeting "sri lanka itinerary 7 days".
+    // Route facts trace to the Highland Retreat day-by-day below, which is
+    // unchanged; the intro is honest that this is a hill-country week, not
+    // the whole island (no ancient cities, safari or beach stay).
+    intro:
+      'This Sri Lanka itinerary for 7 days is a hill-country journey for travellers with one week: Kandy and the Temple of the Tooth, the tea estates and colonial streets of Nuwara Eliya, a dawn walk to World\u2019s End in Horton Plains, the famous scenic train to Ella, and Little Adam\u2019s Peak and the Nine Arch Bridge, finishing with a night in Colombo. It suits couples, families and small groups who love mountains, tea country and train journeys, and anyone whose leave is too short for the full island loop.\n\nThe route starts at Colombo airport (driving straight to Kandy on day 1) and ends back at the airport, travelling with a private vehicle and driver throughout — no group, no fixed departure dates, and every part can be customised. Honestly, seven days cannot cover the whole island: this route keeps the hills and drops the ancient cities, the Yala safari and a beach stay, which our 10-day and 14-day itineraries add back. In exchange the pace stays gentle, with two-night stays in Nuwara Eliya and Ella. Below is the route at a glance, then the day-by-day plan.',
     route: 'Kandy → Nuwara Eliya → Horton Plains → Ella → Colombo',
     bestTime: highland.bestTime,
     departures: highland.departures,
     // Highland Retreat day-by-day, verbatim (same objects).
     daysList: highland.itinerary.map(toDay),
-    faqs: highland.faq ?? [],
+    // Drive times are approximate ranges. Legs shared with the 10-day and
+    // 14-day tables reuse their ranges (Kandy → Nuwara Eliya, the train to
+    // Ella); the rest are honest ranges for slow, winding hill roads.
+    routeTable: [
+      { day: 1, base: 'Kandy', highlights: 'Airport welcome, Kandyan cultural dance, Temple of the Tooth evening ceremony', drive: 'Airport → Kandy: about 3–4 hrs' },
+      { day: 2, base: 'Nuwara Eliya', highlights: 'Peradeniya Botanical Gardens, Ramboda Falls, scenic mountain drive into tea country', drive: 'Kandy → Nuwara Eliya: about 3 hrs' },
+      { day: 3, base: 'Nuwara Eliya', highlights: "Dawn Horton Plains walk to World's End and Baker's Falls, tea factory tour and tasting", drive: 'Nuwara Eliya ↔ Horton Plains: about 1–1.5 hrs each way' },
+      { day: 4, base: 'Ella', highlights: 'Scenic train from Nanu Oya through tea estates to Ella, village exploration', drive: 'Train Nanu Oya → Ella about 2.5–3.5 hrs; your driver meets you there' },
+      { day: 5, base: 'Ella', highlights: "Little Adam's Peak hike, Nine Arch Bridge, Ravana Falls, sunset over the Ella Gap", drive: 'Local day, no long drive' },
+      { day: 6, base: 'Colombo', highlights: 'Descend from the highlands via Ravana Falls, Galle Face Green sunset, farewell seafood dinner', drive: 'Ella → Colombo: about 5.5–6.5 hrs — the longest drive of the trip' },
+      { day: 7, base: 'Departure', highlights: 'Leisurely breakfast, last-minute tea shopping, airport transfer', drive: 'Colombo → airport: about 45–60 min, depending on traffic' },
+    ],
+    guideSections: [
+      {
+        heading: 'Best time for this 7-day route',
+        paragraphs: [
+          'The clearest highland skies run from January to April, which is the classic season for this route: dry walking in Horton Plains, the best chance of a clear view from World\u2019s End, and comfortable days in Kandy and Ella. December to March is the peak — book hotels and train seats early.',
+          'From May to September the south-west monsoon brings rain and mist to the hill country. The tea estates are at their greenest and the waterfalls are full, but Horton Plains views can cloud over and hill roads are slower. October and November bring inter-monsoon showers. The route runs all year; if your dates are fixed in the wetter months, we plan early starts and keep the day-by-day flexible around the weather.',
+          'Nuwara Eliya and Horton Plains are cool all year — early mornings can be 8–14°C — so pack a warm layer even in peak season. Kandy, Ella and Colombo are warm.',
+        ],
+      },
+      {
+        heading: "What's included, and what affects the price",
+        paragraphs: [
+          'As shown, this route is bookable as our Highland Retreat tour, and it is fully private: your private air-conditioned vehicle and driver/guide for the whole trip, airport pickup and drop-off, 6 nights of heritage and boutique accommodation with daily breakfast and dinner, first-class train tickets from Nanu Oya to Ella, Horton Plains and Temple of the Tooth entrance fees, and a private tea factory tour and tasting. Your driver stays with you from arrival to departure, including meeting you off the train in Ella; the driver comes with the full tour, so there is no separate car hire to arrange. Lunches, international flights, travel insurance and personal expenses are not included.',
+          'The from-price is below; your final quote is confirmed for your dates and group. What moves it most:',
+        ],
+        bullets: [
+          'Hotel level — comfortable boutique stays, or the heritage properties this route was designed around',
+          'Season — December to March is peak; shoulder months cost less',
+          'Group size — the vehicle and driver cost is shared, so per-person price falls as your group grows',
+          'Meals — how many lunches and dinners you want included versus choosing your own restaurants',
+          'Customising the route — adding beach, safari or ancient-city nights turns this into the 10-day or 14-day itinerary',
+        ],
+      },
+      {
+        heading: 'Practical tips for 7 days in Sri Lanka',
+        paragraphs: [
+          'This is a gentle week: two-night stays in Nuwara Eliya and Ella, with single nights in Kandy and Colombo. The two long drives bookend the trip — airport to Kandy on day 1, and Ella to Colombo on day 6, the longest at about 5.5 to 6.5 hours with stops. Driving in Sri Lanka is slower than the map suggests — outside the expressways, average speeds are low and hill roads wind — so start days early and let your driver handle roads, parking and timing.',
+        ],
+        bullets: [
+          'Pack light layers: warm in Kandy, Ella and Colombo, cold at dawn in Horton Plains (8–14°C), and modest clothing for the Temple of the Tooth (shoulders and knees covered, shoes off at entrances)',
+          'Horton Plains starts before dawn for a reason — mist usually closes over World\u2019s End by late morning, so an early start gives the clearest view; wear good walking shoes for the 9 km circuit',
+          'Train seats on the Nanu Oya to Ella hill-country line sell out weeks ahead in season; we reserve them for you, and if the railway changes its running, your driver covers the journey by road so the day still works',
+          'Hill roads wind a lot between Kandy, Nuwara Eliya and Ella — take motion-sickness tablets before the drive if you need them, and ask your driver to stop at waterfalls and viewpoints on the way',
+          'Day 1 goes straight from the airport to Kandy, so a morning or early-afternoon arrival works best; tell us your flight time and we plan the first evening around it',
+        ],
+      },
+      {
+        heading: '7, 10 or 14 days — which suits you?',
+        paragraphs: [
+          'Choose 7 days if one week is what you have and the hills are what you love: Kandy, tea country, Horton Plains, the scenic train and Ella, at a relaxed pace with no beach stay, safari or ancient cities. Choose 10 days to add both ancient capitals, Sigiriya, a Yala safari, Galle Fort and Mirissa beach with whale watching, at a steadier but moving pace. Choose 14 days for the full island unhurried — the Cultural Triangle, a Sigiriya hot air balloon, three days in Ella, Yala and slow south-coast beach days. If your leave grows, the extra days are best spent adding the coast and safari, not rushing the hills.',
+        ],
+        links: [
+          { label: 'Sri Lanka Itinerary 10 Days — the classic first-timer route', href: '/itineraries/10-days' },
+          { label: 'Sri Lanka Itinerary 14 Days — the full island, unhurried', href: '/itineraries/14-days' },
+        ],
+      },
+    ],
+    enhancedCta: true,
+    faqs: [
+      {
+        question: 'Is 7 days enough for Sri Lanka?',
+        answer:
+          'Seven days is enough for one region done properly — here, the hill country: Kandy, Nuwara Eliya tea country, Horton Plains, the scenic train and Ella, with two-night stays and a gentle pace. It is not enough for the whole island: the ancient cities, a Yala safari and a beach stay need the 10-day or 14-day itinerary.',
+      },
+      {
+        question: 'When is the best time for this 7-day itinerary?',
+        answer:
+          'January to April brings the clearest skies in the highlands, the best Horton Plains views and comfortable days in Kandy and Ella. The route runs all year; from May to September expect monsoon rain and mist in the hills, with greener tea estates and fuller waterfalls.',
+      },
+      {
+        question: 'Can we customise the itinerary?',
+        answer:
+          'Yes — this is a fully private tailor-made trip. Swap a night, add a cooking class, spend longer in Ella, or add beach or safari nights if your leave grows. Tell us what you like and we rebuild the route around you before you book.',
+      },
+      {
+        question: 'Is a private driver included?',
+        answer:
+          'Yes. A private vehicle and driver are included for the whole 7 days, from airport pickup to airport drop-off, including meeting you off the train in Ella with your luggage. The driver comes with the full tour, so there is no separate car hire to arrange.',
+      },
+      {
+        question: 'Where does the tour start and finish?',
+        answer:
+          'It starts at Bandaranaike International Airport (Colombo), driving straight to Kandy on day 1 — about 3 to 4 hours — so a morning or early-afternoon arrival works best. It finishes on day 7 with a transfer from Colombo back to the same airport, about 45 to 60 minutes depending on traffic. Tell us your flight times and we plan around them.',
+      },
+      {
+        question: 'How fit do we need to be?',
+        answer:
+          'A moderate level is enough. The biggest effort is the Horton Plains circuit: a 9 km walk on well-maintained trails taking 3 to 4 hours at a leisurely pace, with one steep section near Baker\u2019s Falls. Little Adam\u2019s Peak in Ella is a gentle hike. Both can be softened or swapped — tell us about any mobility limits and we adjust the plan.',
+      },
+      {
+        question: 'How does the scenic train ride work?',
+        answer:
+          'On day 4 you board the hill-country train at Nanu Oya, near Nuwara Eliya, and ride through tea estates and pine forests to Ella — about 2.5 to 3.5 hours. We reserve first-class seats for you as part of the tour and your driver meets you in Ella with your luggage. Seats sell out weeks ahead in season, so book early; if the railway changes its running, your driver covers the journey by road so the day still works.',
+      },
+      {
+        question: '7, 10 or 14 days — which should we choose?',
+        answer:
+          'Choose 7 days for a relaxed hill-country week: Kandy, tea country, Horton Plains, the train and Ella. Choose 10 days to add the ancient capitals, Sigiriya, a Yala safari, Galle and Mirissa beach. Choose 14 days for the full island unhurried, with slow beach days. If your leave allows more than a week, take it — the coast and safari are what the extra days buy.',
+      },
+    ],
     bookableTour: {
       href: '/tours/highland-retreat',
       label: 'Highland Retreat',
@@ -284,6 +390,10 @@ export const itineraries: Record<string, Itinerary> = {
     relatedTours: [
       { label: 'Highland Retreat — 7 Days', href: '/tours/highland-retreat' },
       { label: 'Cultural Classic — 9 Days', href: '/tours/cultural-classic' },
+      { label: 'Coastal Escape — 5 Days', href: '/tours/coastal-escape' },
+    ],
+    relatedArticles: [
+      { label: 'Tea trails in Nuwara Eliya: estate walks, best time & tips', href: '/blog/tea' },
     ],
     relatedDestinations: [
       { label: 'Kandy', href: '/destinations/kandy' },
