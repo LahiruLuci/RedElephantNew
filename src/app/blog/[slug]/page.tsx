@@ -16,7 +16,12 @@ interface Props {
 }
 
 export function generateStaticParams() {
-  return blogPosts.map(({ id }) => ({ slug: id }))
+  // The best-time guide has its own dedicated interactive route
+  // (src/app/blog/best-time-to-visit-sri-lanka) — exclude it here so the
+  // generic article template does not also generate that URL.
+  return blogPosts
+    .filter(({ id }) => id !== 'best-time-to-visit-sri-lanka')
+    .map(({ id }) => ({ slug: id }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
