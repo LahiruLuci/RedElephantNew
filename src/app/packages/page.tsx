@@ -1,6 +1,9 @@
 'use client';
 
-/* Phase 17: Packages page redesign — Design 1 "Choose Your Days"
+/* Phase 21: India section added after the six tour cards (Tom approved
+   19 Dec 2026; Search Console shows India is the top country). Existing
+   hero/panels/cards/trust/CTA, metadata and link destinations unchanged.
+   Phase 17: Packages page redesign — Design 1 "Choose Your Days"
    (approved design space: red-elephant-packages-page-designs, Concept 1).
    Design only: navigation, footer, metadata (packages/layout.tsx) and all
    existing link destinations are unchanged. Tour/itinerary buttons keep
@@ -178,6 +181,26 @@ const CSS = `
   .cyd-price-small { font-family:var(--font-body); font-size:12.5px; font-weight:700; color:#6f6252; }
   .cyd-price-big { font-family:var(--font-body); font-size:13.5px; font-weight:800; color:#241d16; }
 
+  /* India section (Phase 21) */
+  .cyd-india { padding:clamp(40px,6vw,64px) clamp(16px,4vw,44px) 6px; }
+  .cyd-india-top { display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(20px,4vw,44px); align-items:center; }
+  .cyd-india-photo { position:relative; height:340px; border-radius:20px; overflow:hidden; box-shadow:0 18px 42px rgba(36,29,22,.16); }
+  .cyd-india-img { object-fit:cover; }
+  .cyd-india-copy .cyd-eyebrow { color:#C41E3A; }
+  .cyd-india-title { font-family:var(--font-heading); font-weight:600; font-size:clamp(30px,4.6vw,46px); line-height:1.06; color:#241d16; margin:12px 0 0; }
+  .cyd-india-title em { font-style:italic; color:#C41E3A; }
+  .cyd-india-text { font-family:var(--font-body); font-size:14.5px; line-height:1.7; color:#6f6252; margin:16px 0 0; }
+  .cyd-india-text strong { color:#241d16; }
+  .cyd-india-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:26px; }
+  .cyd-india-card { background:#fff; border-radius:20px; padding:22px; box-shadow:0 14px 36px rgba(36,29,22,.1); display:flex; flex-direction:column; gap:8px; border-top:3px solid #C9A96E; transition:transform .35s ease, box-shadow .35s ease; }
+  .cyd-india-card:hover { transform:translateY(-6px); box-shadow:0 26px 50px rgba(36,29,22,.16); }
+  .cyd-india-card-days { font-family:var(--font-accent); font-size:11px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#C41E3A; }
+  .cyd-india-card-name { font-family:var(--font-heading); font-weight:700; font-size:25px; line-height:1.08; color:#241d16; margin:0; }
+  .cyd-india-card-text { font-family:var(--font-body); font-size:13.5px; line-height:1.65; color:#6f6252; margin:0; }
+  .cyd-india-card-links { margin-top:auto; padding-top:14px; display:flex; flex-wrap:wrap; gap:10px; }
+  .cyd-india-ctas { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:28px; }
+  .cyd-india-ctas .cyd-btn { min-height:48px; padding:12px 24px; }
+
   /* Trust strip */
   .cyd-trust { background:#1A1714; color:#F8F5F0; margin-top:44px; }
   .cyd-trust-grid { display:grid; grid-template-columns:repeat(4,1fr); }
@@ -211,6 +234,11 @@ const CSS = `
     .cyd-panel.active { flex:none; height:340px; }
     .cyd-grid { grid-template-columns:1fr; padding:20px 16px 4px; }
     .cyd-card-photo { height:210px; }
+    .cyd-india { padding:36px 16px 2px; }
+    .cyd-india-top { grid-template-columns:1fr; gap:18px; }
+    .cyd-india-photo { height:220px; }
+    .cyd-india-cards { grid-template-columns:1fr; }
+    .cyd-india-ctas .cyd-btn { flex:1 1 100%; }
     .cyd-trust-grid { grid-template-columns:1fr 1fr; }
     .cyd-trust-cell { padding:18px 12px; }
     .cyd-trust-cell + .cyd-trust-cell { border-left:none; }
@@ -412,6 +440,110 @@ export default function PackagesPage() {
                 </article>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── India section (Phase 21) ── */}
+      <section className="cyd-india">
+        <div className="cyd-wrap">
+          <div className="cyd-india-top cyd-reveal">
+            <div className="cyd-india-photo">
+              <Image
+                src="/assets/kandy-asela-perahera.webp"
+                alt="Kandy Esala Perahera festival procession in Sri Lanka"
+                fill
+                sizes="(max-width:680px) 100vw, 45vw"
+                className="cyd-india-img"
+              />
+            </div>
+            <div className="cyd-india-copy">
+              <span className="cyd-eyebrow">Travelling From India?</span>
+              <h2 className="cyd-india-title">
+                Sri Lanka tour packages <em>from India</em>
+              </h2>
+              <p className="cyd-india-text">
+                Sri Lanka is closer than most domestic trips — direct flights to Colombo take
+                <strong> about 1 hour 20 minutes from Chennai</strong>, about 1 hour 30 minutes
+                from Bengaluru, about 2 hours 30 minutes from Mumbai and about 3 hours 30
+                minutes from Delhi (approximate; schedules vary by airline and season).
+              </p>
+              <p className="cyd-india-text">
+                Good news on the visa: since 25 May 2026 the 30-day tourist ETA is
+                <strong> free for Indian passport holders</strong> — you still apply online
+                before you fly at the official eta.gov.lk. Please check that site for the
+                latest rules before you travel.
+              </p>
+              <p className="cyd-india-text">
+                We meet you at Colombo airport, and your private vehicle and driver stay with
+                you for the whole tour. Vegetarian or Jain food? Tell us when you enquire and
+                we will plan your hotels and stops around it. Price on request — one WhatsApp
+                message gets your quote.
+              </p>
+            </div>
+          </div>
+
+          <div className="cyd-india-cards">
+            <article className="cyd-india-card cyd-reveal">
+              <span className="cyd-india-card-days">5 Days</span>
+              <h3 className="cyd-india-card-name">The short escape</h3>
+              <p className="cyd-india-card-text">
+                A long weekend done properly: south-coast beaches, Galle Fort and whale
+                watching from Mirissa, at an easy pace with your own driver.
+              </p>
+              <div className="cyd-india-card-links">
+                <Link href="/tours/coastal-escape" className="cyd-btn cyd-btn-sm cyd-btn-crimson">
+                  More Details
+                </Link>
+              </div>
+            </article>
+
+            <article className="cyd-india-card cyd-reveal">
+              <span className="cyd-india-card-days">7 Days</span>
+              <h3 className="cyd-india-card-name">The classic first trip</h3>
+              <p className="cyd-india-card-text">
+                Kandy and the Temple of the Tooth, tea country, the famous hill-country train
+                and Ella — the Sri Lanka most first-time visitors from India ask for.
+              </p>
+              <div className="cyd-india-card-links">
+                <Link href="/itineraries/7-days" className="cyd-btn cyd-btn-sm cyd-btn-crimson">
+                  More Details
+                </Link>
+              </div>
+            </article>
+
+            <article className="cyd-india-card cyd-reveal">
+              <span className="cyd-india-card-days">Family &amp; Honeymoon</span>
+              <h3 className="cyd-india-card-name">Made for your people</h3>
+              <p className="cyd-india-card-text">
+                Slower days, family rooms and safe beaches for the kids — or a private
+                honeymoon route through Sigiriya, Kandy, Ella and Mirissa. Tell us who is
+                travelling and we shape the route around you.
+              </p>
+              <div className="cyd-india-card-links">
+                <Link href="/tours/honeymoon-bliss" className="cyd-btn cyd-btn-sm cyd-btn-crimson">
+                  Honeymoon Bliss
+                </Link>
+                <Link href="/tours/cultural-classic" className="cyd-btn cyd-btn-sm cyd-btn-gold">
+                  Cultural Classic
+                </Link>
+              </div>
+            </article>
+          </div>
+
+          <div className="cyd-india-ctas cyd-reveal">
+            <Link href="/#contact" className="cyd-btn cyd-btn-crimson">
+              Plan My Trip
+            </Link>
+            <a
+              href={waLink('Hi Red Elephant! I am travelling from India and would like a Sri Lanka tour package quote.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cyd-btn cyd-btn-gold"
+            >
+              <WhatsAppIcon />
+              WhatsApp +94 77 315 71 71
+            </a>
           </div>
         </div>
       </section>
