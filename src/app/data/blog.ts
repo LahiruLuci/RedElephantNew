@@ -6,6 +6,8 @@
 // posts carry dateModified. Paragraph text may contain internal links
 // written as [link text](/some-path), rendered by BlogArticleBody.
 
+import { BEST_TIME_FAQS } from './best-time'
+
 export type BlogBodyBlock =
     | { type: 'intro' | 'heading' | 'paragraph' | 'quote'; text: string }
     | { type: 'table'; headers: string[]; rows: string[][] }
@@ -29,6 +31,30 @@ export type BlogPost = {
 }
 
 export const blogPosts: BlogPost[] = [
+    {
+        // Phase 22 (21 Dec 2026): best-time planning guide. The full
+        // interactive page lives at /blog/best-time-to-visit-sri-lanka
+        // (dedicated route); this entry lists it on the blog index,
+        // homepage stories and sitemap, and carries the summary body
+        // shown in the homepage article overlay.
+        id: 'best-time-to-visit-sri-lanka', datePublished: '2026-12-21', category: 'Planning', categoryColor: '#C41E3A',
+        title: 'Best Time to Visit Sri Lanka: Month-by-Month Guide',
+        excerpt: 'December to March for the south coast, May to September for the east — tap your month and see the right coast, whale and Yala seasons, festivals and crowds.',
+        image: '/assets/beach-sunset.webp', author: 'Red Elephant Team', date: 'Dec 21, 2026', readTime: '6 min', featured: false,
+        tourLink: '/packages',
+        body: [
+            { type: 'intro', text: "The best time to visit Sri Lanka depends on which coast you want. December to March is best for the classic route — ancient cities, tea country and the south coast — with February often the finest month of all. From May to September, choose the east coast instead: Trincomalee, Pasikudah and Arugam Bay are dry while the south coast is in monsoon. Sri Lanka has two monsoons, so somewhere on the island is in season every month." },
+            { type: 'heading', text: 'December to March: The Classic Season' },
+            { type: 'paragraph', text: "South and west coast beaches are calm and sunny, hill-country mornings are clear and cool, and blue whales feed off Mirissa — read our [whale watching guide](/blog/whales) for the details. This is the season for our [Sri Lanka itinerary 14 days](/itineraries/14-days) and [10 days](/itineraries/10-days). Christmas and New Year are the busiest, priciest weeks, so book early." },
+            { type: 'heading', text: 'May to September: East Coast Season' },
+            { type: 'paragraph', text: "The south-west monsoon roughens the south coast, but the east turns dry: calm swimming in Trincomalee and Pasikudah, surf in Arugam Bay, and Kandy's Esala Perahera festival usually in July or August. The Cultural Triangle stays hot and dry, so ancient cities pair beautifully with east-coast beaches." },
+            { type: 'heading', text: 'October and November: Stay Flexible' },
+            { type: 'paragraph', text: "The inter-monsoon weeks can bring short, intense rain almost anywhere, and Yala's most visited blocks usually close for several weeks around September to October. Prices soften and sights are quiet — with a private driver, the route simply bends around the weather." },
+            { type: 'paragraph', text: "Open the full [best time to visit Sri Lanka guide](/blog/best-time-to-visit-sri-lanka) and tap your travel month to see the right coast, what is in season, and the itinerary that fits — or [plan my trip](/#contact) and tell us your dates." },
+            { type: 'quote', text: "In Sri Lanka, you don't wait for the season. You choose the coast that is already in it." },
+        ],
+        faq: BEST_TIME_FAQS,
+    },
     {
         id: 'sigiriya', datePublished: '2026-02-18', category: 'Culture', categoryColor: '#B97C3A',
         title: "Climbing Sigiriya: The Complete Traveller's Guide",
