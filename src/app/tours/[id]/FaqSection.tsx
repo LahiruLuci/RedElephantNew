@@ -1,5 +1,7 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
+import { whatsappUrl } from '../../whatsapp';
 import { useState } from 'react';
 import { FaqItem } from '../../data/packages';
 
@@ -7,14 +9,14 @@ interface Props {
     faq: FaqItem[];
     accent: string;
     isMobile: boolean;
-    contactHref?: string;
 }
 
 const dark = '#1A1714';
 const cream = '#F8F5F0';
 const muted = '#8A8074';
 
-export default function FaqSection({ faq, accent, isMobile, contactHref }: Props) {
+export default function FaqSection({ faq, accent, isMobile }: Props) {
+    const path = usePathname();
     const [openIdx, setOpenIdx] = useState<number | null>(null);
 
     return (
@@ -121,10 +123,10 @@ export default function FaqSection({ faq, accent, isMobile, contactHref }: Props
                         Still have questions?
                     </div>
                     <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.97rem', color: 'rgba(255,255,255,.5)', margin: 0 }}>
-                        Our team typically replies within 2 hours
+                        Ask our team about dates, availability and pricing on WhatsApp.
                     </p>
                 </div>
-                <a href={contactHref || '/#contact'} style={{
+                <a href={whatsappUrl(path)} target="_blank" rel="noopener noreferrer" style={{
                     display: 'inline-flex', alignItems: 'center', gap: 9,
                     background: `linear-gradient(135deg,${accent},${accent}BB)`,
                     color: 'white', textDecoration: 'none',

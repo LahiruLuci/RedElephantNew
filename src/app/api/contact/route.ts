@@ -18,33 +18,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-// ── Initialize Resend with your secret API key from .env.local ──
-if (!process.env.RESEND_API_KEY) {
-  console.error('[API /contact] CRITICAL: RESEND_API_KEY is missing from environment variables.');
-}
-const resend = new Resend(process.env.RESEND_API_KEY);
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'slahiru018@gmail.com';
+import { createHash } from 'node:crypto';
+import { parseEnquiry, validEmail } from './validation';
 
-console.log('[API /contact] Route initialized. Admin email:', ADMIN_EMAIL);
-
-/**
- * Basic input sanitizer — strips HTML tags and trims whitespace.
- * Prevents HTML injection in emails.
- */
-function sanitize(value: unknown): string {
-  if (typeof value !== 'string') return '';
-  return value
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .trim()
-    .slice(0, 2000); // hard limit — prevents oversized payloads
-}
-
-/**
- * Email validator regex.
- */
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+function sanitize(value: string) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
 // ── Shared brand colors for HTML emails ──
@@ -60,7 +39,7 @@ const BRAND = {
 /**
  * Wraps any email body in a consistent branded outer shell.
  */
-//supiri
+
 function emailShell(bodyHtml: string): string {
   return `
 <!DOCTYPE html>
@@ -112,12 +91,6 @@ function emailShell(bodyHtml: string): string {
  * One per form type so the admin sees exactly what was submitted.
  */
 function buildAdminEmail(type: string, fields: Record<string, string>): string {
-  const submittedAt = new Date().toLocaleString('en-GB', {
-    timeZone: 'Asia/Colombo',
-    dateStyle: 'full',
-    timeStyle: 'short',
-  });
-
   const row = (label: string, value: string) =>
     value
       ? `<tr>
@@ -140,7 +113,6 @@ function buildAdminEmail(type: string, fields: Record<string, string>): string {
 
   const body = `
       <h2 style="font-family:Georgia,serif;font-size:22px;font-weight:400;color:${BRAND.dark};margin:0 0 6px;">New ${typeLabel[type] || 'Form'} Received</h2>
-      <p style="margin:0 0 30px;font-size:13px;color:${BRAND.muted};">${submittedAt} (Sri Lanka Standard Time)</p>
 
       <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #f0ede8;border-radius:8px;overflow:hidden;margin-bottom:30px;">
         ${tableRows}
@@ -220,7 +192,7 @@ function buildUserEmail(name: string, formType: string): string {
         <p style="font-family:Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${BRAND.gold};margin:0 0 16px;">Need Immediate Assistance?</p>
         <p style="margin:0 0 8px;font-size:14px;color:#4A4745;">📞 <a href="tel:+94773157171" style="color:${BRAND.crimson};text-decoration:none;">+94 77 315 71 71</a></p>
         <p style="margin:0 0 8px;font-size:14px;color:#4A4745;">✉ <a href="mailto:redelephant.trv@gmail.com" style="color:${BRAND.crimson};text-decoration:none;">redelephant.trv@gmail.com</a></p>
-        <p style="margin:0;font-size:14px;color:#4A4745;">🌐 <a href="https://redelephanttravels.com" style="color:${BRAND.crimson};text-decoration:none;">redelephanttravels.com</a></p>
+        <p style="margin:0;font-size:14px;color:#4A4745;">🌐 <a href="https://www.redelephantsrilanka.com" style="color:${BRAND.crimson};text-decoration:none;">www.redelephantsrilanka.com</a></p>
       </div>`;
 
   return emailShell(body);
@@ -229,153 +201,73 @@ function buildUserEmail(name: string, formType: string): string {
 // ============================================================
 // POST Handler — main entry point for all form submissions
 // ============================================================
-export async function POST(request: NextRequest) {
-  try {
-    // ── 1. Parse the request body ──
-    let body: Record<string, unknown>;
-    try {
-      body = await request.json();
-    } catch {
-      return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
-    }
+const sender = 'Red Elephant Sri Lanka <noreply@redelephantsrilanka.com>';
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+const unavailable = () => fail('We could not confirm receipt. Please retry or contact us on WhatsApp.', 503);
 
-    // ── 2. Extract and sanitize common required fields ──
-    const formType = sanitize(String(body.formType || 'contact'));
-    const name = sanitize(String(body.name || ''));
-    const email = sanitize(String(body.email || ''));
-
-    // ── 3. Validate required fields ──
-    if (!name || !email) {
-      return NextResponse.json({ error: 'Name and email are required.' }, { status: 422 });
-    }
-    if (!isValidEmail(email)) {
-      return NextResponse.json({ error: 'Please provide a valid email address.' }, { status: 422 });
-    }
-
-    // ── 4. Build a field map for the admin email (form-type-specific) ──
-    let adminFields: Record<string, string> = {};
-
-    if (formType === 'contact') {
-      adminFields = {
-        'Name': name,
-        'Email': email,
-        'Subject': sanitize(String(body.subject || '')),
-        'Message': sanitize(String(body.message || '')),
-      };
-    } else if (formType === 'enquiry') {
-      adminFields = {
-        'Name': name,
-        'Email': email,
-        'Phone': sanitize(String(body.phone || '')),
-        'Package': sanitize(String(body.pkg || '')),
-        'Guests': sanitize(String(body.guests || '')),
-        'Arrival Date': sanitize(String(body.from || '')),
-        'Departure Date': sanitize(String(body.to || '')),
-        'Message': sanitize(String(body.message || '')),
-      };
-    } else if (formType === 'wellness') {
-      adminFields = {
-        'Name': name,
-        'Email': email,
-        'Intention': sanitize(String(body.intention || '')),
-      };
-    } else if (formType === 'wedding') {
-      adminFields = {
-        'Name': name,
-        'Email': email,
-        'Proposed Date': sanitize(String(body.date || '')),
-        'Guest Count': sanitize(String(body.guestCount || '')),
-        'Package Selected': sanitize(String(body.selectedPackage || '')),
-        'Vision': sanitize(String(body.vision || '')),
-      };
-    } else {
-      // Generic fallback
-      adminFields = { 'Name': name, 'Email': email };
-    }
-
-    // ── 5. Build email content ──
-    const adminHtml = buildAdminEmail(formType, adminFields);
-    const userHtml = buildUserEmail(name, formType);
-
-    const subjectMap: Record<string, string> = {
-      contact: `📩 New Contact Enquiry from ${name}`,
-      enquiry: `🌴 New Travel Enquiry from ${name}`,
-      wellness: `🌿 New Wellness Enquiry from ${name}`,
-      wedding: `💍 New Wedding Enquiry from ${name}`,
-    };
-    const adminSubject = subjectMap[formType] || `New Enquiry from ${name}`;
-
-    // ── 6. Send both emails concurrently ──
-    console.log('[API /contact] Sending emails via Resend...', {
-      adminTo: ADMIN_EMAIL,
-      userTo: email,
-      formType,
-    });
-
-    const [adminResult, userResult] = await Promise.allSettled([
-      // Email TO admin
-      resend.emails.send({
-        from: 'Red Elephant Sri Lanka <noreply@redelephantsrilanka.com>', // use your verified domain later
-        to: [ADMIN_EMAIL],
-        replyTo: email,
-        subject: adminSubject,
-        html: adminHtml,
-      }),
-      // Confirmation email TO user
-      resend.emails.send({
-        from: 'Red Elephant Sri Lanka <noreply@redelephantsrilanka.com>',
-        to: [email],
-        subject: 'We received your enquiry — Red Elephant Travels',
-        html: userHtml,
-      }),
-    ]);
-
-    const adminInfo = adminResult.status === 'fulfilled' ? (adminResult.value as any).data : null;
-    const userInfo = userResult.status === 'fulfilled' ? (userResult.value as any).data : null;
-
-    console.log('[API /contact] Resend Complete:', {
-      adminId: adminInfo?.id,
-      userId: userInfo?.id,
-    });
-
-    // ── 7. Check for failures ──
-    const adminFailed = adminResult.status === 'rejected' || (adminResult.status === 'fulfilled' && (adminResult.value as any).error);
-    const userFailed = userResult.status === 'rejected' || (userResult.status === 'fulfilled' && (userResult.value as any).error);
-
-    if (adminFailed) {
-      const error = adminResult.status === 'rejected' ? adminResult.reason : (adminResult.value as any).error;
-      console.error('[Resend] Admin email failed:', error);
-      return NextResponse.json(
-        { error: 'Failed to send your enquiry. Please try again or contact us directly.' },
-        { status: 500 }
-      );
-    }
-
-    if (userFailed) {
-      const error = userResult.status === 'rejected' ? userResult.reason : (userResult.value as any).error;
-      console.warn('[Resend] Confirmation email to user failed:', error);
-    }
-
-    // ── 8. Success ──
-    console.log('[API /contact] Enquiry processed. Admin Email ID:', adminInfo?.id);
-    return NextResponse.json(
-      {
-        success: true,
-        message: 'Your enquiry has been received. We will contact you within 24 hours.',
-        id: adminInfo?.id, // Return ID for debugging
-      },
-      { status: 200 }
-    );
-  } catch (error) {
-    console.error('[API /contact] Unexpected error:', error);
-    return NextResponse.json(
-      { error: 'An unexpected error occurred. Please try again.' },
-      { status: 500 }
-    );
-  }
+// A small per-instance backstop for repeated requests. Resend keys also cover cross-instance retries.
+const attempts = new Map<string, number[]>();
+function tooMany(email: string, now: number) {
+  const key = createHash('sha256').update(email.toLowerCase()).digest('hex');
+  const recent = (attempts.get(key) ?? []).filter(time => now - time < 60_000);
+  if (recent.length >= 5) return true;
+  if (attempts.size >= 2000) attempts.delete(attempts.keys().next().value!);
+  attempts.set(key, [...recent, now]);
+  return false;
 }
 
-// Block all other HTTP methods
-export async function GET() {
-  return NextResponse.json({ error: 'Method not allowed.' }, { status: 405 });
+export async function POST(request: NextRequest) {
+  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
+    return fail('JSON required.', 415);
+  }
+  const limit = 32_768;
+  if (Number(request.headers.get('content-length')) > limit) return fail('Form too large.', 413);
+  let input: unknown;
+  try {
+    const raw = await request.text();
+    if (Buffer.byteLength(raw) > limit) return fail('Form too large.', 413);
+    input = JSON.parse(raw);
+  } catch {
+    return fail('Invalid JSON.', 400);
+  }
+  const parsed = parseEnquiry(input);
+  if (typeof parsed === 'string') return fail(parsed, 422);
+  const { formType, fields } = parsed;
+  const { Name: name, Email: email } = fields;
+  const recipient = process.env.ADMIN_EMAIL?.trim();
+  const key = process.env.RESEND_API_KEY?.trim();
+  if (!recipient || !validEmail(recipient) || !key) {
+    console.error('Enquiry mail configuration incomplete');
+    return unavailable();
+  }
+  const now = Date.now();
+  if (tooMany(email, now)) return fail('Please wait a minute before trying again.', 429);
+  const token = request.headers.get('Idempotency-Key');
+  if (token && !/^[a-zA-Z0-9-]{16,80}$/.test(token)) return fail('Invalid request identifier.', 400);
+  const id = createHash('sha256').update(JSON.stringify([token || Math.floor(now / 300000), parsed])).digest('hex');
+  const resend = new Resend(key);
+  const titles = { contact: 'Contact', enquiry: 'Travel', wedding: 'Wedding', wellness: 'Wellness' };
+  try {
+    const result = await resend.emails.send({
+      from: sender, to: [recipient], replyTo: email,
+      subject: 'New ' + titles[formType] + ' enquiry from ' + name,
+      html: buildAdminEmail(formType, fields),
+    }, { idempotencyKey: 'company/' + id });
+    if (result.error || !result.data?.id) throw new Error('Mail rejected');
+  } catch {
+    console.error('Company notification failed', formType);
+    return unavailable();
+  }
+  // Never invite a duplicate submission after the company notification was accepted.
+  try {
+    const result = await resend.emails.send({
+      from: sender, to: [email], replyTo: recipient,
+      subject: 'We received your enquiry — Red Elephant Travels',
+      html: buildUserEmail(name, formType),
+    }, { idempotencyKey: 'traveller/' + id });
+    if (result.error || !result.data?.id) throw new Error('Mail rejected');
+  } catch {
+    console.warn('Traveller confirmation failed', formType);
+  }
+  return NextResponse.json({ success: true });
 }

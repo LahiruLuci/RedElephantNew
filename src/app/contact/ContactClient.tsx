@@ -1,5 +1,8 @@
 'use client';
 
+import { EnquiryError, SpamTrap, useEnquirySubmission } from '@/app/components/EnquirySupport';
+
+import { whatsappUrl } from '../whatsapp';
 import React, { useState } from 'react';
 import SuccessModal from '../components/SuccessModal';
 
@@ -22,6 +25,7 @@ export default function ContactClient() {
     });
 
     // ── Email / loading / success / error states ──
+    const { pending, submit } = useEnquirySubmission();
     const [errorMsg, setErrorMsg] = useState('');
     const [successMsg, setSuccessMsg] = useState('');
     const [loading, setLoading] = useState(false);
@@ -29,6 +33,7 @@ export default function ContactClient() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (pending.current) return;
 
         // ── Client-side validation ──
         if (!formState.name.trim()) {
@@ -51,27 +56,20 @@ export default function ContactClient() {
 
         setErrorMsg('');
         setSuccessMsg('');
+        pending.current = true;
         setLoading(true);
 
         try {
             // ── Send to our secure API route ──
-            const res = await fetch('/api/contact', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    formType: 'contact',     // identifies which form in the API
-                    name: formState.name,
-                    email: formState.email,
-                    subject: formState.subject,
-                    message: formState.message,
-                }),
+            const error = await submit(e.currentTarget as HTMLFormElement, {
+                formType: 'contact',     // identifies which form in the API
+                name: formState.name,
+                email: formState.email,
+                subject: formState.subject,
+                message: formState.message,
             });
-
-            const data = await res.json();
-
-            if (!res.ok) {
-                // API returned an error
-                setErrorMsg(data.error || 'Something went wrong. Please try again.');
+            if (error) {
+                setErrorMsg(error);
             } else {
                 // ── Success ──
                 setIsModalOpen(true);
@@ -81,6 +79,7 @@ export default function ContactClient() {
         } catch {
             setErrorMsg('A network error occurred. Please check your connection and try again.');
         } finally {
+            pending.current = false;
             setLoading(false);
         }
     };
@@ -241,7 +240,7 @@ export default function ContactClient() {
                                 </div>
                                 <div>
                                     <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: C.gold, fontWeight: 700, letterSpacing: '0.1em' }}>WhatsApp</div>
-                                    <div style={{ fontSize: '1.1rem', fontWeight: 600 }}>+94 77 315 71 71</div>
+                                    <div style={{ fontSize: '1.1rem', fontWeight: 600 }}><a href={whatsappUrl("/contact")} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>+94 77 315 71 71</a></div>
                                 </div>
                             </div>
                         </div>
@@ -320,13 +319,14 @@ export default function ContactClient() {
                             </div>
 
                             {/* Error message */}
+                            <SpamTrap />
                             {errorMsg && (
                                 <div style={{
                                     color: C.crimson, fontSize: '0.9rem', marginBottom: '20px',
                                     fontFamily: 'var(--font-body)', background: 'rgba(196,30,58,0.06)',
                                     padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(196,30,58,0.15)',
                                 }}>
-                                    {errorMsg}
+                                    <EnquiryError message={errorMsg} />
                                 </div>
                             )}
 

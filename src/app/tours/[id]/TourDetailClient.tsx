@@ -187,7 +187,7 @@ function BodySection({ pkg, isMobile, px, bodyPaddingT, bodyPaddingB,
                         </div>
                     </div>
                     {pkg.faq && pkg.faq.length > 0 && (
-                        <FaqSection faq={pkg.faq} accent={accent} isMobile={isMobile} contactHref={`/?package=${encodeURIComponent(`${pkg.title} – ${pkg.days} Days`)}#contact`} />
+                        <FaqSection faq={pkg.faq} accent={accent} isMobile={isMobile} />
                     )}
                 </div>
             </div>

@@ -1,5 +1,7 @@
 'use client';
 
+import { EnquiryError, SpamTrap, useEnquirySubmission } from '@/app/components/EnquirySupport';
+
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import SuccessModal from '../components/SuccessModal';
@@ -15,6 +17,7 @@ const highlight = '#D4AF37'; // Subtle gold for accent moments
 export default function AdvancedWellnessPage() {
     const [headerActive, setHeaderActive] = useState(false);
     const [form, setForm] = useState({ name: '', email: '', intention: 'Detox & Purify' });
+    const { pending, submit } = useEnquirySubmission();
     const [errorMsg, setErrorMsg] = useState('');
     const [successMsg, setSuccessMsg] = useState('');
     const [sending, setSending] = useState(false);
@@ -518,6 +521,7 @@ export default function AdvancedWellnessPage() {
                     <Revealer delay={300}>
                         <form className="wellness-form" noValidate onSubmit={async (e) => {
                             e.preventDefault();
+                            if (pending.current) return;
 
                             // ── Validation ──
                             if (!form.name.trim() || !form.email.trim()) {
@@ -532,23 +536,19 @@ export default function AdvancedWellnessPage() {
 
                             setErrorMsg('');
                             setSuccessMsg('');
+                            pending.current = true;
                             setSending(true);
 
                             try {
                                 // ── POST to secure API route ──
-                                const res = await fetch('/api/contact', {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json' },
-                                    body: JSON.stringify({
-                                        formType: 'wellness',
-                                        name: form.name,
-                                        email: form.email,
-                                        intention: form.intention,
-                                    }),
+                                const error = await submit(e.currentTarget as HTMLFormElement, {
+                                    formType: 'wellness',
+                                    name: form.name,
+                                    email: form.email,
+                                    intention: form.intention,
                                 });
-                                const data = await res.json();
-                                if (!res.ok) {
-                                    setErrorMsg(data.error || 'Something went wrong. Please try again.');
+                                if (error) {
+                                    setErrorMsg(error);
                                 } else {
                                     setSuccessMsg('Thank you! Your wellness journey enquiry has been received. Our concierge will be in touch within 24 hours.');
                                     setForm({ name: '', email: '', intention: 'Detox & Purify' });
@@ -557,6 +557,7 @@ export default function AdvancedWellnessPage() {
                             } catch {
                                 setErrorMsg('A network error occurred. Please check your connection and try again.');
                             } finally {
+                                pending.current = false;
                                 setSending(false);
                             }
                         }} style={{ background: '#fff', padding: 'clamp(30px, 5vw, 60px)', borderRadius: '4px', boxShadow: '0 40px 100px rgba(0,0,0,0.03)', boxSizing: 'border-box' }}>
@@ -586,9 +587,10 @@ export default function AdvancedWellnessPage() {
                                 </select>
                             </div>
 
+                            <SpamTrap />
                             {errorMsg && (
                                 <div style={{ color: '#C41E3A', fontSize: '0.9rem', marginBottom: '20px', fontFamily: 'var(--font-body)', background: 'rgba(196,30,58,0.06)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(196,30,58,0.15)' }}>
-                                    {errorMsg}
+                                    <EnquiryError message={errorMsg} />
                                 </div>
                             )}
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, type ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 interface Destination {
     id: string;
@@ -35,7 +35,6 @@ export default function CollectionPage({ data, children, tourActions }: {
     children?: ReactNode;
     tourActions?: ReactNode;
 }) {
-    const router = useRouter();
     const [windowWidth, setWindowWidth] = useState(0);
     const [scrolled, setScrolled] = useState(0);
     const [hoveredCard, setHoveredCard] = useState<string | null>(null);
@@ -83,6 +82,8 @@ export default function CollectionPage({ data, children, tourActions }: {
                 .stat-item:hover { background: rgba(255,255,255,0.03); }
 
                 .dest-card {
+                    color: inherit;
+                    text-decoration: none;
                     position: relative;
                     border-radius: 24px;
                     overflow: hidden;
@@ -418,14 +419,14 @@ export default function CollectionPage({ data, children, tourActions }: {
                 {/* Cards Grid */}
                 <div className="grid-container">
                     {data.destinations.map((dest, idx) => (
-                        <div
+                        <Link
+                            href={`/destinations/${dest.id}`}
                             key={dest.id}
                             className="dest-card fade-card"
                             style={{
                                 // First card is featured only on desktop
                                 gridColumn: (windowWidth >= 1100 && idx === 0) ? 'span 2' : 'span 1',
                             }}
-                            onClick={() => router.push(`/destinations/${dest.id}`)}
                             onMouseEnter={() => setHoveredCard(dest.id)}
                             onMouseLeave={() => setHoveredCard(null)}
                         >
@@ -538,7 +539,7 @@ export default function CollectionPage({ data, children, tourActions }: {
                                 </div>
 
                                 {/* CTA */}
-                                <button
+                                <span
                                     className="explore-btn"
                                     style={{
                                         width: '100%',
@@ -549,12 +550,11 @@ export default function CollectionPage({ data, children, tourActions }: {
                                         padding: '12px 24px',
                                         fontSize: '0.78rem'
                                     }}
-                                    onClick={e => { e.stopPropagation(); router.push(`/destinations/${dest.id}`); }}
                                 >
                                     Explore {dest.name} <span style={{ fontSize: '1rem' }}>→</span>
-                                </button>
+                                </span>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
 
@@ -609,15 +609,15 @@ export default function CollectionPage({ data, children, tourActions }: {
                             display: 'flex', gap: 14, justifyContent: 'center',
                             flexWrap: 'wrap', position: 'relative',
                         }}>
-                            {tourActions ?? <button
+                            {tourActions ?? <Link href={data.relatedTour.href}
                                 className="explore-btn"
-                                style={{ background: gold, color: '#07080A', padding: '14px 32px', fontSize: '0.82rem' }}
-                                onClick={() => router.push(data.relatedTour.href)}
+                                style={{ textDecoration: 'none', background: gold, color: '#07080A', padding: '14px 32px', fontSize: '0.82rem' }}
                             >
                                 View {data.relatedTour.label} →
-                            </button>}
-                            <button
+                            </Link>}
+                            <Link href="/packages"
                                 style={{
+                                    textDecoration: 'none',
                                     display: 'inline-flex', alignItems: 'center', gap: 10,
                                     padding: '14px 32px', borderRadius: 50, cursor: 'pointer',
                                     fontFamily: 'Outfit, sans-serif', fontSize: '0.82rem',
@@ -627,12 +627,11 @@ export default function CollectionPage({ data, children, tourActions }: {
                                     color: 'rgba(255,255,255,0.7)',
                                     transition: 'all 0.3s',
                                 }}
-                                onClick={() => router.push('/packages')}
                                 onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)'; e.currentTarget.style.color = 'white'; }}
                                 onMouseLeave={e => { e.currentTarget.style.borderColor = subtleBorder; e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; }}
                             >
                                 All Packages
-                            </button>
+                            </Link>
                         </div>
                     </div>
                 </div>

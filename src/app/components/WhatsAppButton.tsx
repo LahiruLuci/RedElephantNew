@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from 'react';
 
-const WA_NUMBER = '94773157171'; // Sri Lanka country code 94 + local number
-const WA_MESSAGE = 'Hello! I found you on your website and I would like to inquire about a tour package.';
-const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`;
+import { usePathname } from 'next/navigation';
+import { whatsappUrl } from '../whatsapp';
 
 export default function WhatsAppButton() {
+    const path = usePathname();
     const [hovered, setHovered] = useState(false);
     const [pulse, setPulse] = useState(true);
 
@@ -27,7 +27,7 @@ export default function WhatsAppButton() {
             `}</style>
 
             <a
-                href={WA_URL}
+                href={whatsappUrl(path)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with us on WhatsApp"
