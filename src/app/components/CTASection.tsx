@@ -1,5 +1,7 @@
 'use client';
 
+import { EnquiryError, SpamTrap, useEnquirySubmission } from '@/app/components/EnquirySupport';
+
 import { useEffect, useRef, useState } from 'react';
 
 import { packages } from '../data/packages';
@@ -57,6 +59,7 @@ export default function CTASection() {
     const [sending, setSending] = useState(false);
     const [sent, setSent] = useState(false);
     const [focusedField, setFocusedField] = useState<string | null>(null);
+    const { pending, submit } = useEnquirySubmission();
     const [errorMsg, setErrorMsg] = useState('');
 
     const w = useWindowWidth();
@@ -98,6 +101,7 @@ export default function CTASection() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (pending.current) return;
 
         // ── Client-side validation ──
         if (!form.name.trim() || !form.email.trim()) {
@@ -115,36 +119,31 @@ export default function CTASection() {
         }
 
         setErrorMsg('');
+        pending.current = true;
         setSending(true);
 
         try {
             // ── POST to our secure API route ──
-            const res = await fetch('/api/contact', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    formType: 'enquiry',
-                    name: form.name,
-                    email: form.email,
-                    phone: form.phone,
-                    pkg: form.pkg,
-                    guests: form.guests,
-                    from: form.from,
-                    to: form.to,
-                    message: form.message,
-                }),
+            const error = await submit(e.currentTarget as HTMLFormElement, {
+                formType: 'enquiry',
+                name: form.name,
+                email: form.email,
+                phone: form.phone,
+                pkg: form.pkg,
+                guests: form.guests,
+                from: form.from,
+                to: form.to,
+                message: form.message,
             });
-
-            const data = await res.json();
-
-            if (!res.ok) {
-                setErrorMsg(data.error || 'Something went wrong. Please try again.');
+            if (error) {
+                setErrorMsg(error);
             } else {
                 setSent(true);
             }
         } catch {
             setErrorMsg('A network error occurred. Please check your connection and try again.');
         } finally {
+            pending.current = false;
             setSending(false);
         }
     };
@@ -422,9 +421,10 @@ export default function CTASection() {
                                     </Field>
                                 </div>
 
+                                <SpamTrap />
                                 {errorMsg && (
                                     <div style={{ color: '#ff6b6b', fontSize: '0.97rem', fontFamily: 'var(--font-body)', background: 'rgba(255,107,107,0.1)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(255,107,107,0.2)' }}>
-                                        {errorMsg}
+                                        <EnquiryError message={errorMsg} />
                                     </div>
                                 )}
 

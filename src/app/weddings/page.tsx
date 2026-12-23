@@ -1,5 +1,7 @@
 'use client';
 
+import { EnquiryError, SpamTrap, useEnquirySubmission } from '@/app/components/EnquirySupport';
+
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import SuccessModal from '../components/SuccessModal';
@@ -515,6 +517,7 @@ export default function WeddingsDetailPage() {
     const [selectedPackage, setSelectedPackage] = useState<string>('');
     const [guestCount, setGuestCount] = useState<string>('Intimate (2-30)');
     const [formState, setFormState] = useState({ name: '', email: '', date: '', vision: '' });
+    const { pending, submit } = useEnquirySubmission();
     const [errorMsg, setErrorMsg] = useState('');
     const [successMsg, setSuccessMsg] = useState('');
     const [sending, setSending] = useState(false);
@@ -801,6 +804,7 @@ export default function WeddingsDetailPage() {
                             noValidate
                             onSubmit={async (e) => {
                                 e.preventDefault();
+                                if (pending.current) return;
 
                                 // ── Validation ──
                                 if (!formState.name.trim() || !formState.email.trim() || !formState.date) {
@@ -815,26 +819,22 @@ export default function WeddingsDetailPage() {
 
                                 setErrorMsg('');
                                 setSuccessMsg('');
+                                pending.current = true;
                                 setSending(true);
 
                                 try {
                                     // ── POST to secure API route ──
-                                    const res = await fetch('/api/contact', {
-                                        method: 'POST',
-                                        headers: { 'Content-Type': 'application/json' },
-                                        body: JSON.stringify({
-                                            formType: 'wedding',
-                                            name: formState.name,
-                                            email: formState.email,
-                                            date: formState.date,
-                                            guestCount: guestCount,
-                                            selectedPackage: selectedPackage,
-                                            vision: formState.vision,
-                                        }),
+                                    const error = await submit(e.currentTarget as HTMLFormElement, {
+                                        formType: 'wedding',
+                                        name: formState.name,
+                                        email: formState.email,
+                                        date: formState.date,
+                                        guestCount: guestCount,
+                                        selectedPackage: selectedPackage,
+                                        vision: formState.vision,
                                     });
-                                    const data = await res.json();
-                                    if (!res.ok) {
-                                        setErrorMsg(data.error || 'Something went wrong. Please try again.');
+                                    if (error) {
+                                        setErrorMsg(error);
                                     } else {
                                         setSuccessMsg('Thank you! Your wedding enquiry has been received. Our concierge will be in touch within 24 hours to begin crafting your celebration.');
                                         setFormState({ name: '', email: '', date: '', vision: '' });
@@ -845,6 +845,7 @@ export default function WeddingsDetailPage() {
                                 } catch {
                                     setErrorMsg('A network error occurred. Please check your connection and try again.');
                                 } finally {
+                                    pending.current = false;
                                     setSending(false);
                                 }
                             }}
@@ -867,10 +868,10 @@ export default function WeddingsDetailPage() {
                             </div>
                             <div className="input-group">
                                 <label htmlFor="wedding-date" style={labelStyle}>Proposed Date *</label>
-                                <input type="date" id="wedding-date" style={inputStyle} value={formState.date} min={new Date().toISOString().split('T')[0]} onChange={e => {
+                                <input type="date" id="wedding-date" style={inputStyle} value={formState.date} min={today} onChange={e => {
                                     const selected = e.target.value;
-                                    if (new Date(selected) < new Date(new Date().setHours(0, 0, 0, 0))) {
-                                        setErrorMsg('Please select a future date.');
+                                    if (selected && selected < today) {
+                                        setErrorMsg('Please select today or a later date.');
                                         return;
                                     }
                                     setErrorMsg('');
@@ -899,9 +900,10 @@ export default function WeddingsDetailPage() {
                                 <textarea id="wedding-vision" placeholder="Tropical, Minimalist, Traditional Royal..." style={{ ...inputStyle, minHeight: 120 }} value={formState.vision} onChange={e => setFormState({ ...formState, vision: e.target.value })} />
                             </div>
 
+                            <SpamTrap />
                             {errorMsg && (
                                 <div style={{ color: '#C41E3A', fontSize: '0.9rem', marginTop: '-10px', marginBottom: '-10px', fontFamily: 'var(--font-body)', background: 'rgba(196,30,58,0.06)', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(196,30,58,0.15)' }}>
-                                    {errorMsg}
+                                    <EnquiryError message={errorMsg} />
                                 </div>
                             )}
 
