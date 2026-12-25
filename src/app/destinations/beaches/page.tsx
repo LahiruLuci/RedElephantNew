@@ -3,24 +3,24 @@ import CollectionPage from '../_collection/CollectionPage';
 
 export const metadata: Metadata = {
     alternates: { canonical: '/destinations/beaches' },
-    title: 'Luxury Beach Destinations Sri Lanka | Sun & Sand Tours',
-    description: "Explore Sri Lanka's finest shores from Hikkaduwa to Trincomalee. Pristine beaches, whale watching, and bespoke coastal experiences with Red Elephant Travels.",
+    title: 'Best Beaches in Sri Lanka by Season',
+    description: "Compare nine Sri Lankan coastal stops, from Mirissa to Trincomalee. Find a beach for your travel month and choose a 5, 10 or 14-day private route.",
 };
 
 const beachesData = {
     id: 'beaches',
     title: 'Sun & Sand',
     subtitle: 'Beach Destinations',
-    headline: 'Sri Lanka\'s Finest Shores',
-    description: 'From the vibrant coral reefs of Hikkaduwa to the whale-watching haven of Mirissa, Sri Lanka\'s coastline offers an extraordinary tapestry of golden beaches, turquoise lagoons, and world-class surf breaks. Each stretch of sand tells a unique story of the island\'s rich coastal culture.',
+    headline: 'Which Sri Lankan beach suits your trip?',
+    description: 'For a surf lesson, try Weligama from November to April. Travelling in July or August? Look east to Arugam Bay for surf or Trincomalee for a beach stay.',
     heroImage: '/assets/sun-and-sand-top-banner.webp',
     accentColor: '#3B9ED4',
     accentGradient: 'linear-gradient(135deg, #0E4D8C 0%, #3B9ED4 100%)',
     stats: [
-        { value: '1,340', label: 'km of Coastline' },
-        { value: '8', label: 'Beach Destinations' },
-        { value: '15', label: 'Surf Breaks' },
-        { value: '365', label: 'Days of Sun' },
+        { value: '9', label: 'Coastal stops' },
+        { value: '5', label: 'Days on Coastal Escape' },
+        { value: '10', label: 'Days with culture & coast' },
+        { value: '14', label: 'Days with Ella & the coast' },
     ],
     destinations: [
         {
@@ -127,5 +127,26 @@ const beachesData = {
 };
 
 export default function BeachesPage() {
-    return <CollectionPage data={beachesData} />;
+    return (
+        <CollectionPage data={beachesData} tourActions={
+            <>
+                <a className="explore-btn" href="/tours/coastal-escape">5-day beach tour</a>
+                <a className="explore-btn" href="/?package=Custom%20%2F%20Bespoke%20Package#contact">Get a custom quote</a>
+            </>
+        }>
+            <section style={{ maxWidth: 740, margin: '64px auto 0', lineHeight: 1.7 }}>
+                <h2>How much time should you leave for the coast?</h2>
+                <p style={{ marginTop: 16 }}>
+                    For a short trip, the <a href="/tours/coastal-escape"><u>5-day Coastal Escape</u></a> pairs Galle Fort with Mirissa.
+                    If you also want ancient cities and a Yala safari, the <a href="/itineraries/10-days"><u>10-day route</u></a> reaches Mirissa on day nine.
+                    Check your return flight before planning a boat trip on your last morning.
+                </p>
+                <p style={{ marginTop: 16 }}>
+                    The <a href="/itineraries/14-days"><u>14-day route</u></a> gives you three nights in Mirissa before Galle.
+                    For a boat trip, compare <a href="/blog/whales"><u>whale watching seasons</u></a> before choosing your coast.
+                    All three routes visit the south. Ask for a custom route if you prefer the east.
+                </p>
+            </section>
+        </CollectionPage>
+    );
 }

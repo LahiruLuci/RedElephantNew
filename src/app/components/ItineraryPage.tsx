@@ -56,11 +56,11 @@ const DESIGN: Record<Itinerary['id'], PageDesign> = {
   '14-days': {
     heroImage: '/assets/mirissa-home-page-hero.webp',
     heroAlt: 'Coconut palms above the ocean at Mirissa, Sri Lanka',
-    overviewHeading: 'One island, every landscape',
+    overviewHeading: 'Three nights in Ella and three by the sea',
     chips: ['14 days · fully private', 'Private vehicle + driver', 'Best Nov – Apr', 'Any start date', 'Price on request'],
     facts: [
       { title: '14 days', sub: 'Airport to airport, first night Negombo' },
-      { title: '8 bases', sub: 'Mostly two-night stays, less packing' },
+      { title: '8 bases', sub: 'Three nights each in Ella and Mirissa' },
       { title: 'Private', sub: 'Your vehicle, your driver, your pace' },
       { title: 'Nov – Apr', sub: '' },
     ],
@@ -78,7 +78,7 @@ const DESIGN: Record<Itinerary['id'], PageDesign> = {
   '10-days': {
     heroImage: '/assets/culture-package/sigiriya.webp',
     heroAlt: 'Sigiriya Rock Fortress above the jungle',
-    overviewHeading: 'One island, every landscape',
+    overviewHeading: 'Ancient cities, a Yala safari and the south coast',
     chips: ['10 days · fully private', 'Private vehicle + driver', 'Best Oct – Apr', 'Daily departures', 'Price on request'],
     facts: [
       { title: '10 days', sub: 'Airport to airport, first night Negombo' },
@@ -256,6 +256,9 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
   const rootRef = useRef<HTMLElement>(null)
   const design = DESIGN[itinerary.id]
   const siblings = ALL_ITINERARIES.filter((i) => i.id !== itinerary.id)
+  const quoteHref = itinerary.days === 7
+    ? '/#contact'
+    : '/?package=' + encodeURIComponent(itinerary.days + '-day Sri Lanka itinerary') + '#contact'
   const whatsappHref = `https://wa.me/94773157171?text=${encodeURIComponent(
     `Hello Red Elephant, I would like a quote for the ${itinerary.days}-day Sri Lanka itinerary.`,
   )}`
@@ -351,7 +354,7 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
             ))}
           </div>
           <div className="dc-cta-row">
-            <Link href="/#contact" className="dc-btn dc-btn-red">Plan My Trip</Link>
+            <Link href={quoteHref} className="dc-btn dc-btn-red">Plan My Trip</Link>
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="dc-btn dc-btn-ghost">WhatsApp us</a>
           </div>
         </div>
@@ -534,7 +537,7 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
           </p>
           <div className="dc-cta-row">
             <Link
-              href={itinerary.bookableTour ? itinerary.bookableTour.href : itinerary.enhancedCta ? '/#contact' : '/contact'}
+              href={itinerary.bookableTour ? itinerary.bookableTour.href : itinerary.enhancedCta ? quoteHref : '/contact'}
               className="dc-btn dc-btn-red"
             >
               {itinerary.bookableTour ? 'View the tour' : itinerary.enhancedCta ? 'Plan My Trip' : 'Ask us for a quote'}
@@ -543,7 +546,7 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
                 stays "View the tour"; Plan My Trip joins as a ghost button
                 beside WhatsApp, matching the 10/14-day CTA pair. */}
             {itinerary.bookableTour && itinerary.enhancedCta && (
-              <Link href="/#contact" className="dc-btn dc-btn-ghost">
+              <Link href={quoteHref} className="dc-btn dc-btn-ghost">
                 Plan My Trip
               </Link>
             )}
@@ -557,7 +560,7 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
 
       {/* Sticky enquiry bar */}
       <div className="dc-stickybar">
-        <Link href="/#contact" className="dc-p">Plan My Trip</Link>
+        <Link href={quoteHref} className="dc-p">Plan My Trip</Link>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="dc-w">
           WhatsApp · +94 77 315 71 71
         </a>

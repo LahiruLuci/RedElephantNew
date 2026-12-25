@@ -6,11 +6,9 @@ import { siteUrl } from '../../site-url'
 
 const itinerary = getItineraryById('10-days')!
 
-// Rendered title (layout template appends " | Red Elephant Travels"):
-// "Sri Lanka Itinerary 10 Days — First Timers | Red Elephant Travels" (67).
-const title = 'Sri Lanka Itinerary 10 Days — First Timers'
+const title = '10-Day Sri Lanka Itinerary with a Driver'
 const description =
-  'Sri Lanka itinerary 10 days with private driver: Sigiriya, Kandy, tea-country train, Yala safari, Galle and Mirissa whale watching. Drive times & FAQs. Price on request.'
+  'Follow a private 10-day route from Negombo through Sigiriya and Kandy to Yala, Galle and Mirissa. Check daily drive times and get a quote for your dates.'
 const url = `${siteUrl}/itineraries/10-days`
 
 export const metadata: Metadata = {
