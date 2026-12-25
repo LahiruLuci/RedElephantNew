@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import WhaleTripGuide from './WhaleTripGuide'
 import type { BlogPost } from '../data/blog'
 
 // Shared article body renderer for the /blog/[slug] page and the homepage
@@ -51,6 +52,9 @@ export default function BlogArticleBody({ post, animate = false }: { post: BlogP
           <blockquote key={i} style={{ margin: '44px 0', padding: '28px 32px', background: `${post.categoryColor}08`, borderLeft: `4px solid ${post.categoryColor}`, borderRadius: '0 16px 16px 0', fontFamily: 'var(--font-heading)', fontSize: 'clamp(1.05rem, 2vw, 1.2rem)', fontStyle: 'italic', color: '#4A4540', lineHeight: 1.7, ...fade('0.7s') }}>
             &ldquo;{block.text}&rdquo;
           </blockquote>
+        )
+        if (post.id === 'whales' && block.type === 'table') return (
+          <WhaleTripGuide key={i} rows={block.rows.map(([place, months, detail]) => ({ place: renderInlineLinks(place), months, detail }))} />
         )
         if (block.type === 'table') return (
           <div key={i} style={{ overflowX: 'auto', margin: '0 0 28px', ...fade('0.5s') }}>

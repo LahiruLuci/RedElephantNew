@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // " | Red Elephant Travels" — e.g. the Sigiriya article renders as
   // "Climbing Sigiriya: The Complete Traveller's Guide | Red Elephant Travels".
   // Description is the post's own excerpt, as on the homepage blog section.
-  const description = `${post.excerpt} | Red Elephant Travels`
+  const description = post.id === 'whales' ? post.excerpt : `${post.excerpt} | Red Elephant Travels`
 
   return {
     alternates: { canonical: `/blog/${post.id}` },
@@ -156,7 +156,7 @@ export default async function BlogArticlePage({ params }: Props) {
           </div>
         </div>
 
-        <div style={{ maxWidth: 640, margin: '-40px auto 0', padding: '0 clamp(24px, 6vw, 60px) 80px', position: 'relative' }}>
+        <div style={{ maxWidth: post.id === 'whales' ? 820 : 640, margin: '-40px auto 0', padding: '0 clamp(24px, 6vw, 60px) 80px', position: 'relative' }}>
           <Link href="/blog" style={{ fontFamily: 'var(--font-accent)', fontSize: '0.94rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: crimson, textDecoration: 'none' }}>← All stories</Link>
           <h1 style={{
             fontFamily: 'var(--font-heading)',
@@ -180,7 +180,7 @@ export default async function BlogArticlePage({ params }: Props) {
             }}>{post.author.charAt(0)}</div>
             <div>
               <div style={{ fontFamily: 'var(--font-accent)', fontSize: '1rem', fontWeight: 700, color: dark }}>{post.author}</div>
-              <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.94rem', color: muted }}>{post.date}</div>
+              <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.94rem', color: muted }}>{post.id === 'whales' ? 'Updated 25 December 2026' : post.date}</div>
             </div>
           </div>
 

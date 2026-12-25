@@ -70,9 +70,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.6,
     },
-    ...blogPosts.map(({ id }): SitemapEntry => ({
+    ...blogPosts.map(({ id, dateModified }): SitemapEntry => ({
       url: new URL(`/blog/${id}`, siteUrl).href,
-      lastModified: initialCommitDate,
+      lastModified: dateModified ?? initialCommitDate,
       changeFrequency: 'weekly',
       priority: 0.6,
     })),
