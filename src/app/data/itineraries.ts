@@ -412,7 +412,7 @@ export const itineraries: Record<string, Itinerary> = {
     // Route facts trace to Cultural Classic days 1–8 plus the Mirissa beach
     // days; the 10-vs-14 comparison is honest about the tighter pace.
     intro:
-      'This Sri Lanka itinerary for 10 days is the classic first-timer route: the ancient capitals of Anuradhapura and Polonnaruwa, the Dambulla cave temple, a sunrise climb of Sigiriya Rock, Kandy and the Temple of the Tooth, the scenic train into Hatton tea country, a leopard safari in Yala, the ramparts of Galle Fort, and a slow beach finish in Mirissa with a dawn whale-watching sail. It suits first-time visitors, couples, families and small groups who have ten days and want the island\u2019s greatest hits in one loop.\n\nThe route starts at Colombo airport (first night in nearby Negombo) and ends back at the airport, travelling with a private vehicle and driver throughout — no group, no fixed departure dates, and every part can be customised. Honestly, ten days is tighter than our 14-day itinerary: you change hotels most nights, with one hill-country night and two beach nights instead of long slow stays. In exchange you see both ancient cities and still finish on the beach. Below is the route at a glance, then the day-by-day plan.',
+      'Spend ten days exploring Sri Lanka with a private driver. Start in Negombo, visit Anuradhapura and Polonnaruwa, climb Sigiriya and head through Kandy to the tea hills of Hatton. After a Yala safari, follow the coast to Galle and Mirissa.\n\nThis route changes hotels every night. For a slower pace or time in Ella, compare the 14-day trip. If you want to go whale watching on day ten, share your flight time when you ask for a quote so we can check the airport transfer.',
     route: 'Negombo → Anuradhapura → Dambulla → Polonnaruwa → Kandy → Hatton → Yala → Galle → Mirissa',
     bestTime: cultural.bestTime,
     departures: cultural.departures,
@@ -461,7 +461,7 @@ export const itineraries: Record<string, Itinerary> = {
       {
         heading: 'Practical tips for 10 days in Sri Lanka',
         paragraphs: [
-          'This is a moving route: eight overnight stops in ten days, so you pack and unpack often. In return you see both ancient capitals, which most 10-day routes drop. Driving in Sri Lanka is slower than the map suggests — outside the expressways, average speeds are low and hill roads wind — so start days early and let your driver handle roads, parking and timing. The one long drive is Hatton to Yala on day 7; we leave after breakfast with stops on the way, so you reach Yala in time for the afternoon safari.',
+          'This is a moving route: nine overnight stops in ten days, so you pack and unpack often. In return you see both ancient capitals, which most 10-day routes drop. Driving in Sri Lanka is slower than the map suggests — outside the expressways, average speeds are low and hill roads wind — so start days early and let your driver handle roads, parking and timing. The one long drive is Hatton to Yala on day 7; we leave after breakfast with stops on the way, so you reach Yala in time for the afternoon safari.',
         ],
         bullets: [
           'Pack light layers: hot and humid in the ancient cities and on the coast, cool mornings in Hatton, and modest clothing for temples (shoulders and knees covered, shoes off at entrances)',
@@ -552,7 +552,7 @@ export const itineraries: Record<string, Itinerary> = {
     tagline: 'The Full Island, Unhurried',
     heroImage: '/assets/tour-package-images/nine-arch-with-train.webp',
     intro:
-      'This Sri Lanka itinerary for 14 days is the full island at an unhurried pace, made for first-time visitors who want to see everything without rushing: the ancient cities of the Cultural Triangle, a sunrise hot air balloon over Sigiriya, Kandy and the tea highlands by scenic train, three slow days in Ella, leopard country in Yala, and the south coast beaches of Mirissa, Unawatuna and Galle. It suits couples, families and small groups, and it works just as well for a honeymoon as for a general holiday.\n\nThe route starts at Colombo airport (first night in nearby Negombo) and ends back at the airport, travelling in one big loop with a private vehicle and driver throughout — no group, no fixed departure dates. Extra days in Ella and on the beach keep driving days short, and every part can be customised. Below is the route at a glance, then the day-by-day plan.',
+      'This private two-week trip pairs the hill-country train and a Yala safari with three nights each in Ella and Mirissa. Start in Negombo, climb Sigiriya and travel through Kandy and Nuwara Eliya before taking the train to Ella.\n\nThe longer stays leave time for an early walk to Nine Arch Bridge and a beach day in Unawatuna. The Mirissa boat trip falls on day twelve, leaving two days before your flight. Finish with a night near Galle Fort and a private transfer to the airport.',
     route: 'Negombo → Sigiriya → Kandy → Nuwara Eliya → Ella → Yala → Mirissa → Galle',
     bestTime: 'Year-round (November – April for best hot air ballooning & south coast)',
     departures: 'Any date — fully private',

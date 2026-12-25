@@ -12,6 +12,8 @@ const dark = '#1A1714';
 
 const PACKAGES = [
     ...packages.map(p => `${p.title} – ${p.days} Days`),
+    '10-day Sri Lanka itinerary',
+    '14-day Sri Lanka itinerary',
     'Custom / Bespoke Package',
 ];
 

@@ -6,11 +6,9 @@ import { siteUrl } from '../../site-url'
 
 const itinerary = getItineraryById('14-days')!
 
-// Rendered title (layout template appends " | Red Elephant Travels"):
-// "Sri Lanka Itinerary 14 Days — Full Island | Red Elephant Travels" (65).
-const title = 'Sri Lanka Itinerary 14 Days — Full Island'
+const title = '14-Day Sri Lanka Itinerary with a Driver'
 const description =
-  'Sri Lanka itinerary 14 days with a private driver: Sigiriya balloon, Kandy, Ella train, Yala safari, Mirissa whales and Galle. Route, drive times and FAQs. Price on request.'
+  'Spend two weeks in Sri Lanka with three nights each in Ella and Mirissa. Compare daily drives, a Yala safari and beach stops, then request a private tour quote.'
 const url = `${siteUrl}/itineraries/14-days`
 
 export const metadata: Metadata = {
