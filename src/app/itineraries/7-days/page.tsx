@@ -35,11 +35,11 @@ export const metadata: Metadata = {
 export default function SevenDayItineraryPage() {
   // TouristTrip schema. Every field comes from src/app/data/itineraries.ts,
   // which itself is Highland Retreat (packages.ts) verbatim — price,
-  // rating, reviews and the day-by-day itinerary.
+  // the day-by-day itinerary.
   const tripJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
-    name: 'Sri Lanka Itinerary 7 Days | Hill Country, Culture & Coast',
+    name: title,
     description,
     url,
     image: `${siteUrl}${itinerary.heroImage}`,
@@ -55,12 +55,6 @@ export default function SevenDayItineraryPage() {
       description: itinerary.bookableTour!.priceLabel,
       availability: 'https://schema.org/InStock',
       url: `${siteUrl}/tours/highland-retreat`,
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: itinerary.bookableTour!.rating,
-      reviewCount: itinerary.bookableTour!.reviews,
-      bestRating: 5,
     },
     itinerary: {
       '@type': 'ItemList',

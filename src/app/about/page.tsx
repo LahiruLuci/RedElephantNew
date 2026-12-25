@@ -6,10 +6,10 @@ export const metadata = {
     // Absolute title: the title already contains the brand, so the layout
     // template would duplicate "Red Elephant Travels".
     title: { absolute: 'About Red Elephant Travels | Sri Lanka Tour Operator Since 2009' },
-    description: 'About Red Elephant Travels, a Sri Lanka tour operator since 2009. Private, tailor-made tours crafted by local experts — 20+ years, 3,000+ happy travellers.',
+    description: 'About Red Elephant Travels, a Sri Lanka tour operator since 2009. Meet the local team planning private tours across the island.',
     openGraph: {
       title: 'About Red Elephant Travels | Sri Lanka Tour Operator Since 2009',
-      description: 'About Red Elephant Travels, a Sri Lanka tour operator since 2009. Private, tailor-made tours crafted by local experts — 20+ years, 3,000+ happy travellers.',
+      description: 'About Red Elephant Travels, a Sri Lanka tour operator since 2009. Meet the local team planning private tours across the island.',
       images: [
         {
           url: `${siteUrl}/assets/about-us.webp`,
@@ -87,7 +87,7 @@ export default function AboutPage() {
                         maxWidth: '640px',
                         margin: '0 auto',
                     }}>
-                        We believe that travel is the ultimate artisan craft. For over 20 years, we have been tailoring the most extraordinary, bespoke experiences across the paradise island of Sri Lanka.
+                        Our team plans private trips across Sri Lanka, from the first airport pickup to the last night by the coast.
                     </p>
                 </div>
             </section>
@@ -124,16 +124,7 @@ export default function AboutPage() {
                             Our mission is simple: to share this deep, authentic love with our guests. We don't just sell tour packages. We design living, breathing adventures that connect you intimately with the soul of Sri Lanka.
                         </p>
 
-                        <div style={{ display: 'flex', gap: '32px' }}>
-                            <div>
-                                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.5rem', fontWeight: 900, color: 'var(--color-gold)' }}>20+</div>
-                                <div style={{ fontFamily: 'var(--font-accent)', fontSize: '0.87rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.4)', marginTop: '8px' }}>Years Experience</div>
-                            </div>
-                            <div>
-                                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.5rem', fontWeight: 900, color: 'var(--color-gold)' }}>3000+</div>
-                                <div style={{ fontFamily: 'var(--font-accent)', fontSize: '0.87rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.4)', marginTop: '8px' }}>Happy Travelers</div>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
             </section>

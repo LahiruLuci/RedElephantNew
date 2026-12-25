@@ -532,7 +532,7 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
           <h2>Tell us when. We’ll shape the {itinerary.days} days around you.</h2>
           <p>
             {itinerary.bookableTour
-              ? `Bookable as the ${itinerary.bookableTour.label} tour — from $${itinerary.bookableTour.price.toLocaleString()} ${itinerary.bookableTour.priceLabel}, rated ${itinerary.bookableTour.rating} by ${itinerary.bookableTour.reviews} travellers. Prefer to talk? WhatsApp +94 77 315 71 71.`
+              ? `Bookable as the ${itinerary.bookableTour.label} tour — from $${itinerary.bookableTour.price.toLocaleString()} ${itinerary.bookableTour.priceLabel}. Prefer to talk? WhatsApp +94 77 315 71 71.`
               : `${itinerary.priceNote} Prefer to talk? WhatsApp +94 77 315 71 71.`}
           </p>
           <div className="dc-cta-row">

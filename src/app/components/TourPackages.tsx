@@ -14,7 +14,7 @@ const muted = '#8A8074';
 
 /* ─── data ─── */
 // Card presentation that lives only here (image, accent, category, difficulty).
-// Everything else — title, subtitle, duration, rating, reviews, highlights —
+// Everything else — title, subtitle, duration, highlights —
 // comes from src/app/data/packages.ts, the single source of truth used by the
 // tour pages, so the homepage cards can never drift from the tour pages again.
 // Prices are deliberately NOT shown on the cards (Phase 4 decision), so the
@@ -34,8 +34,6 @@ const packages = tourPackages.map((t) => ({
     title: t.title,
     subtitle: t.subtitle,
     duration: t.duration,
-    rating: t.rating,
-    reviews: t.reviews,
     highlights: t.highlights,
 }));
 
@@ -164,20 +162,6 @@ function PackageCard({ pkg, delay }: { pkg: typeof packages[0]; delay: number })
                         boxShadow: `0 4px 12px ${pkg.badgeColor}55`,
                     }}>{pkg.badge}</div> */}
 
-                    {/* Rating */}
-                    <div style={{
-                        position: 'absolute', top: '14px', right: '14px',
-                        background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(8px)',
-                        border: '1px solid rgba(255,255,255,0.15)',
-                        borderRadius: '50px', padding: '4px 10px',
-                        fontFamily: 'var(--font-accent)', fontSize: '0.94rem',
-                        color: gold, fontWeight: 700,
-                        display: 'flex', alignItems: 'center', gap: '4px',
-                    }}>
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill={gold}><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" /></svg>
-                        {pkg.rating}
-                    </div>
-
                     {/* Price tag */}
                     {/* <div style={{
                         position: 'absolute', bottom: '14px', right: '14px',
@@ -227,7 +211,6 @@ function PackageCard({ pkg, delay }: { pkg: typeof packages[0]; delay: number })
                     </div>
 
                     <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap' }}>
-                        <span style={{ fontFamily: 'var(--font-body)', fontSize: 'clamp(0.85rem, 3vw, 0.96rem)', color: muted }}>{pkg.reviews} reviews</span>
                         <span style={{
                             background: hovered ? crimson : 'transparent',
                             border: `1.5px solid ${crimson}`,
