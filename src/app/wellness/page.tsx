@@ -1,4 +1,5 @@
 'use client';
+import { trackEnquiry } from '../enquiryEvents';
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
@@ -550,6 +551,7 @@ export default function AdvancedWellnessPage() {
                                 if (!res.ok) {
                                     setErrorMsg(data.error || 'Something went wrong. Please try again.');
                                 } else {
+                                    if (data.success === true) trackEnquiry('wellness');
                                     setSuccessMsg('Thank you! Your wellness journey enquiry has been received. Our concierge will be in touch within 24 hours.');
                                     setForm({ name: '', email: '', intention: 'Detox & Purify' });
                                     setIsModalOpen(true);

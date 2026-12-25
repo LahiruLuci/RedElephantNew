@@ -447,7 +447,9 @@ export default function WeddingEvents() {
                     </div>
 
                     {/* Headline */}
-                    <h1 style={{
+                    <h2 style={{ margin: 0 }}>
+                    <span style={{
+                        display: 'block',
                         fontFamily: 'var(--font-heading)',
                         fontSize: 'clamp(3rem, 7vw, 6.5rem)',
                         fontWeight: 800,
@@ -461,8 +463,9 @@ export default function WeddingEvents() {
                         transition: 'opacity 0.9s ease 0.2s, transform 0.9s cubic-bezier(0.23,1,0.32,1) 0.2s',
                     }}>
                         Your Story,
-                    </h1>
-                    <h1 style={{
+                    </span>
+                    <span style={{
+                        display: 'block',
                         fontFamily: 'var(--font-heading)',
                         fontSize: 'clamp(3rem, 7vw, 6.5rem)',
                         fontWeight: 800,
@@ -476,7 +479,8 @@ export default function WeddingEvents() {
                         transition: 'opacity 0.9s ease 0.35s, transform 0.9s cubic-bezier(0.23,1,0.32,1) 0.35s',
                     }}>
                         Perfectly Told.
-                    </h1>
+                    </span>
+                    </h2>
 
                     <p style={{
                         fontFamily: 'var(--font-body)',

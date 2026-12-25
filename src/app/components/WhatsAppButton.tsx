@@ -1,4 +1,5 @@
 'use client';
+import { trackEnquiry } from '../enquiryEvents';
 
 import { useState, useEffect } from 'react';
 
@@ -11,9 +12,19 @@ export default function WhatsAppButton() {
     const [pulse, setPulse] = useState(true);
 
     useEffect(() => {
+        // This component mounts once in the shared layout, including on tour pages.
+        const onClick = (event: MouseEvent) => {
+            if (!(event.target instanceof Element)) return;
+            const link = event.target.closest<HTMLAnchorElement>('a[href]');
+            if (link?.hostname === 'wa.me') trackEnquiry('whatsapp');
+        };
+        document.addEventListener('click', onClick, true);
         // Stop pulse after 6 seconds
         const p = setTimeout(() => setPulse(false), 6000);
-        return () => { clearTimeout(p); };
+        return () => {
+            clearTimeout(p);
+            document.removeEventListener('click', onClick, true);
+        };
     }, []);
 
     return (

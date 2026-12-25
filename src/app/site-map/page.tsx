@@ -45,6 +45,15 @@ const SITE_STRUCTURE = [
     {
         title: "Destinations",
         links: [
+            { label: "Colombo Airport", href: "/destinations/airport" },
+            { label: "Badulla", href: "/destinations/badulla" },
+            { label: "Kumana National Park", href: "/destinations/kumana" },
+            { label: "Trincomalee & Pasikuda", href: "/destinations/trincomalee" }
+        ]
+    },
+    {
+        title: "Featured Tours",
+        links: [
             { label: "Cultural Classic", href: "/tours/cultural-classic" },
             { label: "Nature & Wildlife", href: "/tours/wildlife-safari" },
             { label: "Beach Escape", href: "/tours/coastal-escape" }
