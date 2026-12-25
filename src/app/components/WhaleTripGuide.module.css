@@ -1,0 +1,23 @@
+.guide { font: 1rem/1.6 var(--font-body); color: #423c35; }
+.coasts { border-top: 1px solid #ded7cb; }
+.coasts > div { display: grid; grid-template-columns: minmax(8rem, 27%) 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #ded7cb; }
+.coasts dt { font-size: 1.08rem; }
+.coasts strong { display: block; color: #29231f; }
+.source { font-size: .89rem; margin: .8rem 0 1.8rem; }
+.source a, .routes a { text-decoration: underline; text-underline-offset: .22em; }
+.trips { padding: clamp(1rem, 4vw, 2rem); border-radius: 1.2rem; background: #f6efe5; color: #342821; }
+.trips h2 { font: 700 clamp(1.5rem, 4vw, 2rem)/1.15 var(--font-heading); }
+.routes, .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.2rem; }
+.routes { margin: 1.2rem 0; padding-bottom: 1.2rem; border-bottom: 1px solid #d9cbbb; }
+.routes a { color: #a4122d; font-weight: 700; }
+.routes p { margin-top: .5rem; }
+.actions { margin-top: 1rem; gap: .8rem; }
+.actions a { display: flex; align-items: center; justify-content: center; padding: .8rem; min-height: 48px; border-radius: 2rem; font-size: .95rem; font-weight: 700; text-decoration: none; text-align: center; color: white; background: #bb1835; }
+.actions a+a { color: #135342; background: transparent; border: 1px solid #266755; }
+.actions a:hover { background: #92102a; }
+.actions a+a:hover { background: #e6eee6; }
+.guide a:focus-visible { outline: 3px solid #875020; outline-offset: 4px; }
+@media (max-width: 580px) {
+  .coasts > div { grid-template-columns: 1fr; gap: .2rem; }
+  .actions, .routes { grid-template-columns: 1fr; }
+}
