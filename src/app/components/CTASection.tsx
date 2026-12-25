@@ -1,4 +1,5 @@
 'use client';
+import { trackEnquiry } from '../enquiryEvents';
 import LazyBackground from './LazyBackground';
 
 import { useEffect, useRef, useState } from 'react';
@@ -141,6 +142,7 @@ export default function CTASection() {
             if (!res.ok) {
                 setErrorMsg(data.error || 'Something went wrong. Please try again.');
             } else {
+                if (data.success === true) trackEnquiry('enquiry');
                 setSent(true);
             }
         } catch {

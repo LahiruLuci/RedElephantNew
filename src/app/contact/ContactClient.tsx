@@ -1,4 +1,5 @@
 'use client';
+import { trackEnquiry } from '../enquiryEvents';
 
 import React, { useState } from 'react';
 import SuccessModal from '../components/SuccessModal';
@@ -73,6 +74,7 @@ export default function ContactClient() {
                 // API returned an error
                 setErrorMsg(data.error || 'Something went wrong. Please try again.');
             } else {
+                if (data.success === true) trackEnquiry('contact');
                 // ── Success ──
                 setIsModalOpen(true);
                 setFormState({ name: '', email: '', subject: '', message: '' });

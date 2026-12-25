@@ -126,6 +126,11 @@ export default function AirportsPage() {
                                 <p style={{ fontFamily: 'var(--font-body)', fontSize: isMobile ? '0.92rem' : '1.05rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.6, marginBottom: 24 }}>{airport.desc}</p>
                                 <div style={{ height: 1, background: 'rgba(255,255,255,0.08)', marginBottom: 24 }} />
                                 <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.82rem', color: gold, fontStyle: 'italic', letterSpacing: '0.02em', lineHeight: 1.5 }}>"{airport.details}"</div>
+                                {airport.id === 'bia' && (
+                                    <Link href="/destinations/airport" style={{ display: 'inline-block', marginTop: 16, textDecoration: 'underline' }}>
+                                        Colombo airport arrival guide
+                                    </Link>
+                                )}
                             </div>
                         </div>
                     ))}

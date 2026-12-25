@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, type ReactNode } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 interface Destination {
@@ -538,7 +539,7 @@ export default function CollectionPage({ data, children, tourActions }: {
                                 </div>
 
                                 {/* CTA */}
-                                <button
+                                <Link href={`/destinations/${dest.id}`} prefetch={false}
                                     className="explore-btn"
                                     style={{
                                         width: '100%',
@@ -549,10 +550,10 @@ export default function CollectionPage({ data, children, tourActions }: {
                                         padding: '12px 24px',
                                         fontSize: '0.78rem'
                                     }}
-                                    onClick={e => { e.stopPropagation(); router.push(`/destinations/${dest.id}`); }}
+                                    onClick={e => e.stopPropagation()}
                                 >
                                     Explore {dest.name} <span style={{ fontSize: '1rem' }}>→</span>
-                                </button>
+                                </Link>
                             </div>
                         </div>
                     ))}

@@ -1,4 +1,5 @@
 'use client';
+import { trackEnquiry } from '../enquiryEvents';
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
@@ -836,6 +837,7 @@ export default function WeddingsDetailPage() {
                                     if (!res.ok) {
                                         setErrorMsg(data.error || 'Something went wrong. Please try again.');
                                     } else {
+                                        if (data.success === true) trackEnquiry('wedding');
                                         setSuccessMsg('Thank you! Your wedding enquiry has been received. Our concierge will be in touch within 24 hours to begin crafting your celebration.');
                                         setFormState({ name: '', email: '', date: '', vision: '' });
                                         setSelectedPackage('');
