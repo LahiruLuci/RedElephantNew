@@ -7,6 +7,7 @@ import TourPackages from "./components/TourPackages";
 import WellnessSpa from "./components/WellnessSpa";
 import WeddingEvents from "./components/WeddingEvents";
 import TravelBlog from "./components/TravelBlog";
+import TravellerAlbum from "./components/TravellerAlbum";
 import CTASection from "./components/CTASection";
 import SEOStructuredData from "./components/seo/SEOStructuredData";
 import { siteUrl } from "./site-url";
@@ -76,6 +77,7 @@ export default function Home() {
       <WellnessSpa />
       <WeddingEvents />
       <TravelBlog />
+      <TravellerAlbum />
       <CTASection />
       </main>
     </>
