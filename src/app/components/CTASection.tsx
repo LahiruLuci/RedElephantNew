@@ -1,4 +1,5 @@
 'use client';
+import LazyBackground from './LazyBackground';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -183,9 +184,8 @@ export default function CTASection() {
             style={{ position: 'relative', overflow: 'hidden' }}
         >
             {/* Background image */}
-            <div style={{
+            <LazyBackground src="/assets/sigiriya-home-1.webp" style={{
                 position: 'absolute', inset: 0,
-                backgroundImage: 'url(/assets/sigiriya-home-1.webp)',
                 backgroundSize: 'cover', backgroundPosition: 'center',
                 backgroundAttachment: isMobile ? 'scroll' : 'fixed',
             }} />

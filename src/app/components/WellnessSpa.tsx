@@ -284,7 +284,7 @@ function SpaCard({ exp, delay }: { exp: typeof experiences[0]; delay: number }) 
 export default function WellnessSpa() {
     const heroRef = useRef<HTMLDivElement>(null);
     const [heroVis, setHeroVis] = useState(false);
-    const [scrollY, setScrollY] = useState(0);
+    const photoRef = useRef<HTMLImageElement>(null);
     const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
     const [isMobile, setIsMobile] = useState(false);
 
@@ -298,9 +298,26 @@ export default function WellnessSpa() {
 
     /* scroll for parallax */
     useEffect(() => {
-        const onScroll = () => setScrollY(window.scrollY);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
+        const hero = heroRef.current;
+        const photo = photoRef.current;
+        if (!hero || !photo) return;
+        const update = () => {
+            const offset = -hero.getBoundingClientRect().top * 0.18;
+            photo.style.setProperty('--spa-offset', `${offset}px`);
+        };
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                update();
+                window.addEventListener('scroll', update, { passive: true });
+            } else {
+                window.removeEventListener('scroll', update);
+            }
+        }, { rootMargin: '300px' });
+        observer.observe(hero);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('scroll', update);
+        };
     }, []);
 
     /* hero reveal */
@@ -320,9 +337,6 @@ export default function WellnessSpa() {
         });
     }, []);
 
-    /* scroll parallax offset */
-    const sectionTop = heroRef.current?.getBoundingClientRect().top ?? 0;
-    const parallaxY = typeof window !== 'undefined' ? (scrollY - (scrollY + sectionTop)) * 0.18 : 0;
 
     return (
         <section id="wellness-spa" style={{ background: cream, position: 'relative', overflow: 'hidden' }}>
@@ -380,13 +394,15 @@ export default function WellnessSpa() {
                 {/* Parallax photo — scroll + mouse */}
                 <Image
                     src="/assets/spa-and-wellness/wellness.webp"
+                    ref={photoRef}
                     alt="Wellness Sanctuary"
                     fill
-                    priority
+                    loading="lazy"
+                    sizes="100vw"
                     style={{
                         objectFit: 'cover',
                         objectPosition: isMobile ? '70% center' : 'center',
-                        transform: `scale(1.2) translateY(${parallaxY}px) translate(${(mousePos.x - 0.5) * -16}px, ${(mousePos.y - 0.5) * -10}px)`,
+                        transform: `scale(1.2) translateY(var(--spa-offset, 0px)) translate(${(mousePos.x - 0.5) * -16}px, ${(mousePos.y - 0.5) * -10}px)`,
                         transition: 'transform 0.9s cubic-bezier(0.23,1,0.32,1)',
                     }}
                 />

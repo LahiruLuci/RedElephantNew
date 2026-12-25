@@ -45,12 +45,16 @@ export default function TestimonialsSection() {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isAnimating, setIsAnimating] = useState(false);
     const sectionRef = useRef<HTMLDivElement>(null);
+    const [inView, setInView] = useState(false);
     const [visible, setVisible] = useState(false);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
-            ([entry]) => { if (entry.isIntersecting) setVisible(true); },
+            ([entry]) => {
+                setInView(entry.isIntersecting);
+                if (entry.isIntersecting) setVisible(true);
+            },
             { threshold: 0.1 }
         );
         if (sectionRef.current) observer.observe(sectionRef.current);
@@ -64,10 +68,10 @@ export default function TestimonialsSection() {
     };
 
     useEffect(() => {
-        startAutoPlay();
+        if (inView) startAutoPlay();
         return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [activeIndex]);
+    }, [activeIndex, inView]);
 
     const goTo = (idx: number) => {
         if (isAnimating) return;
@@ -161,7 +165,7 @@ export default function TestimonialsSection() {
                                     transform: i === activeIndex ? 'scale(1.02)' : 'scale(1)',
                                 }}
                             >
-                                <img
+                                <img loading="lazy" decoding="async"
                                     src={item.avatar}
                                     alt={item.name}
                                     style={{
@@ -288,7 +292,7 @@ export default function TestimonialsSection() {
                             opacity: isAnimating ? 0 : 1,
                             transition: 'opacity 0.3s',
                         }}>
-                            <img
+                            <img loading="lazy" decoding="async"
                                 src={t.avatar}
                                 alt={t.name}
                                 style={{
