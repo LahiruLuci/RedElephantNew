@@ -1,4 +1,5 @@
 'use client';
+import LazyBackground from './LazyBackground';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { blogPosts as posts } from '../data/blog';
@@ -283,7 +284,7 @@ function SideCard({ post, delay, onClick }: { post: typeof posts[0]; delay: numb
         <div ref={ref} style={{ opacity: vis ? 1 : 0, transform: vis ? 'none' : 'translateX(28px)', transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms` }}>
             <div onClick={onClick} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)} style={{ display: 'flex', gap: '14px', background: 'white', borderRadius: '14px', padding: '14px', cursor: 'pointer', borderLeft: `3px solid ${hov ? post.categoryColor : 'transparent'}`, boxShadow: hov ? '0 12px 36px rgba(0,0,0,0.09)' : '0 2px 10px rgba(0,0,0,0.05)', transform: hov ? 'translateX(4px)' : 'none', transition: 'all 0.3s ease', alignItems: 'flex-start' }}>
                 <div style={{ width: '72px', height: '72px', borderRadius: '10px', overflow: 'hidden', flexShrink: 0 }}>
-                    <div style={{ width: '100%', height: '100%', backgroundImage: `url(${post.image})`, backgroundSize: 'cover', backgroundPosition: 'center', transform: hov ? 'scale(1.1)' : 'scale(1)', transition: 'transform 0.5s ease' }} />
+                    <LazyBackground src={post.image} style={{ width: '100%', height: '100%', backgroundSize: 'cover', backgroundPosition: 'center', transform: hov ? 'scale(1.1)' : 'scale(1)', transition: 'transform 0.5s ease' }} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'inline-block', fontFamily: 'var(--font-accent)', fontSize: '0.84rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: post.categoryColor, background: `${post.categoryColor}12`, padding: '2px 7px', borderRadius: '20px', marginBottom: '4px' }}>{post.category}</div>
@@ -337,7 +338,7 @@ export default function TravelBlog() {
                     <div>
                         <div onClick={() => setOpenPost(featured)} onMouseEnter={() => setFeatHov(true)} onMouseLeave={() => setFeatHov(false)} style={{ borderRadius: '24px', overflow: 'hidden', cursor: 'pointer', background: 'white', boxShadow: featHov ? '0 28px 64px rgba(0,0,0,0.13)' : '0 6px 28px rgba(0,0,0,0.07)', transition: 'box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.23,1,0.32,1)', transform: featHov ? 'translateY(-5px)' : 'none' }}>
                             <div style={{ position: 'relative', height: '320px', overflow: 'hidden' }}>
-                                <div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${featured.image})`, backgroundSize: 'cover', backgroundPosition: 'center', transform: featHov ? 'scale(1.06)' : 'scale(1)', transition: 'transform 0.8s cubic-bezier(0.23,1,0.32,1)' }} />
+                                <LazyBackground src={featured.image} style={{ position: 'absolute', inset: 0, backgroundSize: 'cover', backgroundPosition: 'center', transform: featHov ? 'scale(1.06)' : 'scale(1)', transition: 'transform 0.8s cubic-bezier(0.23,1,0.32,1)' }} />
                                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(20,14,10,0.75) 0%, transparent 55%)' }} />
                                 <div style={{ position: 'absolute', top: '16px', left: '16px', background: crimson, color: 'white', fontFamily: 'var(--font-accent)', fontSize: '0.84rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '5px 12px', borderRadius: '50px', boxShadow: `0 4px 12px ${crimson}55` }}>✦ Featured Story</div>
                                 <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '50px', padding: '4px 10px', fontFamily: 'var(--font-accent)', fontSize: '0.85rem', fontWeight: 700, color: 'rgba(255,255,255,0.82)', letterSpacing: '0.08em' }}>{featured.readTime} read</div>

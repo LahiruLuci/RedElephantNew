@@ -18,11 +18,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-// ── Initialize Resend with your secret API key from .env.local ──
-if (!process.env.RESEND_API_KEY) {
-  console.error('[API /contact] CRITICAL: RESEND_API_KEY is missing from environment variables.');
-}
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Preview deployments can render the site without production mail credentials.
+// Keep the existing fail-fast behavior for production and other environments.
+const previewWithoutMail = process.env.VERCEL_ENV === 'preview' && !process.env.RESEND_API_KEY;
+const resend = previewWithoutMail ? null : new Resend(process.env.RESEND_API_KEY);
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'slahiru018@gmail.com';
 
 console.log('[API /contact] Route initialized. Admin email:', ADMIN_EMAIL);
@@ -230,6 +229,12 @@ function buildUserEmail(name: string, formType: string): string {
 // POST Handler — main entry point for all form submissions
 // ============================================================
 export async function POST(request: NextRequest) {
+  if (!resend) {
+    return NextResponse.json(
+      { error: 'Email delivery is unavailable in this preview.' },
+      { status: 503 }
+    );
+  }
   try {
     // ── 1. Parse the request body ──
     let body: Record<string, unknown>;

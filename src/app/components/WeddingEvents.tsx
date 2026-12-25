@@ -1,4 +1,5 @@
 'use client';
+import LazyBackground from './LazyBackground';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
@@ -105,9 +106,8 @@ function GalleryCard({ item, index }: { item: typeof gallery[0]; index: number }
         >
             <Link href={`/weddings#gallery-${index}`} style={{ display: 'block', width: '100%', height: '100%', textDecoration: 'none', position: 'relative' }}>
                 {/* Photo */}
-                <div style={{
+                <LazyBackground src={item.src} style={{
                     position: 'absolute', inset: 0,
-                    backgroundImage: `url(${item.src})`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     transition: 'transform 0.7s cubic-bezier(0.23,1,0.32,1)',
@@ -311,11 +311,22 @@ export default function WeddingEvents() {
             el.scrollLeft = pos;
             frame = requestAnimationFrame(tick);
         };
-        frame = requestAnimationFrame(tick);
-        const stop = () => cancelAnimationFrame(frame);
+        const observer = new IntersectionObserver(([entry]) => {
+            cancelAnimationFrame(frame);
+            if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+        });
+        observer.observe(el);
+        const stop = () => {
+            observer.disconnect();
+            cancelAnimationFrame(frame);
+        };
         el.addEventListener('mouseenter', stop);
         el.addEventListener('touchstart', stop, { passive: true });
-        return () => { cancelAnimationFrame(frame); el.removeEventListener('mouseenter', stop); };
+        return () => {
+            stop();
+            el.removeEventListener('mouseenter', stop);
+            el.removeEventListener('touchstart', stop);
+        };
     }, []);
 
     /* counter */
@@ -373,9 +384,8 @@ export default function WeddingEvents() {
                 }}
             >
                 {/* Background photo with mouse parallax */}
-                <div style={{
+                <LazyBackground src="/assets/wedding-new-2.webp" style={{
                     position: 'absolute', inset: '-8%',
-                    backgroundImage: 'url(/assets/wedding-new-2.webp)',
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     transform: `translate(${(mousePos.x - 0.5) * -18}px, ${(mousePos.y - 0.5) * -12}px)`,

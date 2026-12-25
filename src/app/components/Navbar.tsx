@@ -545,6 +545,7 @@ export default function Navbar() {
                                     return (
                                         <Link key={label}
                                             href={href}
+                                            prefetch={href === '/about' ? false : null}
                                             style={{
                                                 ...baseLinkStyle,
                                                 color: isActive ? linkHoverC : linkColor,
@@ -763,6 +764,7 @@ export default function Navbar() {
                             <div key={label} style={{ borderBottom: '1px solid rgba(0,0,0,0.07)' }}>
                                 <Link
                                     href={href}
+                                    prefetch={href === '/about' ? false : null}
                                     onClick={() => setMobileOpen(false)}
                                     style={{
                                         display: 'flex', alignItems: 'center', justifyContent: 'space-between',

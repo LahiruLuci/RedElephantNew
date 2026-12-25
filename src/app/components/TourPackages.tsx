@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { packages as tourPackages } from '../data/packages';
 
@@ -134,8 +135,12 @@ function PackageCard({ pkg, delay }: { pkg: typeof packages[0]; delay: number })
             >
                 {/* Photo */}
                 <div style={{ position: 'relative', height: '230px', overflow: 'hidden', flexShrink: 0 }}>
-                    <img
+                    <Image
                         src={pkg.image}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px"
+                        quality={90}
                         alt={`${pkg.title} - ${pkg.duration} Sri Lanka Tour Package`}
                         style={{
                             position: 'absolute', inset: 0,
