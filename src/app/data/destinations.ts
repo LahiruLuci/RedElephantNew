@@ -632,7 +632,7 @@ export const destinations: Record<string, DestinationData> = {
             '/assets/wild-life/udawalawe-national-park.webp'
         ],
         tagline: 'Elephant Paradise',
-        description: 'With a landscape of open plains and scrub jungle resembling the African savannah, Udawalawe guarantees incredible elephant sightings year-round along with fantastic birdlife.',
+        description: 'With a landscape of open plains and scrub jungle resembling the African savannah, Udawalawe offers year-round opportunities to look for elephants along with fantastic birdlife.',
         stats: {
             bestTime: 'Year Round',
             elevation: '60 m',
@@ -647,7 +647,7 @@ export const destinations: Record<string, DestinationData> = {
             { title: 'Calf Milk Feeding', desc: 'Watch from a distance as orphaned elephant calves eagerly rush down for their scheduled milk feeding at the Transit Home.' }
         ],
         storyDescription: [
-            'Udawalawe National Park is a massive expanse of open plains and scrub jungle that strongly resembles the African savannah. It is an absolute paradise for spotting wild elephants, guaranteeing incredible sightings of large, roaming herds year-round.',
+            'Udawalawe National Park is a massive expanse of open plains and scrub jungle that strongly resembles the African savannah. Look for elephants crossing the grasslands or gathering near water. Herd sizes and sightings vary.',
             'The park is at the forefront of ethical wildlife conservation, closely tied to the Elephant Transit Home, which rehabilitates orphaned calves before releasing them back into the wild. Cruising these expansive plains provides an uplifting and unforgettable encounter with nature.'
         ],
         cultural_insights: [

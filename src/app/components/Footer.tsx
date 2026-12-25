@@ -24,7 +24,6 @@ const footerLinks = {
         { label: 'About Us', href: '/about' },
         { label: 'Our Team', href: '/about' },
         { label: 'Sustainability', href: '/about' },
-        { label: 'Awards', href: '/about' },
         { label: 'Blog & Insights', href: '/#travel-blog' },
     ],
     'Support': [
@@ -102,7 +101,7 @@ export default function Footer() {
                             maxWidth: '320px',
                         }}>
                             Sri Lanka's premier travel specialist, crafting extraordinary journeys since 2009.
-                            Award-winning tours, luxury experiences, and memories that last a lifetime.
+                            Private tours with a driver, planned around your dates and interests.
                         </p>
 
                         {/* CONTACT INFO */}

@@ -57,8 +57,6 @@ export interface Itinerary {
     label: string
     price: number
     priceLabel: string
-    rating: number
-    reviews: number
   }
   priceNote?: string
   relatedTours: ItineraryLink[]
@@ -193,8 +191,8 @@ const fourteenDays: ItineraryDay[] = [
     location: 'Ella Mountain',
     activity: 'Leisure & Vistas',
   },
-  // Day 8: extra Ella day — Highland Retreat day 5, verbatim.
-  toDay(highland.itinerary[4]),
+  // Use the Ella activities from Highland Retreat with this route’s day number.
+  { ...toDay(highland.itinerary[4]), day: 8 },
   {
     day: 9,
     title: 'Yala Safari Glamping',
@@ -384,8 +382,6 @@ export const itineraries: Record<string, Itinerary> = {
       label: 'Highland Retreat',
       price: highland.price,
       priceLabel: highland.priceLabel,
-      rating: highland.rating,
-      reviews: highland.reviews,
     },
     relatedTours: [
       { label: 'Highland Retreat — 7 Days', href: '/tours/highland-retreat' },
@@ -413,7 +409,7 @@ export const itineraries: Record<string, Itinerary> = {
     // days; the 10-vs-14 comparison is honest about the tighter pace.
     intro:
       'Spend ten days exploring Sri Lanka with a private driver. Start in Negombo, visit Anuradhapura and Polonnaruwa, climb Sigiriya and head through Kandy to the tea hills of Hatton. After a Yala safari, follow the coast to Galle and Mirissa.\n\nThis route changes hotels every night. For a slower pace or time in Ella, compare the 14-day trip. If you want to go whale watching on day ten, share your flight time when you ask for a quote so we can check the airport transfer.',
-    route: 'Negombo → Anuradhapura → Dambulla → Polonnaruwa → Kandy → Hatton → Yala → Galle → Mirissa',
+    route: 'Negombo → Anuradhapura → Dambulla → Sigiriya → Polonnaruwa → Kandy → Hatton → Yala → Galle → Mirissa',
     bestTime: cultural.bestTime,
     departures: cultural.departures,
     // Cultural Classic days 1–8 verbatim. Its day 9 was a departure day

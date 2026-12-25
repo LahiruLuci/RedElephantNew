@@ -28,32 +28,32 @@ const tourSeo: Record<string, { title: string; description: string }> = {
   'cultural-classic': {
     title: 'Sri Lanka Cultural Tour — 9 Days',
     description:
-      'Take a 9-day Sri Lanka cultural tour with a private driver — Sigiriya, Kandy, Dambulla and Yala. Rated 4.9 by 312 travellers. Plan your trip with Red Elephant.',
+      'Take a 9-day Sri Lanka cultural tour with a private driver — Dambulla, Sigiriya, Kandy and Yala. Plan your trip with Red Elephant.',
   },
   'coastal-escape': {
     title: 'Sri Lanka Beach Holiday Package — 5 Days',
     description:
-      'A 5-day Sri Lanka beach holiday package with whale watching in Mirissa, snorkelling in Hikkaduwa and Galle Fort. Rated 4.8. Book your coastal escape today.',
+      'A 5-day Sri Lanka beach holiday package with whale watching in Mirissa, snorkelling in Hikkaduwa and Galle Fort. Book your coastal escape today.',
   },
   'wildlife-safari': {
     title: 'Yala Leopard Safari Tour Sri Lanka — 8 Days',
     description:
-      'An 8-day Yala leopard safari tour in Sri Lanka with Wilpattu, Minneriya and Udawalawe. Rated 4.9 by 215 travellers. Book your private safari with us.',
+      'Explore Wilpattu, Minneriya, Gal Oya, Udawalawe and Yala on an 8-day Sri Lanka wildlife safari with a final morning in Mirissa.',
   },
   'highland-retreat': {
     title: 'Sri Lanka Hill Country Tour — 7 Days',
     description:
-      'A 7-day Sri Lanka hill country tour by train from Kandy to Ella, with tea estates and Horton Plains. Rated 4.8. Plan your scenic rail journey today.',
+      'A 7-day Sri Lanka hill country tour from Kandy via Nuwara Eliya and Horton Plains, with a train ride to Ella. Plan your scenic rail journey today.',
   },
   'adventure-rush': {
     title: 'Sri Lanka Adventure Tour — 8 Days',
     description:
-      'An 8-day Sri Lanka adventure tour — white-water rafting in Kitulgala, climbing in Ella and surfing in Weligama. Rated 4.9. Book your adrenaline trip.',
+      'An 8-day Sri Lanka adventure tour — white-water rafting in Kitulgala, climbing in Ella and surfing in Weligama. Book your adrenaline trip.',
   },
   'honeymoon-bliss': {
     title: 'Sri Lanka Honeymoon Package — 12 Days',
     description:
-      'A 12-day Sri Lanka honeymoon package with private villas, tea-country romance and a Yala safari. Rated 5.0 by 142 couples. Plan your honeymoon with us.',
+      'A 12-day Sri Lanka honeymoon package with private villas, tea-country romance and a Yala safari. Plan your honeymoon with us.',
   },
 }
 
@@ -107,7 +107,7 @@ export default async function TourDetailPage({ params }: Props) {
   const seo = tourSeo[pkg.id] ?? { title: pkg.title, description: pkg.tagline }
 
   // TouristTrip schema. Every field comes from src/app/data/packages.ts:
-  // price / priceLabel, rating, reviews, duration and the day-by-day itinerary.
+  // price / priceLabel, duration and the day-by-day itinerary.
   const tourJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
@@ -127,12 +127,6 @@ export default async function TourDetailPage({ params }: Props) {
       description: pkg.priceLabel,
       availability: 'https://schema.org/InStock',
       url: `${siteUrl}/tours/${pkg.id}`,
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: pkg.rating,
-      reviewCount: pkg.reviews,
-      bestRating: 5,
     },
     itinerary: {
       '@type': 'ItemList',

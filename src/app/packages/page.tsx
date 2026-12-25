@@ -46,14 +46,14 @@ const PANELS = [
 ];
 
 /* ── Signature tours (approved design order/routes/photos;
-      names, days and ratings come from src/app/data/packages.ts) ── */
+      names, days and route stops come from src/app/data/packages.ts) ── */
 const TOUR_CARDS = [
-  { id: 'cultural-classic', route: ['Negombo', 'Sigiriya', 'Dambulla', 'Kandy'], img: '/assets/culture-package/sigiriya.webp', alt: 'Sigiriya rock fortress, Sri Lanka' },
-  { id: 'coastal-escape', route: ['Negombo', 'Hikkaduwa', 'Galle', 'Mirissa'], img: '/assets/hikkaduwa-beach-1.webp', alt: 'Hikkaduwa beach, Sri Lanka' },
-  { id: 'wildlife-safari', route: ['Sigiriya', 'Kandy', 'Yala'], img: '/assets/yala-national-park-1.webp', alt: 'Yala National Park, Sri Lanka' },
-  { id: 'highland-retreat', route: ['Kandy', 'Nuwara Eliya', 'Ella'], img: '/assets/travel-in-Sri-Lanka.webp', alt: 'Nine Arch Bridge in Ella, Sri Lanka' },
-  { id: 'adventure-rush', route: ['Kitulgala', 'Ella', 'Yala'], img: '/assets/kitulgala-1.webp', alt: 'Kitulgala adventure activities, Sri Lanka' },
-  { id: 'honeymoon-bliss', route: ['Sigiriya', 'Kandy', 'Ella', 'Mirissa'], img: '/assets/honeymoon-in-beach.webp', alt: 'Couple on a Sri Lanka beach at sunset' },
+  { id: 'cultural-classic', img: '/assets/culture-package/sigiriya.webp', alt: 'Sigiriya rock fortress, Sri Lanka' },
+  { id: 'coastal-escape', img: '/assets/hikkaduwa-beach-1.webp', alt: 'Hikkaduwa beach, Sri Lanka' },
+  { id: 'wildlife-safari', img: '/assets/yala-national-park-1.webp', alt: 'Yala National Park, Sri Lanka' },
+  { id: 'highland-retreat', img: '/assets/travel-in-Sri-Lanka.webp', alt: 'Nine Arch Bridge in Ella, Sri Lanka' },
+  { id: 'adventure-rush', img: '/assets/kitulgala-1.webp', alt: 'Kitulgala adventure activities, Sri Lanka' },
+  { id: 'honeymoon-bliss', img: '/assets/honeymoon-in-beach.webp', alt: 'Couple on a Sri Lanka beach at sunset' },
 ];
 
 const TRUST = [
@@ -160,9 +160,6 @@ const CSS = `
   .cyd-card-pill { position:absolute; top:14px; left:14px; z-index:2; background:rgba(10,10,15,.72); backdrop-filter:blur(6px); color:#C9A96E; font-family:var(--font-body); font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; pointer-events:none; }
   .cyd-card-body { position:relative; z-index:2; padding:18px; display:flex; flex-direction:column; gap:8px; flex:1; pointer-events:none; }
   .cyd-card-body a { pointer-events:auto; }
-  .cyd-stars { font-family:var(--font-body); font-size:13px; color:#241d16; }
-  .cyd-stars .cyd-star-glyphs { color:#b98a1e; letter-spacing:2px; margin-right:6px; }
-  .cyd-stars strong { font-weight:800; }
   .cyd-card-name { font-family:var(--font-heading); font-weight:700; font-size:26px; line-height:1.05; color:#241d16; margin:0; }
   .cyd-card-route { font-family:var(--font-body); font-size:12.5px; font-weight:600; line-height:1.7; color:#6f6252; margin:0; }
   .cyd-card-foot { margin-top:auto; padding-top:12px; border-top:1px solid #EFE7DA; display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -408,12 +405,13 @@ export default function PackagesPage() {
                     <span className="cyd-card-pill">{tour.days} days</span>
                   </div>
                   <div className="cyd-card-body">
-                    <div className="cyd-stars">
-                      <span className="cyd-star-glyphs" aria-hidden="true">★★★★★</span>
-                      <strong>{tour.rating.toFixed(1)}</strong>
-                    </div>
                     <h3 className="cyd-card-name">{tour.title}</h3>
-                    <RouteLine stops={card.route} className="cyd-card-route" />
+                    <RouteLine
+                      stops={(tour.mapPoints ?? [])
+                        .filter(point => point.id !== 'airport' && point.id !== 'colombo')
+                        .map(point => point.name)}
+                      className="cyd-card-route"
+                    />
                     <div className="cyd-card-foot">
                       <div>
                         <div className="cyd-price-small">Private tour</div>

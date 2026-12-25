@@ -558,7 +558,7 @@ export default function WeddingEvents() {
                         animation: 'wdFloat 6s ease-in-out infinite',
                         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px',
                     }}>
-                        <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem', fontWeight: 800, color: gold, lineHeight: 1 }}>20+</div>
+                        <div style={{ fontFamily: 'var(--font-heading)', fontSize: '2.2rem', fontWeight: 800, color: gold, lineHeight: 1 }}>Island</div>
                         <div style={{ fontFamily: 'var(--font-accent)', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>Celebrations</div>
                         <div style={{ fontFamily: 'var(--font-accent)', fontSize: '0.68rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: `${gold}99` }}>crafted with love</div>
                     </div>
@@ -666,7 +666,7 @@ export default function WeddingEvents() {
                             fontSize: '1rem', color: muted,
                             lineHeight: 1.7, maxWidth: '440px', margin: '0 auto',
                         }}>
-                            Your dream celebration is our obsession. Our expert team has been creating magical weddings and events across Sri Lanka for over 20 years.
+                            Tell us your guest count, preferred setting and dates. Our team can help plan your celebration in Sri Lanka.
                         </p>
                     </div>
 
@@ -825,10 +825,10 @@ export default function WeddingEvents() {
                     gap: '40px',
                 }}>
                     {[
-                        { value: '20+', label: 'Weddings Celebrated' },
-                        { value: '12', label: 'Years of Excellence' },
-                        { value: '20+', label: 'Iconic Venues' },
-                        { value: '100%', label: 'Bespoke & Tailored' },
+                        { value: 'Venue', label: 'Setting & location' },
+                        { value: 'Guests', label: 'Group size' },
+                        { value: 'Dates', label: 'Travel plans' },
+                        { value: 'Style', label: 'Ceremony details' },
                     ].map((s, i) => (
                         <div key={s.label} style={{
                             textAlign: 'center',

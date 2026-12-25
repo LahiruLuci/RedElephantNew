@@ -12,8 +12,6 @@ const destinations = [
         duration: '3-5 Days',
         description: 'Undulating emerald hills blanketed in tea, misty mornings, and the charm of a cool highland escape.',
         featured: true,
-        rating: 4.9,
-        reviews: 248,
     },
     {
         id: 'cultural-triangle',
@@ -24,8 +22,6 @@ const destinations = [
         duration: '4-6 Days',
         description: 'Ancient kingdoms, colossal dagobas and sacred cave temples that have withstood millennia.',
         featured: false,
-        rating: 4.8,
-        reviews: 312,
     },
     {
         id: 'sun-sand',
@@ -36,8 +32,6 @@ const destinations = [
         duration: '4-7 Days',
         description: 'Pristine golden shores, warm turquoise waters and world-class surfing destinations.',
         featured: false,
-        rating: 4.9,
-        reviews: 195,
     },
     {
         id: 'wildlife',
@@ -48,8 +42,6 @@ const destinations = [
         duration: '2-3 Days',
         description: 'Encounter elusive leopards, herds of wild elephants and stunning bird-life in their natural habitat.',
         featured: false,
-        rating: 4.7,
-        reviews: 178,
     },
     {
         id: 'colombo',
@@ -60,8 +52,6 @@ const destinations = [
         duration: '1-2 Days',
         description: 'A vibrant cosmopolitan city where colonial history meets contemporary culture and cuisine.',
         featured: false,
-        rating: 4.6,
-        reviews: 134,
     },
     {
         id: 'galle',
@@ -72,8 +62,6 @@ const destinations = [
         duration: '1-2 Days',
         description: 'A 16th-century Dutch colonial fortress by the sea — boutique hotels, galleries and magical sunsets.',
         featured: false,
-        rating: 4.8,
-        reviews: 267,
     },
 ];
 
@@ -164,28 +152,6 @@ function DestinationCard({ dest, index }: { dest: typeof destinations[0]; index:
                 )}
             </div>
 
-            {/* RATING CHIP */}
-            <div style={{
-                position: 'absolute',
-                top: '16px',
-                right: '16px',
-                zIndex: 3,
-                background: 'rgba(0,0,0,0.5)',
-                backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                borderRadius: '20px',
-                padding: '4px 10px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                fontFamily: 'var(--font-accent)',
-                fontSize: '0.96rem',
-                color: 'var(--color-gold)',
-                fontWeight: 600,
-            }}>
-                ★ {dest.rating}
-            </div>
-
             {/* CONTENT */}
             <div style={{
                 position: 'absolute',
@@ -273,14 +239,6 @@ function DestinationCard({ dest, index }: { dest: typeof destinations[0]; index:
                             <polyline points="12 6 12 12 16 14" />
                         </svg>
                         {dest.duration}
-                        <span style={{ margin: '0 4px', opacity: 0.4 }}>·</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M23 21v-2a4 4 0 00-3-3.87" />
-                            <path d="M16 3.13a4 4 0 010 7.75" />
-                        </svg>
-                        {dest.reviews} reviews
                     </div>
 
                     <button style={{

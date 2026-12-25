@@ -49,10 +49,10 @@ const features = [
                 <circle cx="16" cy="16" r="2" fill="currentColor" />
             </svg>
         ),
-        number: '20+',
-        label: 'Years of Expertise',
-        title: 'Decades of Mastery',
-        desc: 'Over 20 years crafting unforgettable journeys across Sri Lanka. Our deep local roots mean you experience the island through the eyes of a true insider.',
+        number: '01',
+        label: 'Local planning',
+        title: 'Start in Sri Lanka',
+        desc: 'Plan your route with our team in Kotte. Share your arrival time and we can help you choose a first stop.',
         photo: '/assets/travel-in-Sri-Lanka.webp',
         alt: 'Traveller at the Nine Arch Bridge, Ella',
     },
@@ -63,10 +63,10 @@ const features = [
                 <circle cx="16" cy="13" r="3.5" stroke="currentColor" strokeWidth="1.6" />
             </svg>
         ),
-        number: '200+',
+        number: '02',
         label: 'Destinations',
-        title: 'Island-Wide Reach',
-        desc: 'From misty Ella peaks to golden Mirissa shores — we know every hidden temple, secret beach, and breathtaking viewpoint across Sri Lanka.',
+        title: 'From tea country to the coast',
+        desc: 'Combine a train ride to Ella with a safari in Yala or a beach stay in Mirissa.',
         photo: '/assets/tour-category/ella-mountain-vistas.webp',
         alt: 'Ella mountain vistas, Sri Lanka hill country',
     },
@@ -77,10 +77,10 @@ const features = [
                 <path d="M12 16h8M16 12v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
         ),
-        number: '24/7',
-        label: 'Support',
-        title: 'Always By Your Side',
-        desc: 'Our dedicated team is available around the clock. Whether a last-minute change or a midnight query — we\'re just one call away.',
+        number: '03',
+        label: 'Trip support',
+        title: 'Talk to our team',
+        desc: 'Use WhatsApp or email to discuss your dates and ask about changes to your route.',
         photo: '/assets/tour-category/adventure.webp',
         alt: 'Traveller with a backpack hiking through a green forest in Sri Lanka',
     },
@@ -91,10 +91,10 @@ const features = [
                 <path d="M10 16h12M16 10l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
         ),
-        number: '100%',
-        label: 'Tailored Trips',
-        title: 'Bespoke by Design',
-        desc: 'Every itinerary crafted uniquely for you — your pace, your passions, your budget. No cookie-cutter packages. Just pure personalised travel.',
+        number: '04',
+        label: 'Tailored trips',
+        title: 'Choose your pace',
+        desc: 'Tell us how much time you want for walks, sightseeing and quieter days between drives.',
         photo: '/assets/tour-category/cultural.webp',
         alt: 'Cultural heritage site in Sri Lanka',
     },
@@ -104,10 +104,10 @@ const features = [
                 <path d="M16 4l3.09 6.26L26 11.27l-5 4.87 1.18 6.86L16 19.77l-6.18 3.23L11 16.14 6 11.27l6.91-1.01L16 4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
             </svg>
         ),
-        number: '5★',
-        label: 'Rated by Travellers',
-        title: 'Excellence Recognised',
-        desc: 'Consistently rated 5 stars by travellers from across the globe. Our commitment to quality and warmth speaks through every single review.',
+        number: '05',
+        label: 'Private transport',
+        title: 'Travel with a driver',
+        desc: 'A private vehicle and driver are included on our full tours, from airport pickup to departure.',
         photo: '/assets/new-hero-img.webp',
         alt: 'Luxury retreat in Sri Lanka',
     },
@@ -120,10 +120,10 @@ const features = [
                 <path d="M4 24c2-2 4-1 6 0s4 2 6 0 4-2 6 0" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
             </svg>
         ),
-        number: '3000+',
-        label: 'Happy Travellers',
-        title: 'Trust Built on Joy',
-        desc: 'More than 3,000 happy travellers from 60+ countries — and counting. Their smiles are our greatest achievement and our strongest motivation.',
+        number: '06',
+        label: 'Beach stays',
+        title: 'Choose your coast',
+        desc: 'Share your travel month and whether you prefer surfing, a boat trip or a quiet beach stay.',
         photo: '/assets/mirissa-home-page-hero.webp',
         alt: 'Golden beach in Mirissa, Sri Lanka',
     },
@@ -457,9 +457,9 @@ export default function WhyChooseUs() {
                     }}
                 >
                     {[
-                        { text: 'Award-Winning' },
-                        { text: 'Secure Bookings' },
-                        { text: 'Sustainable Travel' },
+                        { text: 'Private Tours' },
+                        { text: 'Custom Routes' },
+                        { text: 'Local Team' },
                         { text: 'Luxury Options' },
                     ].map(b => (
                         <div key={b.text} style={{

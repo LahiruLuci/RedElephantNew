@@ -40,7 +40,7 @@ const wildlifeData = {
             type: 'National Park',
             tagline: 'Elephant Paradise',
             image: '/assets/wild-life/udawalawe-national-park-1.webp',
-            description: 'With open savannah-like landscapes, Udawalawe guarantees incredible elephant sightings year-round alongside the world-famous Elephant Transit Home.',
+            description: 'With open savannah-like landscapes, Udawalawe offers year-round opportunities to look for elephants alongside the world-famous Elephant Transit Home.',
             bestTime: 'Year Round',
             famousFor: 'Elephant Transit Home',
             highlights: ['Elephant Herds', 'Transit Home', 'Bird Watching'],

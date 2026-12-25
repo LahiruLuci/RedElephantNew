@@ -43,8 +43,6 @@ export interface TourPackage {
     badge: string;
     badgeColor: string;
     accent: string;
-    rating: number;
-    reviews: number;
     overview: string;
     highlights: string[];
     included: string[];
@@ -80,11 +78,9 @@ export const packages: TourPackage[] = [
         nights: 8,
         group: 'Up to 12',
         difficulty: 'Easy – Moderate',
-        badge: 'Best Seller',
+        badge: 'Culture',
         badgeColor: '#C41E3A',
         accent: '#B97C3A',
-        rating: 4.9,
-        reviews: 312,
         overview: `Experience Sri Lanka's greatest hits in one sweeping 9-day loop. From the golden sands of Negombo to the ancient stupas of Anuradhapura, through the painted caves of Dambulla and the medieval ruins of Polonnaruwa, up to the misty hill-country tea trails of Hatton, then down into the wild heart of Yala National Park, and finally along the palm-fringed southern coast to the colonial charm of Galle Fort. Every landscape, every flavour, every era — captured in a single journey.`,
         highlights: [
             'Golden-hour beach walk in Negombo',
@@ -199,13 +195,14 @@ export const packages: TourPackage[] = [
             { id: 'negombo', name: 'Negombo', type: 'Beach Town', cx: 20, cy: 89, description: 'Golden beaches, Dutch canals & the freshest seafood on the west coast.', image: '/assets/negombo-1.webp' },
             { id: 'anuradhapura', name: 'Anuradhapura', type: 'Sacred City', cx: 38, cy: 54, description: "Sri Lanka's first ancient capital — sacred Buddhist city dating to 4th century BC.", image: '/assets/anuradhapura/ruwanweliseya-anuradhapura-gallery-1.webp' },
             { id: 'dambulla', name: 'Dambulla', type: 'Cave Temple', cx: 46, cy: 69, description: '153 Buddha statues and vivid frescoes in five sacred caves.', image: '/assets/dambulla/dambulla-1.webp' },
+            { id: 'sigiriya', name: 'Sigiriya', type: 'Rock Fortress', cx: 44, cy: 68, description: 'Climb the rock fortress before continuing to Polonnaruwa.', image: '/assets/culture-package/sigiriya.webp' },
             { id: 'polonnaruwa', name: 'Polonnaruwa', type: 'Ancient City', cx: 57, cy: 66, description: "11th-century medieval capital with perfectly preserved ruins.", image: '/assets/pollonnaruwa/galviharaya-polonnaruwa.webp' },
             { id: 'kandy', name: 'Kandy', type: 'Royal Capital', cx: 45, cy: 87, description: 'Last royal capital & home of the Sacred Tooth Relic.', image: '/assets/kandy/kandy-1.webp' },
             { id: 'hatton', name: 'Hatton', type: 'Hill Country', cx: 44, cy: 100, description: "Tea trails, World's End & misty highland beauty.", image: '/assets/hatton/hatton-1.webp' },
             { id: 'yala', name: 'Yala', type: 'National Park', cx: 70, cy: 120, description: "Highest leopard density in the world — elephants, bears & exotic birdlife.", image: '/assets/tour-package-images/Yala-Luxury-Safari-Glamping.webp' },
             { id: 'galle', name: 'Galle', type: 'Colonial Fort', cx: 32, cy: 127, description: '400-year-old Dutch fort — UNESCO gem on the southern coast.', image: '/assets/galle-1.webp' },
         ],
-        mapRoutePoints: '21,90 20,89 38,54 46,69 57,66 45,87 44,100 70,120 32,127 21,90',
+        mapRoutePoints: '21,90 20,89 38,54 46,69 44,68 57,66 45,87 44,100 70,120 32,127 21,90',
         faq: [
             { question: 'Can I climb Sigiriya if I have a fear of heights?', answer: 'The climb involves some exposed sections but there are safety railings throughout. Many people with mild vertigo complete it fine. We can arrange a guide to assist you at every step.' },
             { question: 'Is this tour suitable for children?', answer: 'Yes! The Cultural Classic is ideal for families. The Sigiriya climb is the most strenuous activity — children 7 and above typically manage it well with encouragement.' },
@@ -235,19 +232,17 @@ export const packages: TourPackage[] = [
         nights: 4,
         group: 'Up to 10',
         difficulty: 'Easy',
-        badge: 'Popular',
+        badge: 'Coast',
         badgeColor: '#2D9CDB',
         accent: '#2D9CDB',
-        rating: 4.8,
-        reviews: 195,
-        overview: `Sri Lanka's southern coastline is one of the Indian Ocean's most captivating stretches — a 200 km arc of palm-fringed beaches, thriving coral reefs, and sleepy fishing villages where time moves to the rhythm of the tides. This 5-day coastal journey takes you snorkelling above Hikkaduwa's rainbow reef, whale-watching off Mirissa (the world's top blue whale spot), exploring the Dutch-colonial ramparts of Galle Fort, and simply surrendering to the languid beauty of Unawatuna's golden crescent. Perfect for couples, families and solo travellers seeking sun, sea and soul.`,
+        overview: `Sri Lanka's southern coastline is one of the Indian Ocean's most captivating stretches — a 200 km arc of palm-fringed beaches, thriving coral reefs, and sleepy fishing villages where time moves to the rhythm of the tides. This 5-day coastal journey takes you snorkelling above Hikkaduwa's rainbow reef, exploring the ramparts of Galle Fort, whale watching off Mirissa, and simply surrendering to the languid beauty of Unawatuna's golden crescent. Perfect for couples, families and solo travellers seeking sun, sea and soul.`,
         highlights: [
             'Snorkelling at Hikkaduwa coral reef',
             'Whale & dolphin watching off Mirissa',
-            'Sunset walk on Galle Fort ramparts',
-            'Sea turtle nesting beach night visit',
-            'Unawatuna golden beach sunset',
-            'Fresh-catch seafood BBQ dinner',
+            'Guided walk along Galle Fort ramparts',
+            'Sunset on Mirissa Beach',
+            'Beach afternoon in Unawatuna',
+            'Seafood dinner on the coast',
         ],
         included: [
             'Private vehicle & driver throughout',
@@ -292,8 +287,8 @@ export const packages: TourPackage[] = [
             },
             {
                 day: 4, title: 'Whale Watching → Unawatuna',
-                description: "Set sail at dawn on a 3-hour whale watching expedition — Mirissa is the world's premier blue whale site, with sightings almost guaranteed between November and April. Spot blue whales, sperm whales, spinner dolphins and flying fish before taking a short drive to relax on Unawatuna's golden crescent.",
-                highlights: ['Blue whale watching (3h boat trip)', 'Spinner dolphin encounters', 'Unawatuna beach afternoon', 'Fresh seafood dinner'],
+                description: "Weather permitting, leave Mirissa at dawn for a three-hour boat trip. Look for whales and dolphins, then drive to Unawatuna for an afternoon on the beach.",
+                highlights: ['Blue whale watching (3h boat trip)', 'Look for spinner dolphins', 'Unawatuna beach afternoon', 'Fresh seafood dinner'],
                 accommodation: 'The Sun House, Galle (Unawatuna Area)', meals: 'Breakfast, Dinner',
                 image: '/assets/tour-package-images/whale-watching.webp', location: 'Mirissa / Unawatuna',
                 activity: 'Whale Watching Safari',
@@ -315,15 +310,15 @@ export const packages: TourPackage[] = [
             { id: 'colombo', name: 'Colombo / Airport', type: 'Arrival', cx: 21, cy: 90, description: 'Gateway city, your starting point.', image: '/assets/tour-package-images/katunayake-air-port.webp' },
             { id: 'hikkaduwa', name: 'Hikkaduwa', type: 'Snorkelling', cx: 26, cy: 115, description: 'Vibrant coral reef and sea turtle encounters.', image: '/assets/hikkaduwa-beach-1.webp' },
             { id: 'galle', name: 'Galle', type: 'UNESCO Fort', cx: 32, cy: 127, description: 'Best-preserved colonial fortress in Asia.', image: '/assets/galle-1.webp' },
+            { id: 'mirissa', name: 'Mirissa', type: 'Whale Watching', cx: 40, cy: 130, description: "Morning whale watching trips, subject to sea conditions.", image: '/assets/mirissa-1.webp' },
             { id: 'unawatuna', name: 'Unawatuna', type: 'Golden Beach', cx: 34, cy: 128, description: "Sri Lanka's most beautiful cove beach.", image: '/assets/unawatuna-beach-1.webp' },
-            { id: 'mirissa', name: 'Mirissa', type: 'Whale Watching', cx: 40, cy: 130, description: "World's #1 blue whale watching destination.", image: '/assets/mirissa-1.webp' },
         ],
-        mapRoutePoints: '21,90 26,115 32,127 34,128 40,130',
+        mapRoutePoints: '21,90 26,115 32,127 40,130 34,128 21,90',
         faq: [
-            { question: "When is the best time for whale watching off Mirissa?", answer: 'November to April is peak whale-watching season. Blue whale sightings are almost guaranteed from December to March. We offer full refunds or free rescheduling if weather prevents sailing.' },
+            { question: "When is the best time for whale watching off Mirissa?", answer: 'December to March is a good window to look for blue whales off Mirissa. Sightings are never guaranteed. Confirm sailing conditions and cancellation terms for your dates.' },
             { question: 'Can I learn to surf on this tour?', answer: 'Absolutely! We can add a surf lesson at Hikkaduwa or Unawatuna. Instructors are certified and the waves are beginner-friendly along the south coast in season.' },
             { question: 'Is the snorkelling suitable for non-swimmers?', answer: 'Yes — life jackets and basic snorkelling equipment are provided. Our guides stay close to non-swimmers. The Hikkaduwa reef is in a very calm, shallow area.' },
-            { question: 'Are the beach accommodations directly on the beach?', answer: 'Yes. We select boutique properties with direct beach access. You can walk from your room onto the sand within 30 seconds.' },
+            { question: 'Are the beach accommodations directly on the beach?', answer: 'Beach access varies by property. Tell us if direct beach access is important so we can confirm the hotels before you book.' },
         ],
     },
     {
@@ -349,16 +344,14 @@ export const packages: TourPackage[] = [
         badge: 'Premium',
         badgeColor: '#D4842A',
         accent: '#D4842A',
-        rating: 4.9,
-        reviews: 215,
-        overview: `Sri Lanka is one of Asia's great wildlife destinations — a compact island that packs in leopards, elephants, sloth bears, blue whales and 400 species of bird within its borders. This 8-day Ultimate Safari is the most comprehensive wildlife circuit available. You'll track elusive leopards in the dense forests of Wilpattu, witness the greatest elephant gathering on Earth at Minneriya, embark on a unique boat safari in Gal Oya, get up close with herds in Udawalawe, scour Yala's high-density leopard zones, and finally head into the deep ocean off Mirissa to watch blue whales. Guided entirely by our expert naturalist with 15 years of tracking experience.`,
+        overview: `Sri Lanka is one of Asia's great wildlife destinations — a compact island that packs in leopards, elephants, sloth bears, blue whales and 400 species of bird within its borders. The 8-day Ultimate Safari takes you from Wilpattu to the south coast. You'll track elusive leopards in the dense forests of Wilpattu, witness the greatest elephant gathering on Earth at Minneriya, embark on a unique boat safari in Gal Oya, get up close with herds in Udawalawe, scour Yala's high-density leopard zones, and finally head into the deep ocean off Mirissa to watch blue whales. A naturalist accompanies the tour.`,
         highlights: [
             'Leopard & sloth bear tracking in Wilpattu',
             'Minneriya Elephant Gathering (up to 300 elephants)',
             'Exclusive boat safari in Gal Oya National Park',
             'Dawn leopard tracking in Yala National Park',
             'Blue whale watching expedition in Mirissa',
-            'Expert naturalist guide (15 years experience)',
+            'Naturalist guide throughout the tour',
         ],
         included: [
             'All ground transport in 4WD safari jeep & AC van',
@@ -427,17 +420,17 @@ export const packages: TourPackage[] = [
                 activity: 'Intensive Jeep Safari',
             },
             {
-                day: 7, title: 'Yala → Mirissa Whale Watching',
+                day: 7, title: 'Yala → Mirissa Beach',
                 description: 'Leave the jungle behind and hit the southern coast. Settle into Mirissa and spend the afternoon at leisure. Tomorrow morning you trade the land giants for ocean giants on an expedition to find the elusive blue whale.',
                 highlights: ['Morning coastline drive', 'Leisure afternoon on Mirissa Beach', 'Fresh seafood dinner on the sand'],
                 accommodation: 'Paradise Beach Club, Mirissa', meals: 'Breakfast, Dinner',
-                image: '/assets/beach-activities/WhaleDolphinWatching.webp', location: 'Mirissa',
+                image: '/assets/mirissa-home-page-hero.webp', location: 'Mirissa',
                 activity: 'Coastal Relaxation',
             },
             {
-                day: 8, title: 'Blue Whales → Departure',
+                day: 8, title: 'Mirissa Whale Watching → Departure',
                 description: 'Set sail at dawn on a 3-hour expedition. Mirissa is the world\'s premier blue whale site, with frequent sightings of sperm whales and spinner dolphins. After returning ashore, your naturalist transfers you to Colombo Airport, concluding an extraordinary 8 days of wildlife.',
-                highlights: ['Blue whale watching (3h boat trip)', 'Spinner dolphin encounters', 'Colombo airport transfer'],
+                highlights: ['Blue whale watching (3h boat trip)', 'Look for spinner dolphins', 'Colombo airport transfer'],
                 accommodation: 'N/A (departure day)', meals: 'Breakfast',
                 image: '/assets/tour-package-images/blue-whale-watching.webp', location: 'Mirissa / Airport',
                 activity: 'Ocean Expedition & Departure',
@@ -458,7 +451,7 @@ export const packages: TourPackage[] = [
         ],
         mapRoutePoints: '20,88 37,54 50,70 68,85 48,108 64,116 40,130 20,88',
         faq: [
-            { question: 'Is a leopard sighting guaranteed in Yala?', answer: 'No wildlife sighting can be 100% guaranteed — these are wild animals. However, Yala Block 1 has the world\'s highest leopard density and our expert naturalist has 15 years of tracking experience, giving you the best possible odds.' },
+            { question: 'Is a leopard sighting guaranteed in Yala?', answer: 'No. Your naturalist will look for tracks and other signs of leopards, but sightings depend on the animals and conditions that day.' },
             { question: 'What is unique about Gal Oya?', answer: 'It is the only park offering boat safaris in Sri Lanka. It is incredibly remote and peaceful, and seeing wild elephants swim from island to island in the reservoir is a truly rare, world-class experience.' },
             { question: 'What should I bring on safari?', answer: 'Neutral-coloured clothing (khaki, olive, beige), sunscreen, a hat, insect repellent, binoculars, and a camera with a telephoto lens. We provide water and snacks on the jeep.' },
             { question: 'Are the game drives in open or closed vehicles?', answer: 'All land safaris use open-roof 4WD safari jeeps that seat 4–6 comfortably, allowing 360° wildlife viewing and photography without obstructions.' },
@@ -487,14 +480,12 @@ export const packages: TourPackage[] = [
         badge: 'Scenic',
         badgeColor: '#52B788',
         accent: '#52B788',
-        rating: 4.8,
-        reviews: 241,
         overview: `The Sri Lankan highlands form one of the world's most dramatic tea landscapes — a rolling emerald quilt of perfectly manicured bushes draped over ancient peaks. This 7-day highland escape climbs from the sacred city of Kandy, into the colonial hill station of Nuwara Eliya, through the cloud forests of Horton Plains, and finally to the misty mountain village of Ella — culminating in one of the world's most beautiful rail rides.`,
         highlights: [
             "Temple of the Sacred Tooth Relic in Kandy",
             "Private tea factory & premium tea tasting",
             "World's End cliff walk at dawn (Horton Plains)",
-            "Iconic train ride from Nuwara Eliya to Ella",
+            "Scenic train ride from Nanu Oya to Ella",
             "Nine Arch Bridge & Little Adam's Peak",
             "Colonial heritage walk in 'Little England'"
         ],
@@ -615,9 +606,7 @@ export const packages: TourPackage[] = [
         badge: 'Thrilling',
         badgeColor: '#F97316',
         accent: '#F97316',
-        rating: 4.9,
-        reviews: 218,
-        overview: `Sri Lanka is Southeast Asia's undiscovered adventure playground — where Grade 3–4 rapids tear through pristine jungle gorges, where rugged mountain ranges offer genuine technical climbing, and where world-class swells hit palm-fringed breaks. This 8-day adrenaline itinerary combines the rush of Kelani River white-water rafting, arduous trekking in the Knuckles Mountain Range, scaling the exposed faces of Ella Rock, tracking leopards in Yala, and finally riding the famous surfing waves on the southern coast at Weligama — all guided by certified professionals.`,
+        overview: `Sri Lanka offers outdoor adventures across the island — where Grade 3–4 rapids tear through pristine jungle gorges, where rugged mountain ranges offer genuine technical climbing, and where world-class swells hit palm-fringed breaks. This 8-day adrenaline itinerary combines the rush of Kelani River white-water rafting, arduous trekking in the Knuckles Mountain Range, scaling the exposed faces of Ella Rock, tracking leopards in Yala, and finally riding the famous surfing waves on the southern coast at Weligama — all guided by certified professionals.`,
         highlights: [
             'Grade 3–4 white-water rafting in Kitulgala',
             'Full-day trekking in Knuckles Mountain Range',
@@ -716,12 +705,13 @@ export const packages: TourPackage[] = [
         mapPoints: [
             { id: 'colombo', name: 'Colombo', type: 'Arrival', cx: 20, cy: 88, description: 'Gateway and departure point.', image: '/assets/tour-package-images/kitulgala-jungle-camp.webp' },
             { id: 'kitulgala', name: 'Kitulgala', type: 'White Water Rafting', cx: 35, cy: 86, description: 'Grade 3-4 rapids on the wild Kelani River.', image: '/assets/tour-package-images/kitulgala-jungle-camp.webp' },
+            { id: 'kandy', name: 'Kandy', type: 'Overnight stop', cx: 42, cy: 82, description: 'Continue to Kandy after rafting in Kitulgala.', image: '/assets/kandy-asela-perahera.webp' },
             { id: 'knuckles', name: 'Knuckles Range', type: 'Mountain Trekking', cx: 46, cy: 74, description: 'UNESCO cloud forest hiking.', image: '/assets/tour-package-images/The-Knuckles-Forest.webp' },
             { id: 'ella', name: 'Ella', type: 'Rock Climbing', cx: 58, cy: 98, description: 'Technical climbing & epic ziplines.', image: '/assets/tour-package-images/nine-arch-with-train.webp' },
             { id: 'yala', name: 'Yala', type: 'Wildlife Safari', cx: 64, cy: 116, description: 'Leopard tracking in dense jungles.', image: '/assets/tour-package-images/Yala-Luxury-Safari-Glamping.webp' },
             { id: 'weligama', name: 'Weligama', type: 'Ocean Surfing', cx: 37, cy: 130, description: 'World-class surf breaks on the south coast.', image: '/assets/tour-package-images/weligama-surfing.webp' },
         ],
-        mapRoutePoints: '20,88 35,86 46,74 58,98 64,116 37,130 20,88',
+        mapRoutePoints: '20,88 35,86 42,82 46,74 58,98 64,116 37,130 20,88',
         faq: [
             { question: 'Do I need prior rafting or surfing experience?', answer: 'No prior experience is needed for rafting or surfing — our certified guides provide full safety briefings and lessons. For the hiking and rock climbing, a good level of physical fitness is required.' },
             { question: 'What is the minimum age for this adventure tour?', answer: 'Due to the physical nature of white-water rafting and the Knuckles trek, the recommended minimum age for this specific itinerary is 12 years old.' },
@@ -752,9 +742,7 @@ export const packages: TourPackage[] = [
         badge: '✦ Luxury',
         badgeColor: '#F0A0B8',
         accent: '#C4687A',
-        rating: 5.0,
-        reviews: 142,
-        overview: `Sri Lanka is a revelation for honeymooners — an island of extraordinary intimacy. This expanded 12-day bespoke journey weaves together the island's most romantic and exhilarating moments: a sunrise hot air balloon flight over ancient jungles, a private wildlife glamping experience under the stars in Yala, a candlelit catamaran dinner on the Indian Ocean, and an indulgent couples Ayurvedic ritual. Stay in seamlessly luxurious accommodations crafted specifically around the two of you in Sri Lanka's most celebrated romantic hideaways.`,
+        overview: `Sri Lanka is a revelation for honeymooners — an island of extraordinary intimacy. This expanded 12-day bespoke journey weaves together the island's most romantic and exhilarating moments: a sunrise hot air balloon flight over ancient jungles, a private wildlife glamping experience under the stars in Yala, a sunrise catamaran trip and a candlelit beach dinner, and an indulgent couples Ayurvedic ritual. Stay in seamlessly luxurious accommodations crafted specifically around the two of you in Sri Lanka's most celebrated romantic hideaways.`,
         highlights: [
             'Sunrise Hot Air Balloon ride & champagne breakfast',
             'Luxury tented glamping in Yala National Park',
@@ -899,7 +887,7 @@ export const packages: TourPackage[] = [
             { question: 'Can we customise the itinerary completely?', answer: 'Absolutely — this is a fully private bespoke honeymoon. We build the itinerary around your preferences, whether that is extra spa days, a private cooking class, additional nights at a favourite property, or adding a helicopter transfer.' },
             { question: 'What luxury properties are included?', answer: 'We partner exclusively with 5-star properties including Cape Weligama, Aliya Resort Sigiriya, and Earl\'s Regency Kandy. Every property is personally inspected by our team and selected for romance, service, and setting.' },
             { question: 'Do you arrange surprise elements for honeymoons?', answer: "Yes! Simply brief us on your partner's preferences and we'll arrange surprises — rose petal turndown, private beach dinners, personalised gift hampers, or a message in a bottle on arrival. We love romance." },
-            { question: 'Can we extend or shorten the tour duration?', answer: 'Of course. The 12-day itinerary is our most popular luxury honeymoon length, but we also design fully bespoke 7-day, 10-day and 14-day versions. Simply tell us your available dates and we will create something perfect.' },
+            { question: 'Can we extend or shorten the tour duration?', answer: 'Of course. This itinerary takes 12 days. We also design fully bespoke 7-day, 10-day and 14-day versions. Simply tell us your available dates and we will create something perfect.' },
         ],
     },
 ];
