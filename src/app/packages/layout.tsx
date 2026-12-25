@@ -6,7 +6,7 @@ import { siteUrl } from '../site-url';
 // catalogue); the homepage owns "private Sri Lanka tours" (tailor-made).
 const packagesTitle = 'Sri Lanka Tour Packages | 7, 10 & 14 Days';
 const packagesDescription =
-  'Compare Sri Lanka tour packages — six private tours plus 7, 10 and 14-day itineraries with a driver, from culture and safaris to honeymoons and beaches.';
+  'Compare 7, 10 and 14-day Sri Lanka tour packages with a private driver. Explore tea country, Yala safaris and beach stays, then request a quote for your dates.';
 
 export const metadata: Metadata = {
     alternates: { canonical: '/packages' },

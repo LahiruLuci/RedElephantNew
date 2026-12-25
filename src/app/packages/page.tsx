@@ -1,18 +1,5 @@
 'use client';
 
-/* Phase 21: India section added after the six tour cards (Tom approved
-   19 Dec 2026; Search Console shows India is the top country). Existing
-   hero/panels/cards/trust/CTA, metadata and link destinations unchanged.
-   Phase 17: Packages page redesign — Design 1 "Choose Your Days"
-   (approved design space: red-elephant-packages-page-designs, Concept 1).
-   Design only: navigation, footer, metadata (packages/layout.tsx) and all
-   existing link destinations are unchanged. Tour/itinerary buttons keep
-   pointing at the existing /tours/<id>, /itineraries/<id>, /#contact and
-   WhatsApp destinations.
-   Phase 18 small fixes (Tom): itinerary panels and tour cards fully
-   clickable (stretched-link pattern, buttons keep their destinations),
-   hero background photo, card "Enquire" buttons renamed "More Details". */
-
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -26,22 +13,22 @@ const PANELS = [
   {
     days: 7,
     name: 'Highland Retreat Route',
-    route: ['Negombo', 'Kandy', 'Nuwara Eliya', 'Ella'],
+    route: ['Kandy', 'Nuwara Eliya', 'Ella', 'Colombo'],
     href: '/itineraries/7-days',
     img: '/assets/horton-plains-1.webp',
     alt: 'Horton Plains highlands in Sri Lanka',
     badge: null as string | null,
-    waMsg: 'Hi Red Elephant! Please tell me more about your 7-day itinerary.',
+    waMsg: 'Hi Red Elephant! Could you quote the 7-day Sri Lanka itinerary? Travel dates: ___, travellers: ___, preferred hotel type: ___.',
   },
   {
     days: 10,
     name: 'Culture & Coast',
-    route: ['Negombo', 'Sigiriya', 'Kandy', 'Ella', 'Mirissa'],
+    route: ['Negombo', 'Sigiriya', 'Kandy', 'Yala', 'Mirissa'],
     href: '/itineraries/10-days',
     img: '/assets/mirissa-home-page-hero.webp',
     alt: "Mirissa beach on Sri Lanka's south coast",
     badge: 'The Classic Route',
-    waMsg: 'Hi Red Elephant! Please tell me more about your 10-day itinerary.',
+    waMsg: 'Hi Red Elephant! Could you quote the 10-day Sri Lanka itinerary? Travel dates: ___, travellers: ___, preferred hotel type: ___.',
   },
   {
     days: 14,
@@ -54,7 +41,7 @@ const PANELS = [
     img: '/assets/tour-package-images/Yala-Luxury-Safari-Glamping.webp',
     alt: 'Elephants on a Yala safari track, Sri Lanka',
     badge: null as string | null,
-    waMsg: 'Hi Red Elephant! Please tell me more about your 14-day itinerary.',
+    waMsg: 'Hi Red Elephant! Could you quote the 14-day Sri Lanka itinerary? Travel dates: ___, travellers: ___, preferred hotel type: ___.',
   },
 ];
 
@@ -126,6 +113,7 @@ const CSS = `
   .cyd-h1 { margin:0; font-weight:600; }
   .cyd-h1-big { display:block; font-family:var(--font-heading); font-weight:600; font-size:clamp(40px,7.5vw,76px); line-height:1.02; color:#F8F5F0; margin-top:14px; }
   .cyd-h1-big em { font-style:italic; color:#C9A96E; }
+  .cyd-hero-head .cyd-btn { margin-top:16px; }
   .cyd-hero-sub { font-family:var(--font-body); font-size:15px; line-height:1.65; color:#e6dac4; max-width:560px; margin:18px auto 0; }
 
   /* Day panels */
@@ -306,8 +294,11 @@ export default function PackagesPage() {
               </span>
             </h1>
             <p className="cyd-hero-sub">
-              Pick your days — we do the rest. Private vehicle and driver included with every tour. Tap a panel to explore each route.
+              Choose 7 days for tea country and Ella, 10 for ancient cities and a Yala safari, or 14 for both with extra time by the sea. Each tour includes a private vehicle and driver.
             </p>
+            <Link className="cyd-btn cyd-btn-crimson" href="/?package=Custom%20%2F%20Bespoke%20Package#contact">
+              Get a custom quote
+            </Link>
           </div>
 
           <div className="cyd-panels">
@@ -365,7 +356,7 @@ export default function PackagesPage() {
                       More Details
                     </Link>
                     <Link href={p.href} className="cyd-btn cyd-btn-sm cyd-btn-crimson cyd-active-only">
-                      Plan My {p.days} Days
+                      View {p.days}-day route
                     </Link>
                     <a
                       href={waLink(p.waMsg)}
@@ -391,7 +382,7 @@ export default function PackagesPage() {
             <span className="cyd-eyebrow">Or Choose By Mood</span>
             <h2 className="cyd-tours-title">Six signature tours</h2>
             <p className="cyd-tours-sub">
-              Every tour is private and tailor-made. Prices are on request — one WhatsApp message gets you an honest quote.
+              Start with a route you like. Share your dates, group size and hotel preferences for a personalised quote.
             </p>
           </div>
 
@@ -533,7 +524,7 @@ export default function PackagesPage() {
 
           <div className="cyd-india-ctas cyd-reveal">
             <Link href="/#contact" className="cyd-btn cyd-btn-crimson">
-              Plan My Trip
+              Get a quote
             </Link>
             <a
               href={waLink('Hi Red Elephant! I am travelling from India and would like a Sri Lanka tour package quote.')}
@@ -582,7 +573,7 @@ export default function PackagesPage() {
           </p>
           <div className="cyd-cta-btns">
             <Link href="/#contact" className="cyd-btn cyd-btn-crimson">
-              Plan My Trip
+              Get a quote
             </Link>
             <a
               href={waLink('Hi Red Elephant! I have a question about your Sri Lanka tours.')}
@@ -601,7 +592,7 @@ export default function PackagesPage() {
       <div className="cyd-sticky">
         <div className="cyd-sticky-inner">
           <Link href="/#contact" className="cyd-btn cyd-btn-crimson">
-            Plan My Trip
+            Get a quote
           </Link>
           <a
             href={waLink('Hi Red Elephant! I have a question about your Sri Lanka tours.')}
