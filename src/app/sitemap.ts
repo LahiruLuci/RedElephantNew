@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/contact', lastModified: routeReviewDate, changeFrequency: 'monthly', priority: 0.5 },
     { path: '/faq', lastModified: phase1Date },
     { path: '/packages', lastModified: routeReviewDate, changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/family-tours', lastModified: '2026-12-27' },
     { path: '/privacy-policy', lastModified: '2026-05-26' },
     { path: '/site-map', lastModified: initialCommitDate },
     { path: '/terms-and-conditions', lastModified: '2026-03-20' },

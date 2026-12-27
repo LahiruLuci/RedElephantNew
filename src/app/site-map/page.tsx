@@ -20,6 +20,7 @@ const SITE_STRUCTURE = [
             { label: "Home", href: "/" },
             { label: "About Us", href: "/about" },
             { label: "Tour Packages", href: "/packages" },
+            { label: "Sri Lanka Family Tours", href: "/family-tours" },
             { label: "Wellness", href: "/wellness" },
             { label: "Weddings", href: "/weddings" },
             { label: "Contact Us", href: "/contact" }
