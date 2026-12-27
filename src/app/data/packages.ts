@@ -742,14 +742,14 @@ export const packages: TourPackage[] = [
         badge: '✦ Luxury',
         badgeColor: '#F0A0B8',
         accent: '#C4687A',
-        overview: `Sri Lanka is a revelation for honeymooners — an island of extraordinary intimacy. This expanded 12-day bespoke journey weaves together the island's most romantic and exhilarating moments: a sunrise hot air balloon flight over ancient jungles, a private wildlife glamping experience under the stars in Yala, a sunrise catamaran trip and a candlelit beach dinner, and an indulgent couples Ayurvedic ritual. Stay in seamlessly luxurious accommodations crafted specifically around the two of you in Sri Lanka's most celebrated romantic hideaways.`,
+        overview: `Start with a night by the sea in Negombo. After two nights near Sigiriya, travel through Kandy and the tea hills to Ella. There’s a morning to linger over breakfast before a walk to Nine Arch Bridge, then a night under canvas near Yala. Unpack once for the last three nights on the south coast, with time for Galle Fort and a candlelit dinner by the water.`,
         highlights: [
-            'Sunrise Hot Air Balloon ride & champagne breakfast',
-            'Luxury tented glamping in Yala National Park',
-            'Private beach villa with an infinity pool',
+            'Sunrise balloon flight and a champagne breakfast',
+            'A tented lodge near Yala National Park',
+            'Three nights on the south coast',
             'Couples Ayurvedic spa ritual (120 min)',
             'First-class scenic hill country train journey',
-            'Private candlelit dinner on a deserted beach',
+            'Candlelit beach dinner for two',
         ],
         included: [
             'Private luxury vehicle & chauffeur throughout',
@@ -767,14 +767,14 @@ export const packages: TourPackage[] = [
             'International flights',
             'Travel insurance',
             'Additional spa treatments',
-            'Optional helicopter transfers (+$600)',
+            'Optional helicopter transfers',
             'Personal shopping & gratuities',
         ],
         itinerary: [
             {
                 day: 1, title: 'Arrival → Negombo Coastal Welcome',
-                description: 'Your private chauffeur awaits with a personalised welcome board. Transfer to your Negombo beachside villa where a bottle of Laurent-Perrier Rosé Champagne greets you. Enjoy a spectacular sunset dinner at the water\'s edge.',
-                highlights: ['Private airport welcome', 'Champagne villa arrival', 'Sunset dinner on beach terrace'],
+                description: 'Your private chauffeur awaits with a personalised welcome board. Settle into your beachside hotel in Negombo before a sunset dinner at the water\'s edge.',
+                highlights: ['Private airport welcome', 'Beachside hotel arrival', 'Sunset dinner on beach terrace'],
                 accommodation: 'Jetwing Blue, Negombo', meals: 'Dinner',
                 image: '/assets/negombo-1.webp', location: 'Negombo',
                 activity: 'Arrival & Relaxation'
@@ -813,7 +813,7 @@ export const packages: TourPackage[] = [
             },
             {
                 day: 6, title: 'Scenic Train to Ella',
-                description: 'Board Sri Lanka\'s most famous train in a first-class reserved carriage. Watch the world transform from tropical lowland to misty mountain passes. A pre-packed picnic hamper and wine make the journey uniquely yours.',
+                description: 'Board Sri Lanka\'s most famous train in a first-class reserved carriage. Look out for hillside tea gardens and misty mountain passes. A pre-packed picnic hamper and wine make the journey uniquely yours.',
                 highlights: ['First-class reserved train carriage', 'Private picnic hamper & wine', 'Ella mountain arrival'],
                 accommodation: '98 Acres Resort & Spa', meals: 'Breakfast, Picnic Lunch',
                 image: '/assets/tour-package-images/nine-arch-with-train.webp', location: 'Ella',
@@ -844,8 +844,8 @@ export const packages: TourPackage[] = [
                 activity: 'Coast Arrival'
             },
             {
-                day: 10, title: 'Private Catamaran & Whales',
-                description: 'A private two-person sunrise catamaran sail to watch majestic blue whales in the deep Indian Ocean. Return for a champagne lunch and a full-body Ayurvedic couple\'s ritual under a palm-thatch pavilion.',
+                day: 10, title: 'Whale watching from Mirissa',
+                description: 'Weather permitting, you can request a private sunrise catamaran trip to look for whales. Return for a champagne lunch and a full-body Ayurvedic couple\'s ritual under a palm-thatch pavilion.',
                 highlights: ['Private catamaran whale watching', 'Couples Ayurvedic ritual', 'Beachside champagne lunch'],
                 accommodation: 'Cape Weligama (Private Villa)', meals: 'Breakfast, Lunch',
                 image: '/assets/tour-package-images/whale-watching.webp', location: 'Indian Ocean',
@@ -853,7 +853,7 @@ export const packages: TourPackage[] = [
             },
             {
                 day: 11, title: 'Galle Fort → Candlelit Finale',
-                description: 'Stroll the 17th-century ramparts of Galle Fort hand-in-hand, stopping at boutique jewellers and French-pastry cafés. Return to your villa for the ultimate finale: a private multi-course candlelit dinner arranged directly on the beach.',
+                description: 'Stroll the 17th-century ramparts of Galle Fort hand-in-hand, stopping at boutique jewellers and French-pastry cafés. Return to your villa for the ultimate finale: a candlelit dinner by the sea.',
                 highlights: ['Galle Fort romantic walk', 'Boutique shopping', 'Farewell candlelit beach dinner'],
                 accommodation: 'Cape Weligama (Private Villa)', meals: 'Breakfast, Dinner',
                 image: '/assets/honeymoon-in-beach.webp', location: 'Galle Fort & Beach',
@@ -862,7 +862,7 @@ export const packages: TourPackage[] = [
             {
                 day: 12, title: 'Farewell → Departure',
                 description: 'A final breakfast in bed overlooking the ocean before your private chauffeur transfers you to Colombo airport via the expressway. Leave with twelve days of extraordinary memories.',
-                highlights: ['Breakfast in bed', 'Private chauffeur airport transfer', 'Complimentary anniversary gift'],
+                highlights: ['Breakfast in bed', 'Private chauffeur airport transfer', 'Departure from Colombo airport'],
                 accommodation: 'N/A (departure day)', meals: 'Breakfast',
                 image: '/assets/tour-package-images/katunayake-air-port.webp', location: 'Airport',
                 activity: 'Departure'
@@ -873,21 +873,23 @@ export const packages: TourPackage[] = [
         startLocation: 'Colombo Airport (CMB)',
         endLocation: 'Colombo Airport (CMB)',
         mapPoints: [
-            { id: 'negombo', name: 'Negombo', type: 'Romantic Arrival', cx: 20, cy: 89, description: 'Champagne welcome at a beachside luxury villa.', image: '/assets/negombo-1.webp' },
+            { id: 'negombo', name: 'Negombo', type: 'Romantic Arrival', cx: 20, cy: 89, description: 'A first evening by the sea.', image: '/assets/negombo-1.webp' },
             { id: 'sigiriya', name: 'Sigiriya', type: 'Hot Air Balloon', cx: 44, cy: 68, description: 'Sunrise balloon flight over ancient jungles.', image: '/assets/culture-package/sigiriya.webp' },
             { id: 'kandy', name: 'Kandy', type: 'Temple & Romance', cx: 45, cy: 87, description: 'Lakeside dinners and candlelit temple rituals.', image: '/assets/kandy/kandy-1.webp' },
-            { id: 'nuwaraeliya', name: 'Nuwara Eliya', type: 'Tea Country', cx: 46, cy: 90, description: 'High tea and misty emerald plantations.', image: '/assets/tea-plantation-1.webp' },
+            { id: 'nuwaraeliya', name: 'Nuwara Eliya', type: 'Tea Country', cx: 46, cy: 90, description: 'High tea and misty emerald plantations.', image: '/assets/tour-package-images/nuwara-eliya.webp' },
             { id: 'ella', name: 'Ella', type: 'Highland Train', cx: 58, cy: 98, description: 'First-class carriage through the tea highlands.', image: '/assets/tour-package-images/nine-arch-with-train.webp' },
-            { id: 'yala', name: 'Yala', type: 'Safari Glamping', cx: 70, cy: 120, description: 'Luxury tented bush camps and leopards.', image: '/assets/tour-package-images/Yala-Luxury-Safari-Glamping.webp' },
-            { id: 'mirissa', name: 'Mirissa', type: 'Private Villa', cx: 40, cy: 130, description: 'Indian Ocean terrace villa and whale watching.', image: '/assets/sunandsand/mirissa-sri-lanka-gallery-1.webp' },
+            { id: 'yala', name: 'Yala', type: 'Safari Glamping', cx: 70, cy: 120, description: 'A tented lodge and an evening jeep safari.', image: '/assets/tour-package-images/Yala-Luxury-Safari-Glamping.webp' },
+            { id: 'mirissa', name: 'Mirissa', type: 'South coast', cx: 40, cy: 130, description: 'Indian Ocean terrace villa and whale watching.', image: '/assets/sunandsand/mirissa-sri-lanka-gallery-1.webp' },
             { id: 'galle', name: 'Galle Fort', type: 'Heritage Walk', cx: 32, cy: 127, description: 'Cobblestone streets and colonial boutique cafes.', image: '/assets/honeymoon-in-beach.webp' },
         ],
         mapRoutePoints: '20,89 44,68 45,87 46,90 58,98 70,120 40,130 32,127 20,89',
         faq: [
-            { question: 'Can we customise the itinerary completely?', answer: 'Absolutely — this is a fully private bespoke honeymoon. We build the itinerary around your preferences, whether that is extra spa days, a private cooking class, additional nights at a favourite property, or adding a helicopter transfer.' },
-            { question: 'What luxury properties are included?', answer: 'We partner exclusively with 5-star properties including Cape Weligama, Aliya Resort Sigiriya, and Earl\'s Regency Kandy. Every property is personally inspected by our team and selected for romance, service, and setting.' },
-            { question: 'Do you arrange surprise elements for honeymoons?', answer: "Yes! Simply brief us on your partner's preferences and we'll arrange surprises — rose petal turndown, private beach dinners, personalised gift hampers, or a message in a bottle on arrival. We love romance." },
-            { question: 'Can we extend or shorten the tour duration?', answer: 'Of course. This itinerary takes 12 days. We also design fully bespoke 7-day, 10-day and 14-day versions. Simply tell us your available dates and we will create something perfect.' },
+            { question: "How much does the honeymoon cost for two?", answer: "Prices are quoted per couple. Share your travel dates, preferred room type and budget for both of you. Ask for an itemised quote covering hotels, transfers, meals and activities before you book." },
+            { question: "Can we spend more time at the beach?", answer: "The standard route ends with three nights on the south coast. Ask us to add a fourth night or shorten the inland route. If you have a week, choose the hills or the safari and leave a few days for the coast." },
+            { question: "Are the hotels and room types guaranteed?", answer: "The day-by-day plan shows suggested stays. Tell us if a particular property, private pool or sea view matters to you. Check the confirmed room category and any alternatives in your written quote." },
+            { question: "What if the balloon flight or boat trip cannot run?", answer: "Both depend on weather and local operating conditions. Ask about alternatives and cancellation terms for your dates before booking. Whale and leopard sightings are never guaranteed." },
+            { question: "Can you arrange a surprise for my partner?", answer: "Tell us your preferred day and budget, and which contact method to use discreetly. We can discuss a private dinner, flowers or a spa appointment and confirm any extra costs first." },
+            { question: "Can we choose our own arrival and departure dates?", answer: "Yes. This is a private tour. Send your flight times so we can plan the first night in Negombo and allow time for the drive from the south coast to Colombo airport on day twelve." },
         ],
     },
 ];
