@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const tourPages: MetadataRoute.Sitemap = packages.map(({ id }) => ({
     url: new URL(`/tours/${id}`, siteUrl).href,
-    lastModified: routeReviewDate,
+    lastModified: id === "honeymoon-bliss" ? "2026-12-27" : routeReviewDate,
     changeFrequency: 'weekly',
     priority: 0.8,
   }))

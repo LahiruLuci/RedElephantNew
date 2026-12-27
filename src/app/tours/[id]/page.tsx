@@ -1,3 +1,4 @@
+import Honeymoon from './Honeymoon'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPackageById, packages } from '../../data/packages'
@@ -51,9 +52,9 @@ const tourSeo: Record<string, { title: string; description: string }> = {
       'An 8-day Sri Lanka adventure tour — white-water rafting in Kitulgala, climbing in Ella and surfing in Weligama. Book your adrenaline trip.',
   },
   'honeymoon-bliss': {
-    title: 'Sri Lanka Honeymoon Package — 12 Days',
+    title: '12-Day Sri Lanka Honeymoon Package for Two',
     description:
-      'A 12-day Sri Lanka honeymoon package with private villas, tea-country romance and a Yala safari. Plan your honeymoon with us.',
+      'Plan a private 12-day Sri Lanka honeymoon with a driver, two nights in Ella, a Yala safari and three nights on the south coast. Get a quote for two.',
   },
 }
 
@@ -64,7 +65,7 @@ const tourPrimaryName: Record<string, string> = {
   'wildlife-safari': 'Yala Leopard Safari Tour Sri Lanka — 8 Days',
   'highland-retreat': 'Sri Lanka Hill Country Tour | Kandy to Ella Train',
   'adventure-rush': 'Sri Lanka Adventure Tour — 8 Days',
-  'honeymoon-bliss': 'Sri Lanka Honeymoon Package — 12 Days',
+  'honeymoon-bliss': '12-Day Sri Lanka Honeymoon Package for Two',
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -120,7 +121,7 @@ export default async function TourDetailPage({ params }: Props) {
       name: 'Red Elephant Travels & Tours',
       url: siteUrl,
     },
-    offers: {
+    offers: pkg.id === 'honeymoon-bliss' ? undefined : {
       '@type': 'Offer',
       price: pkg.price,
       priceCurrency: 'USD',
@@ -155,7 +156,7 @@ export default async function TourDetailPage({ params }: Props) {
     <>
       <SEOStructuredData data={tourJsonLd} />
       <SEOStructuredData data={breadcrumbJsonLd} />
-      <TourDetailClient pkg={pkg} />
+      {pkg.id === 'honeymoon-bliss' ? <Honeymoon pkg={pkg} /> : <TourDetailClient pkg={pkg} />}
     </>
   )
 }
