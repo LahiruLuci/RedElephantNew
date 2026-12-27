@@ -14,10 +14,10 @@ const footerLinks = {
     ],
     'Tour Types': [
         { label: 'Luxury Tours', href: '/packages' },
-        { label: 'Honeymoon Packages', href: '/packages' },
-        { label: 'Adventure Tours', href: '/packages' },
+        { label: 'Honeymoon Packages', href: '/tours/honeymoon-bliss' },
+        { label: 'Adventure Tours', href: '/tours/adventure-rush' },
         { label: 'Group Travel', href: '/packages' },
-        { label: 'Family Packages', href: '/packages' },
+        { label: 'Family Packages', href: '/family-tours' },
         { label: 'Wellness & Spa', href: '/wellness' },
     ],
     'Company': [

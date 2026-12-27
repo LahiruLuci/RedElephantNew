@@ -14,6 +14,7 @@ const PACKAGES = [
     ...packages.map(p => `${p.title} – ${p.days} Days`),
     '10-day Sri Lanka itinerary',
     '14-day Sri Lanka itinerary',
+    'Sri Lanka family tour',
     'Custom / Bespoke Package',
 ];
 

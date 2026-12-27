@@ -505,7 +505,7 @@ export default function PackagesPage() {
               <span className="cyd-india-card-days">Family &amp; Honeymoon</span>
               <h3 className="cyd-india-card-name">Made for your people</h3>
               <p className="cyd-india-card-text">
-                Slower days, family rooms and safe beaches for the kids — or a private
+                Ask about slower days and family rooms, or choose a private
                 honeymoon route through Sigiriya, Kandy, Ella and Mirissa. Tell us who is
                 travelling and we shape the route around you.
               </p>
@@ -513,8 +513,8 @@ export default function PackagesPage() {
                 <Link href="/tours/honeymoon-bliss" className="cyd-btn cyd-btn-sm cyd-btn-crimson">
                   Honeymoon Bliss
                 </Link>
-                <Link href="/tours/cultural-classic" className="cyd-btn cyd-btn-sm cyd-btn-gold">
-                  Cultural Classic
+                <Link href="/family-tours" className="cyd-btn cyd-btn-sm cyd-btn-gold">
+                  Family Tours
                 </Link>
               </div>
             </article>
