@@ -8,7 +8,7 @@ const title = 'Sri Lanka Family Tour Packages with a Private Driver'
 const description = 'Compare 5, 7 and 14-day Sri Lanka trips with children. Check hotel changes, train rides and long drives, then ask for a private family tour quote.'
 export const metadata: Metadata = {
   title, description, alternates: { canonical: '/family-tours' },
-  openGraph: { title, description, url: siteUrl + '/family-tours', images: [siteUrl + '/assets/travellers/summit.webp'] },
+  openGraph: { title, description, url: siteUrl + '/family-tours', images: [siteUrl + '/assets/travellers/family-sigiriya.webp'] },
 }
 
 const routes = [
@@ -46,7 +46,7 @@ export default function FamilyTours() {
           <a href="#routes">Compare routes ↓</a>
         </div>
       </div>
-      <Image src="/assets/travellers/summit.webp" alt="Red Elephant travellers taking a family selfie at the summit" width={1440} height={810} sizes="(max-width: 900px) 92vw, 50vw" priority />
+      <Image src="/assets/travellers/family-sigiriya.webp" alt="A family beside the lake with Sigiriya Rock rising behind them" width={1205} height={942} sizes="(max-width: 900px) 92vw, (max-width: 1320px) 48vw, 627px" priority />
     </section>
     <section id="routes" className={styles.routes}>
       <h2>Which trip fits your family?</h2>
