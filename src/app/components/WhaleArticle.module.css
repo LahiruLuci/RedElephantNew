@@ -1,0 +1,62 @@
+.page { --ink:#092738; --sand:#f6c67f; background:#fcfaf5; color:var(--ink); font:1rem/1.75 var(--font-body); overflow-wrap:anywhere }
+.page :is(a,button,summary):focus-visible { outline:3px solid #e39732; outline-offset:4px }
+.wrap { width:min(88%,1150px); margin:auto; position:relative }
+.hero { background:var(--ink); color:white; position:relative; padding:clamp(9rem,13vw,13rem) 0 clamp(4rem,7vw,8rem) }
+.photo { position:absolute; inset:0 0 0 26% }
+.photo img { object-fit:cover; object-position:50% 60% }
+.photo::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,var(--ink),#092738ad 22%,transparent 53%),linear-gradient(#051928d9,transparent 36%,transparent 75%,#05192870) }
+.label { color:#976021; font:700 .78rem/1.5 var(--font-accent); text-transform:uppercase; letter-spacing:.16em }
+.hero .label,.planner .label,.hero em { color:var(--sand) }
+.hero h1 { font:600 clamp(3rem,6vw,5.6rem)/.98 var(--font-heading); margin:1.3rem 0; letter-spacing:-.035em; max-width:49% }
+.hero em { display:block; font-weight:400 }
+.hero p { max-width:min(42%,26rem); font-size:1.07rem }
+.links { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.6rem; margin-top:2rem }
+.links a+a,.harbour a,.story dl a { text-decoration:underline; text-underline-offset:4px; font-weight:600 }
+.primary,.secondary { display:inline-flex; align-items:center; justify-content:center; text-align:center; font-weight:700; line-height:1.4; padding:.95rem 1.45rem; border-radius:2rem; background:#bd1735; color:white }
+.primary:hover { background:#99102a }
+.byline { font-size:.87rem; padding:1.3rem 0; color:#52616a; border-bottom:1px solid #dddcd5 }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(330px,35%); gap:7%; padding:3.5rem 0 7rem; align-items:start }
+.story { grid-area:1/1; color:#354650 }
+.story > h2,.harbour h2,.planner h2 { font:700 clamp(2rem,3vw,2.85rem)/1.08 var(--font-heading); letter-spacing:-.02em; margin:2.6rem 0 1rem; color:var(--ink) }
+.label + h2 { margin-top:.65rem }
+.story p { margin-bottom:1.25rem }
+.story details { border-bottom:1px solid #d6d9d4 }
+.story summary { cursor:pointer; font-weight:700; padding:1.15rem 0; color:var(--ink) }
+.story > .primary { margin-top:2rem }
+.harbour { position:relative; background:#f4ecdd; padding:clamp(1.2rem,3vw,2rem); border-radius:18px; margin:2rem 0; }
+.harbour a { color:#98203b }
+.planner { grid-column:2; position:sticky; top:96px; color:white; background:var(--ink); padding:clamp(1.25rem,2.4vw,2.25rem); border-radius:22px }
+.planner h2 { color:white; font-size:2rem }
+.months { display:grid; grid-template-columns:repeat(4,1fr); gap:6px }
+.months button { font-weight:600; cursor:pointer; border:1px solid #ffffff57; border-radius:9px; min-height:45px; font-size:.93rem }
+.months button:hover { border-color:var(--sand) }
+.months button[aria-pressed=true],.planner .primary { background:var(--sand); color:var(--ink) }
+.planner p { font-size:.95rem; margin:1.2rem 0; line-height:1.6 }
+.planner a { width:100% }
+.secondary { margin-top:.65rem; border:1px solid #ffffff89; background:transparent }
+.planner a:hover { background:white; color:var(--ink) }
+@media(max-height:740px),(max-width:960px) { .planner { position:relative; top:auto } }
+@media(max-width:960px) {
+  .layout { display:flex; flex-direction:column; gap:2.5rem; padding-top:2rem }
+  .planner { width:100% }
+  .wrap { max-width:710px }
+}
+@media(max-width:760px) {
+  .hero { padding:clamp(235px,63vw,370px) 0 2.5rem }
+  .photo { inset:0 0 auto; height:clamp(250px,68vw,400px) }
+  .photo::after { background:linear-gradient(#03141de6,transparent 39%,transparent 65%,var(--ink) 99%) }
+  .hero h1 { max-width:none; font-size:clamp(2.45rem,10.8vw,4rem); margin:.8rem 0 }
+  .hero p { max-width:34rem; font-size:1rem }
+  .links { margin-top:1.25rem; gap:1rem; font-size:.92rem }
+  .links .primary { padding:.9rem 1rem }
+  .byline { font-size:.79rem }
+}
+@media(max-width:365px) {
+  .links { flex-direction:column; align-items:flex-start }
+  .months { grid-template-columns:repeat(3,1fr) }
+}
+/* The site hash handler scrolls to the target's physical top. */
+.anchor { position:absolute; top:-96px; left:0; width:1px; height:1px; scroll-margin-top:calc(-1 * var(--nav-height)) }
+@media(max-width:960px) {
+  body:has(.page) a[aria-label="Chat with us on WhatsApp"] { display:none !important }
+}
