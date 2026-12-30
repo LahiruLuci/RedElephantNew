@@ -1,5 +1,6 @@
 'use client';
 
+import WhaleGuideLink from '../../components/WhaleGuideLink'
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { destinations, Attraction, Activity } from '../../data/destinations';
@@ -415,6 +416,7 @@ export default function DestinationDetail() {
                             </p>
                         )}
                         
+                        <WhaleGuideLink id={id} />
                         {/* Decorative background element for the text column */}
                         <div style={{ 
                             position: 'absolute', 
