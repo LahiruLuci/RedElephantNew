@@ -15,6 +15,7 @@ const PACKAGES = [
     '10-day Sri Lanka itinerary',
     '14-day Sri Lanka itinerary',
     'Sri Lanka family tour',
+    'Sri Lanka whale watching',
     'Custom / Bespoke Package',
 ];
 
@@ -80,10 +81,17 @@ export default function CTASection() {
         const params = new URLSearchParams(window.location.search);
         const pkgParam = params.get('package');
         const guestsParam = params.get('guests');
+        const month = params.get('whaleMonth');
+        const whaleTrip = pkgParam === 'Sri Lanka whale watching';
+        const when = month && /^(January|February|March|April|May|June|July|August|September|October|November|December)$/.test(month)
+            ? ' in ' + month : '';
         if (pkgParam || guestsParam) {
             setForm(f => ({
                 ...f,
                 pkg: pkgParam || f.pkg,
+                message: whaleTrip && !f.message
+                    ? `Please suggest a Sri Lanka tour with whale watching${when}. Could you include boat fares and harbour transfers in the quote?`
+                    : f.message,
                 guests: guestsParam || f.guests
             }));
 

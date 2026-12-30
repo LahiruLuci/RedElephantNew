@@ -76,10 +76,10 @@ export const blogPosts: BlogPost[] = [
         ],
     },
     {
-        id: 'whales', datePublished: '2026-02-12', dateModified: '2026-12-25', category: 'Wildlife', categoryColor: '#D4842A',
-        title: 'Best Whale Watching in Sri Lanka by Month',
-        excerpt: 'Compare Mirissa, Trincomalee and Kalpitiya by month. See when to look for blue whales or dolphins and how to fit a boat trip into a private Sri Lanka tour.',
-        image: '/assets/kalpitiya-dolphin.webp', author: 'Ravi Silva', date: 'Feb 12, 2026', readTime: '4 min', featured: false,
+        id: 'whales', datePublished: '2026-02-12', dateModified: '2026-12-30', category: 'Wildlife', categoryColor: '#D4842A',
+        title: 'Whale Watching in Sri Lanka: Best Months, Places & Cost',
+        excerpt: 'Find the best coast for whale watching in Sri Lanka by month. Compare Mirissa and Trincomalee, see a sample boat fare and request a private tour quote.',
+        image: '/assets/tour-package-images/whale-watching.webp', author: 'Ravi Silva', date: 'Feb 12, 2026', readTime: '4 min', featured: false,
         tourLink: '/tours/coastal-escape',
         body: [
             { type: 'intro', text: "For blue whales in Sri Lanka, start with Mirissa from December to March or Trincomalee from March to July. If spinner dolphins are the highlight of your trip, look at Kalpitiya from October to March. Your route matters too. A dawn departure is much easier when you sleep near the harbour." },
