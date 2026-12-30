@@ -1,3 +1,4 @@
+import WhaleGuideLink from '../../components/WhaleGuideLink'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { TourPackage } from '../../data/packages'
@@ -38,6 +39,7 @@ export default function Honeymoon({ pkg }: { pkg: TourPackage }) {
         <div className={s.label}>Private tour · Airport to airport</div>
         <h2>Where you’ll stay</h2>
         <p>{pkg.overview}</p>
+        <WhaleGuideLink id={pkg.id} />
         <ol className={s.stops}>
           {stops.map(([place, n]) => <li key={place}><strong>{place}</strong>{n} {n === 1 ? 'night' : 'nights'}</li>)}
         </ol>

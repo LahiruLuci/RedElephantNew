@@ -1,5 +1,6 @@
 'use client';
 
+import WhaleGuideLink from '../../components/WhaleGuideLink'
 import { useState, useEffect, useRef, useCallback, useLayoutEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import RouteTimeline from './RouteTimeline';
@@ -112,6 +113,7 @@ function BodySection({ pkg, isMobile, px, bodyPaddingT, bodyPaddingB,
                     <div ref={overviewRef} style={{ marginBottom: isMobile ? 36 : 80, opacity: overviewVis ? 1 : 0, transform: overviewVis ? 'none' : 'translateY(28px)', transition: 'all .65s ease' }}>
                         <SectionLabel accent={accent}>Overview</SectionLabel>
                         <p style={{ fontFamily: 'var(--font-body)', fontSize: isMobile ? '1rem' : '1.15rem', color: '#5A5248', lineHeight: 1.85, margin: 0, wordBreak: 'break-word', maxWidth: 1000 }}>{pkg.overview}</p>
+                        <WhaleGuideLink id={pkg.id} />
                     </div>
                     {/* Highlights */}
                     <div ref={highlightRef} style={{ marginBottom: isMobile ? 36 : 60, opacity: highlightVis ? 1 : 0, transform: highlightVis ? 'none' : 'translateY(28px)', transition: 'all .65s ease .08s' }}>
