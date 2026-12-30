@@ -15,7 +15,7 @@ export default function WhaleTripGuide({ rows }: { rows: Coast[] }) {
         <p>Travelling in a different season? Tell us your dates and group size so we can suggest a coast and a route.</p>
         <div className={styles.actions}>
           {/* Use a full navigation so the homepage reader closes and the form reads the new query. */}
-          <a href={enquiry}>Request a trip quote</a>
+          <a href={enquiry}>Send a trip enquiry</a>
           <a href={'https://wa.me/94773157171?text=' + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
         </div>
     </div>

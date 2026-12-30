@@ -90,7 +90,7 @@ export default function CTASection() {
                 ...f,
                 pkg: pkgParam || f.pkg,
                 message: whaleTrip && !f.message
-                    ? `Please suggest a Sri Lanka tour with whale watching${when}. Could you include boat fares and harbour transfers in the quote?`
+                    ? `Please suggest a Sri Lanka tour with whale watching${when}. Could you help me arrange the boat trip and harbour transfers?`
                     : f.message,
                 guests: guestsParam || f.guests
             }));

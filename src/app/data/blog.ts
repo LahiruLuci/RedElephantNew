@@ -77,8 +77,8 @@ export const blogPosts: BlogPost[] = [
     },
     {
         id: 'whales', datePublished: '2026-02-12', dateModified: '2026-12-30', category: 'Wildlife', categoryColor: '#D4842A',
-        title: 'Whale Watching in Sri Lanka: Best Months, Places & Cost',
-        excerpt: 'Find the best coast for whale watching in Sri Lanka by month. Compare Mirissa and Trincomalee, see a sample boat fare and request a private tour quote.',
+        title: 'Whale Watching in Sri Lanka: Best Months & Places',
+        excerpt: 'Find the best coast for whale watching in Sri Lanka by month. Compare Mirissa and Trincomalee, check dolphin seasons in Kalpitiya and plan a private tour.',
         image: '/assets/tour-package-images/whale-watching.webp', author: 'Ravi Silva', date: 'Feb 12, 2026', readTime: '4 min', featured: false,
         tourLink: '/tours/coastal-escape',
         body: [
@@ -98,7 +98,7 @@ export const blogPosts: BlogPost[] = [
             { type: 'paragraph', text: "Build your day around the return time. On our Coastal Escape route we allow about three hours for the boat trip, but the boat may travel farther offshore or return late. Ask for the harbour meeting point, check-in time and expected return before arranging your next transfer." },
             { type: 'paragraph', text: "Pack sun protection, water and a splashproof bag. Keep your eyes on the horizon between sightings. A puff of spray may be the first sign of a whale, followed by a curved back that disappears as quietly as it arrived." },
             { type: 'heading', text: 'How to choose a responsible boat operator' },
-            { type: 'paragraph', text: "Before paying, ask whether the vessel is registered, who will guide the trip and whether there are life jackets in the right sizes for everyone in your group. Ask what the crew does when other boats gather around one animal. Look for a crew that gives whales room, avoids cutting across their path and is willing to move away." },
+            { type: 'paragraph', text: "Before booking, ask whether the vessel is registered, who will guide the trip and whether there are life jackets in the right sizes for everyone in your group. Ask what the crew does when other boats gather around one animal. Look for a crew that gives whales room, avoids cutting across their path and is willing to move away." },
             { type: 'paragraph', text: "Find out what happens if the sailing is cancelled and what happens if the boat goes out but no whales appear. Those are different situations. Ask for both policies in writing, especially if you have just one morning available." },
             { type: 'heading', text: 'How to leave room for a second morning' },
             { type: 'paragraph', text: "If the boat trip is a priority, ask us to schedule it early in your beach stay. A second morning gives you another chance if the first sailing is cancelled. For a longer holiday, see the [14-day Sri Lanka itinerary](/itineraries/14-days) and tell us which nights you can move." },
@@ -107,8 +107,8 @@ export const blogPosts: BlogPost[] = [
             { question: 'What is the best time for whale watching in Sri Lanka?', answer: 'For blue whales, consider Mirissa from December to March and Trincomalee from March to July. Confirm the sailing schedule with the operator before booking.' },
             { question: 'Where can I see dolphins in Sri Lanka?', answer: 'Kalpitiya is a good choice for spinner dolphins from October to March. You may also encounter dolphins on a whale watching trip from Mirissa.' },
             { question: 'Can I go whale watching on the day I fly home?', answer: 'Check your flight time, the expected boat return and the drive to the airport together. If a late return would put your flight at risk, ask to move the boat trip to an earlier morning.' },
-            { question: 'What does a private tour quote include?', answer: 'Ask for the boat ticket, harbour transfer and any entrance fees to be listed separately. A private vehicle on land does not automatically mean a private boat at sea.' },
-            { question: 'Are whale sightings guaranteed?', answer: 'No. A boat can sail in good conditions without finding whales. Check the operator’s rebooking terms before you pay.' },
+            { question: 'Does a private tour include a private boat?', answer: 'A private vehicle on land does not automatically mean a private boat at sea. Ask whether the sailing is shared or private and how you will get to the harbour.' },
+            { question: 'Are whale sightings guaranteed?', answer: 'No. A boat can sail in good conditions without finding whales. Check the operator’s rebooking terms before you book.' },
         ],
     },
     {

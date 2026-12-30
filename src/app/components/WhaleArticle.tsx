@@ -24,7 +24,7 @@ export default function WhaleArticle({ post }: { post: BlogPost }) {
           <p>For blue whales, head to <b>Mirissa</b> from December to March or <b>Trincomalee</b> from March to July.</p>
           <div className={s.links}>
             <a className={s.primary} href="#choose-month">Find my coast ↓</a>
-            <a href="#boat-cost">See sample fare</a>
+            <a href="#harbour-plan">Plan your morning</a>
           </div>
         </div>
       </header>
@@ -39,13 +39,13 @@ export default function WhaleArticle({ post }: { post: BlogPost }) {
             {table && <WhaleCoasts rows={table.rows.map(([place, months, detail]) =>
               ({ place: renderInlineLinks(place), months, detail }))} />}
             <p>These are typical wildlife seasons. Boats may sail outside them or stay in port in rough weather. Sightings are never guaranteed.</p>
-            <section className={s.price}>
-              <span id="boat-cost" className={s.anchor} aria-hidden="true" />
-              <div className={s.label}>Mirissa · Sample fare</div>
-              <h2>How much does whale watching cost?</h2>
-              <p><a href="https://www.whalewatchingclub.com/index.php">Whale Watching Club</a> lists <strong>LKR 16,000 per adult</strong> including government tax. This is one operator’s example, checked on 30 December 2026. Red Elephant will confirm current prices for your dates.</p>
-              <p>Ask for boat tickets, children’s fares and hotel transfers separately. A private car doesn’t mean a private boat.</p>
-              <a href="#choose-month">Get a quote for my dates</a>
+            <section className={s.harbour}>
+              <span id="harbour-plan" className={s.anchor} aria-hidden="true" />
+              <div className={s.label}>Mirissa · Harbour plans</div>
+              <h2>How do I get to the boat?</h2>
+              <p>Tell us where you’re staying and how many people are travelling. We can help you plan the journey from your hotel to the harbour and back.</p>
+              <p>If you’re travelling with children, include their ages so we can check sailing restrictions with the crew.</p>
+              <a href="#choose-month">Plan my harbour transfer</a>
             </section>
             {post.body.slice(post.body.findIndex(block => block.type === 'table') + 1).map((block, index) => {
               if (block.type === 'heading') return <h2 key={index}>{block.text}</h2>

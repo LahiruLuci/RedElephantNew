@@ -19,7 +19,7 @@ export default function WhalePlanner() {
   const [month, setMonth] = useState('')
   const query = new URLSearchParams({ package: 'Sri Lanka whale watching' })
   if (month) query.set('whaleMonth', month)
-  const message = `Hi Red Elephant, I’m planning a Sri Lanka tour${month ? ' in ' + month : ''}. Which coast would you suggest for whale watching? Please quote for the boat and harbour transfers.`
+  const message = `Hi Red Elephant, I’m planning a Sri Lanka tour${month ? ' in ' + month : ''}. Which coast would you suggest for whale watching? Can you help arrange the boat trip and harbour transfers?`
 
   return (
     <section className={s.planner} aria-labelledby="month-title">
@@ -35,7 +35,7 @@ export default function WhalePlanner() {
       <p role="status">{month && <strong>{month} · </strong>}{recommendation(months.indexOf(month) + 1)}</p>
       <a className={s.primary} href={'https://wa.me/94773157171?text=' + encodeURIComponent(message)}
         target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
-      <a className={s.secondary} href={'/?' + query + '#contact'}>Request a tour quote</a>
+      <a className={s.secondary} href={'/?' + query + '#contact'}>Send a tour enquiry</a>
     </section>
   )
 }
