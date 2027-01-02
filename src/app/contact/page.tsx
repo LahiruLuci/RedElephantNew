@@ -3,7 +3,7 @@ import ContactClient from './ContactClient';
 
 export const metadata: Metadata = {
     alternates: { canonical: '/contact' },
-    title: 'Contact Us | Red Elephant Travels & Tours Sri Lanka',
+    title: 'Contact Us',
     description: 'Connect with our luxury travel specialists to plan your bespoke Sri Lanka journey. Ask about routes, travel dates and a personalised quote.',
     openGraph: {
         title: 'Contact Red Elephant Travels',

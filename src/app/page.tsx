@@ -16,7 +16,7 @@ import { siteUrl } from "./site-url";
 // (tailor-made, with driver); /packages owns "Sri Lanka tour packages".
 const homeTitle = "Private Sri Lanka Tours | Tailor-Made with Driver";
 const homeDescription =
-  "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.";
+  "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local travel specialists.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -49,10 +49,10 @@ export const metadata: Metadata = {
 const organisationJsonLd = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
+  "@id": `${siteUrl}/#organization`,
   name: "Red Elephant Travels & Tours",
   url: siteUrl,
   description: homeDescription,
-  foundingDate: "2009",
   telephone: "+94 77 315 71 71",
   email: "redelephant.trv@gmail.com",
   address: {

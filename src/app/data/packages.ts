@@ -33,8 +33,6 @@ export interface TourPackage {
     tagline: string;
     heroImage: string;
     galleryImages: string[];
-    price: number;
-    priceLabel: string;
     duration: string;
     days: number;
     nights: number;
@@ -71,8 +69,6 @@ export const packages: TourPackage[] = [
             '/assets/anuradhapura/ruwanweliseya-anuradhapura-gallery-1.webp',
             '/assets/kandy/kandy-gallery-1.webp',
         ],
-        price: 1890,
-        priceLabel: 'per person (twin share)',
         duration: '9 Days / 8 Nights',
         days: 9,
         nights: 8,
@@ -225,8 +221,6 @@ export const packages: TourPackage[] = [
             '/assets/unawatuna-beach-1.webp',
             '/assets/tour-package-images/blue-whale-watching.webp',
         ],
-        price: 980,
-        priceLabel: 'per person (twin share)',
         duration: '5 Days / 4 Nights',
         days: 5,
         nights: 4,
@@ -316,7 +310,7 @@ export const packages: TourPackage[] = [
         mapRoutePoints: '21,90 26,115 32,127 40,130 34,128 21,90',
         faq: [
             { question: "When is the best time for whale watching off Mirissa?", answer: 'December to March is a good window to look for blue whales off Mirissa. Sightings are never guaranteed. Confirm sailing conditions and cancellation terms for your dates.' },
-            { question: 'Can I learn to surf on this tour?', answer: 'Absolutely! We can add a surf lesson at Hikkaduwa or Unawatuna. Instructors are certified and the waves are beginner-friendly along the south coast in season.' },
+            { question: 'Can I learn to surf on this tour?', answer: 'Absolutely! We can add a surf lesson at Hikkaduwa or Unawatuna. Instructors guide you and the waves are beginner-friendly along the south coast in season.' },
             { question: 'Is the snorkelling suitable for non-swimmers?', answer: 'Yes — life jackets and basic snorkelling equipment are provided. Our guides stay close to non-swimmers. The Hikkaduwa reef is in a very calm, shallow area.' },
             { question: 'Are the beach accommodations directly on the beach?', answer: 'Beach access varies by property. Tell us if direct beach access is important so we can confirm the hotels before you book.' },
         ],
@@ -334,8 +328,6 @@ export const packages: TourPackage[] = [
             '/assets/wild-life/gal-oya-national-park-sri-lanka-1.webp',
             '/assets/wild-life/wilpattu-national-park-sri-lanka-1.webp',
         ],
-        price: 1950,
-        priceLabel: 'per person (twin share)',
         duration: '8 Days / 7 Nights',
         days: 8,
         nights: 7,
@@ -470,8 +462,6 @@ export const packages: TourPackage[] = [
             '/assets/tour-package-images/nuwara-eliya.webp',
             '/assets/tour-package-images/nine-arch-with-train.webp',
         ],
-        price: 1350,
-        priceLabel: 'per person (twin share)',
         duration: '7 Days / 6 Nights',
         days: 7,
         nights: 6,
@@ -596,8 +586,6 @@ export const packages: TourPackage[] = [
             '/assets/beach-activities/Surfing.webp',
             '/assets/wild-life/yala-national-park-sri-lanka-11.webp',
         ],
-        price: 1850,
-        priceLabel: 'per person (twin share)',
         duration: '8 Days / 7 Nights',
         days: 8,
         nights: 7,
@@ -606,7 +594,7 @@ export const packages: TourPackage[] = [
         badge: 'Thrilling',
         badgeColor: '#F97316',
         accent: '#F97316',
-        overview: `Sri Lanka offers outdoor adventures across the island — where Grade 3–4 rapids tear through pristine jungle gorges, where rugged mountain ranges offer genuine technical climbing, and where world-class swells hit palm-fringed breaks. This 8-day adrenaline itinerary combines the rush of Kelani River white-water rafting, arduous trekking in the Knuckles Mountain Range, scaling the exposed faces of Ella Rock, tracking leopards in Yala, and finally riding the famous surfing waves on the southern coast at Weligama — all guided by certified professionals.`,
+        overview: `Sri Lanka offers outdoor adventures across the island — where Grade 3–4 rapids tear through pristine jungle gorges, where rugged mountain ranges offer genuine technical climbing, and where world-class swells hit palm-fringed breaks. This 8-day adrenaline itinerary combines the rush of Kelani River white-water rafting, arduous trekking in the Knuckles Mountain Range, scaling the exposed faces of Ella Rock, tracking leopards in Yala, and finally riding the famous surfing waves on the southern coast at Weligama — all guided by experienced professionals.`,
         highlights: [
             'Grade 3–4 white-water rafting in Kitulgala',
             'Full-day trekking in Knuckles Mountain Range',
@@ -617,7 +605,7 @@ export const packages: TourPackage[] = [
         ],
         included: [
             'All adventure activity fees & gear',
-            'Certified adventure/surf instructors',
+            'Adventure and surf instructors',
             'Private 4WD transport & driver',
             '7 nights adventure lodge & camp accommodation',
             'Daily breakfast and 4 dinners',
@@ -635,7 +623,7 @@ export const packages: TourPackage[] = [
         itinerary: [
             {
                 day: 1, title: 'Arrival → Kitulgala Jungle Camp',
-                description: "Arrive and transfer to Kitulgala — Sri Lanka's adventure capital. Safety briefing from your certified guides, gear fitting, and an evening at the jungle camp with river sounds as your soundtrack.",
+                description: "Arrive and transfer to Kitulgala — Sri Lanka's adventure capital. Safety briefing from your guides, gear fitting, and an evening at the jungle camp with river sounds as your soundtrack.",
                 highlights: ['Adventure safety briefing', 'Jungle camp arrival', 'Campfire dinner'],
                 accommodation: 'Borderlands Adventure Camp, Kitulgala', meals: 'Dinner',
                 image: '/assets/kitulgala-jungle-camp.webp', location: 'Kitulgala',
@@ -713,7 +701,7 @@ export const packages: TourPackage[] = [
         ],
         mapRoutePoints: '20,88 35,86 42,82 46,74 58,98 64,116 37,130 20,88',
         faq: [
-            { question: 'Do I need prior rafting or surfing experience?', answer: 'No prior experience is needed for rafting or surfing — our certified guides provide full safety briefings and lessons. For the hiking and rock climbing, a good level of physical fitness is required.' },
+            { question: 'Do I need prior rafting or surfing experience?', answer: 'No prior experience is needed for rafting or surfing — our guides provide full safety briefings and lessons. For the hiking and rock climbing, a good level of physical fitness is required.' },
             { question: 'What is the minimum age for this adventure tour?', answer: 'Due to the physical nature of white-water rafting and the Knuckles trek, the recommended minimum age for this specific itinerary is 12 years old.' },
             { question: 'Is travel insurance mandatory?', answer: 'Yes — travel insurance covering adventure sports (rafting, surfing, trekking) is strictly mandatory for this tour. This package cannot be booked without confirmed coverage.' },
             { question: 'What if weather cancels an activity?', answer: 'Your safety is absolutely paramount. If river levels or coastal swells make an activity unsafe, we will seamlessly substitute an equally exciting alternative in the area.' },
@@ -732,8 +720,6 @@ export const packages: TourPackage[] = [
             '/assets/culture-package/sigiriya.webp',
             '/assets/sunandsand/mirissa-sri-lanka-gallery-1.webp',
         ],
-        price: 3250,
-        priceLabel: 'per couple',
         duration: '12 Days / 11 Nights',
         days: 12,
         nights: 11,
@@ -761,7 +747,7 @@ export const packages: TourPackage[] = [
             'First-class reserved train tickets to Ella',
             'Rose-petal turndown service each night',
             'Honeymoon amenity packages at each hotel',
-            'Personalised concierge service 24/7',
+            'Personalised concierge service',
         ],
         excluded: [
             'International flights',

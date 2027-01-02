@@ -50,13 +50,10 @@ export interface Itinerary {
   departures: string
   daysList: ItineraryDay[]
   faqs: FaqItem[]
-  // Only the 7-day page has a bookable tour with a published price.
-  // The 10-day and 14-day routes are tailor-made: price on request.
+  // The 7-day page links to its bookable tour; all routes are price on request.
   bookableTour?: {
     href: string
     label: string
-    price: number
-    priceLabel: string
   }
   priceNote?: string
   relatedTours: ItineraryLink[]
@@ -300,7 +297,7 @@ export const itineraries: Record<string, Itinerary> = {
         heading: "What's included, and what affects the price",
         paragraphs: [
           'As shown, this route is bookable as our Highland Retreat tour, and it is fully private: your private air-conditioned vehicle and driver/guide for the whole trip, airport pickup and drop-off, 6 nights of heritage and boutique accommodation with daily breakfast and dinner, first-class train tickets from Nanu Oya to Ella, Horton Plains and Temple of the Tooth entrance fees, and a private tea factory tour and tasting. Your driver stays with you from arrival to departure, including meeting you off the train in Ella; the driver comes with the full tour, so there is no separate car hire to arrange. Lunches, international flights, travel insurance and personal expenses are not included.',
-          'The from-price is below; your final quote is confirmed for your dates and group. What moves it most:',
+          'Your final quote is confirmed for your dates and group — price on request. What moves it most:',
         ],
         bullets: [
           'Hotel level — comfortable boutique stays, or the heritage properties this route was designed around',
@@ -380,8 +377,6 @@ export const itineraries: Record<string, Itinerary> = {
     bookableTour: {
       href: '/tours/highland-retreat',
       label: 'Highland Retreat',
-      price: highland.price,
-      priceLabel: highland.priceLabel,
     },
     relatedTours: [
       { label: 'Highland Retreat — 7 Days', href: '/tours/highland-retreat' },

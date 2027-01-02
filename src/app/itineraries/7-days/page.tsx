@@ -33,9 +33,7 @@ export const metadata: Metadata = {
 }
 
 export default function SevenDayItineraryPage() {
-  // TouristTrip schema. Every field comes from src/app/data/itineraries.ts,
-  // which itself is Highland Retreat (packages.ts) verbatim — price,
-  // the day-by-day itinerary.
+  // TouristTrip schema from itineraries.ts. No offers/prices: price on request.
   const tripJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
@@ -47,14 +45,6 @@ export default function SevenDayItineraryPage() {
       '@type': 'TravelAgency',
       name: 'Red Elephant Travels & Tours',
       url: siteUrl,
-    },
-    offers: {
-      '@type': 'Offer',
-      price: itinerary.bookableTour!.price,
-      priceCurrency: 'USD',
-      description: itinerary.bookableTour!.priceLabel,
-      availability: 'https://schema.org/InStock',
-      url: `${siteUrl}/tours/highland-retreat`,
     },
     itinerary: {
       '@type': 'ItemList',
