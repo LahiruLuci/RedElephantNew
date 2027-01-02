@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!pkg) {
     return {
-      title: 'Tour Not Found | Red Elephant Travels',
+      title: 'Tour Not Found',
     }
   }
 
@@ -107,8 +107,7 @@ export default async function TourDetailPage({ params }: Props) {
 
   const seo = tourSeo[pkg.id] ?? { title: pkg.title, description: pkg.tagline }
 
-  // TouristTrip schema. Every field comes from src/app/data/packages.ts:
-  // price / priceLabel, duration and the day-by-day itinerary.
+  // TouristTrip schema from packages.ts. No offers/prices: price on request.
   const tourJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
@@ -120,14 +119,6 @@ export default async function TourDetailPage({ params }: Props) {
       '@type': 'TravelAgency',
       name: 'Red Elephant Travels & Tours',
       url: siteUrl,
-    },
-    offers: pkg.id === 'honeymoon-bliss' ? undefined : {
-      '@type': 'Offer',
-      price: pkg.price,
-      priceCurrency: 'USD',
-      description: pkg.priceLabel,
-      availability: 'https://schema.org/InStock',
-      url: `${siteUrl}/tours/${pkg.id}`,
     },
     itinerary: {
       '@type': 'ItemList',

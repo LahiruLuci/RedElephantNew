@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getBlogPostById(slug)
 
   if (!post) {
-    return { title: 'Story Not Found | Red Elephant Travels' }
+    return { title: 'Story Not Found' }
   }
 
   // Title goes through the layout template, which appends

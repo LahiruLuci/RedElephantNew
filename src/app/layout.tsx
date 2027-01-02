@@ -14,14 +14,14 @@ export const metadata: Metadata = {
     template: "%s | Red Elephant Travels"
   },
   description:
-    "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
+    "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local travel specialists.",
   verification: {
     google: "fvdNEtqYGmA8yc1lZbX7QBFSvxr8k0njkPRzpiLYv-k",
   },
   openGraph: {
     title: "Private Sri Lanka Tours | Tailor-Made with Driver",
     description:
-      "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
+      "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local travel specialists.",
     type: "website",
     siteName: "Red Elephant Travels",
     locale: 'en_LK',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Private Sri Lanka Tours | Tailor-Made with Driver",
     description:
-      "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local experts since 2009.",
+      "Private Sri Lanka tours, tailor-made around you with your own driver — culture, safaris, honeymoons and beaches, crafted by local travel specialists.",
     images: [`${siteUrl}/assets/home-page-hero-image.jpg`],
   },
   robots: {

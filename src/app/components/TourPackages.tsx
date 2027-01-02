@@ -162,16 +162,6 @@ function PackageCard({ pkg, delay }: { pkg: typeof packages[0]; delay: number })
                         boxShadow: `0 4px 12px ${pkg.badgeColor}55`,
                     }}>{pkg.badge}</div> */}
 
-                    {/* Price tag */}
-                    {/* <div style={{
-                        position: 'absolute', bottom: '14px', right: '14px',
-                        background: 'rgba(255,255,255,0.95)',
-                        borderRadius: '12px', padding: '6px 14px',
-                        boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
-                    }}>
-                        <span style={{ fontFamily: 'var(--font-accent)', fontSize: '0.96rem', fontWeight: 700, letterSpacing: '0.1em', color: muted, textTransform: 'uppercase' }}>From </span>
-                        <span style={{ fontFamily: 'var(--font-heading)', fontSize: '1rem', fontWeight: 800, color: dark }}>${pkg.price}</span>
-                    </div> */}
                 </div>
 
                 {/* Content */}

@@ -219,7 +219,7 @@ function buildUserEmail(name: string, formType: string): string {
         <p style="font-family:Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${BRAND.gold};margin:0 0 16px;">Need Immediate Assistance?</p>
         <p style="margin:0 0 8px;font-size:14px;color:#4A4745;">📞 <a href="tel:+94773157171" style="color:${BRAND.crimson};text-decoration:none;">+94 77 315 71 71</a></p>
         <p style="margin:0 0 8px;font-size:14px;color:#4A4745;">✉ <a href="mailto:redelephant.trv@gmail.com" style="color:${BRAND.crimson};text-decoration:none;">redelephant.trv@gmail.com</a></p>
-        <p style="margin:0;font-size:14px;color:#4A4745;">🌐 <a href="https://redelephanttravels.com" style="color:${BRAND.crimson};text-decoration:none;">redelephanttravels.com</a></p>
+        <p style="margin:0;font-size:14px;color:#4A4745;">🌐 <a href="https://www.redelephantsrilanka.com" style="color:${BRAND.crimson};text-decoration:none;">www.redelephantsrilanka.com</a></p>
       </div>`;
 
   return emailShell(body);

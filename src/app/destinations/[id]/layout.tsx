@@ -51,6 +51,13 @@ export async function generateMetadata({ params }: {
     };
 }
 
+// Only real destination ids exist; unknown slugs return a real 404
+// instead of a styled soft-404 page with HTTP 200.
+export function generateStaticParams() {
+    return Object.keys(destinations).map((id) => ({ id }));
+}
+export const dynamicParams = false;
+
 export default function Layout({ children }: { children: ReactNode }) {
     return children;
 }

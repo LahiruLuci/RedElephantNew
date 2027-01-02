@@ -5,17 +5,17 @@ export const metadata = {
     alternates: { canonical: '/about' },
     // Absolute title: the title already contains the brand, so the layout
     // template would duplicate "Red Elephant Travels".
-    title: { absolute: 'About Red Elephant Travels | Sri Lanka Tour Operator Since 2009' },
-    description: 'About Red Elephant Travels, a Sri Lanka tour operator since 2009. Meet the local team planning private tours across the island.',
+    title: { absolute: 'About Red Elephant Travels | Sri Lanka Tour Operator' },
+    description: 'About Red Elephant Travels, a Sri Lanka tour operator. Meet the local team planning private tours across the island.',
     openGraph: {
-      title: 'About Red Elephant Travels | Sri Lanka Tour Operator Since 2009',
-      description: 'About Red Elephant Travels, a Sri Lanka tour operator since 2009. Meet the local team planning private tours across the island.',
+      title: 'About Red Elephant Travels | Sri Lanka Tour Operator',
+      description: 'About Red Elephant Travels, a Sri Lanka tour operator. Meet the local team planning private tours across the island.',
       images: [
         {
           url: `${siteUrl}/assets/about-us.webp`,
           width: 1712,
           height: 1141,
-          alt: 'Sri Lanka landscape — Red Elephant Travels tour operator since 2009',
+          alt: 'Sri Lanka landscape — Red Elephant Travels tour operator',
         },
       ],
     },

@@ -100,7 +100,7 @@ export default function Footer() {
                             marginBottom: '24px',
                             maxWidth: '320px',
                         }}>
-                            Sri Lanka's premier travel specialist, crafting extraordinary journeys since 2009.
+                            Sri Lanka travel specialists, crafting private journeys around you.
                             Private tours with a driver, planned around your dates and interests.
                         </p>
 

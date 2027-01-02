@@ -601,7 +601,7 @@ export default function WellnessSpa() {
                                 </svg>
                             </div>
                             <div>
-                                <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1rem', color: dark }}>Top Rated</div>
+                                <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1rem', color: dark }}>Local Specialists</div>
                                 <div style={{ fontFamily: 'var(--font-accent)', fontSize: '0.85rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: muted }}>Sri Lanka Wellness</div>
                             </div>
                         </div>
@@ -632,7 +632,7 @@ export default function WellnessSpa() {
                             Sri Lanka&apos;s Ayurvedic tradition — the world&apos;s oldest holistic healing system — forms the heart of every treatment we offer. Using organic herbs, therapeutic oils and time-honoured techniques, our therapists address the root, not just the symptom.
                         </p>
                         {/* Feature list */}
-                        {['Personalised dosha assessment', 'Organic cold-pressed herbal oils', 'Certified Ayurvedic practitioners', 'Post-treatment dietary guidance'].map((item, i) => (
+                        {['Personalised dosha assessment', 'Organic cold-pressed herbal oils', 'Ayurvedic practitioners', 'Post-treatment dietary guidance'].map((item, i) => (
                             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '14px' }}>
                                 <div style={{
                                     width: '22px', height: '22px', borderRadius: '50%',
